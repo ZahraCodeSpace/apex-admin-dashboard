@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -13,6 +14,13 @@ import {
 import { Button } from "@/components/ui/button";
 
 import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+
+import {
   Package,
   Truck,
   CircleCheck,
@@ -23,6 +31,9 @@ import {
   TrendingDown,
   MoreVertical,
   MapPin,
+  RefreshCw,
+  PencilLine,
+  Share2,
 } from "lucide-react";
 
 /* -------------------- Delivery Performance -------------------- */
@@ -163,12 +174,43 @@ const ordersByStatus = {
 
 /* -------------------- Small Components -------------------- */
 
-function CardMenuIcon() {
+function CardMenuIcon({ onRefresh, onUpdate, onShare }) {
   return (
-    <MoreVertical
-      size={19}
-      className="shrink-0 text-[#A5A3AE]"
-    />
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Delivery performance options"
+            className="size-8 rounded-full text-[#A5A3AE] hover:bg-[#F3F2FF] hover:text-[#7367F0]"
+          />
+        }
+      >
+        <MoreVertical size={19} />
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className="min-w-[150px] rounded-md border border-[#EBE9F1] bg-white p-1 shadow-lg"
+      >
+        <DropdownMenuItem onClick={onRefresh}>
+          <RefreshCw size={16} />
+          Refresh
+        </DropdownMenuItem>
+
+        <DropdownMenuItem onClick={onUpdate}>
+          <PencilLine size={16} />
+          Update
+        </DropdownMenuItem>
+
+        <DropdownMenuItem onClick={onShare}>
+          <Share2 size={16} />
+          Share
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -278,8 +320,26 @@ function OrderJourney({ order, isLast }) {
 
 export default function LogisticsInsights() {
   const [activeStatus, setActiveStatus] = useState("New");
+  const [actionMessage, setActionMessage] = useState("");
 
   const currentOrders = ordersByStatus[activeStatus];
+
+  function handleRefresh() {
+    setActionMessage("Delivery performance refreshed");
+  }
+
+  function handleUpdate() {
+    setActionMessage("Delivery performance is up to date");
+  }
+
+  async function handleShare() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setActionMessage("Link copied successfully");
+    } catch {
+      setActionMessage("Unable to copy link");
+    }
+  }
 
   return (
     <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
@@ -298,10 +358,23 @@ export default function LogisticsInsights() {
             </CardDescription>
           </div>
 
-          <CardMenuIcon />
+          <CardMenuIcon
+            onRefresh={handleRefresh}
+            onUpdate={handleUpdate}
+            onShare={handleShare}
+          />
         </CardHeader>
 
         <CardContent className="flex flex-1 flex-col justify-between gap-5 px-6 pb-6 pt-5">
+          {actionMessage && (
+            <p
+              role="status"
+              className="rounded-md bg-[#F3F2FF] px-3 py-2 text-[12px] text-[#7367F0]"
+            >
+              {actionMessage}
+            </p>
+          )}
+
           {deliveryMetrics.map((metric) => (
             <DeliveryMetric
               key={metric.title}
@@ -319,7 +392,10 @@ export default function LogisticsInsights() {
             Delivery exceptions
           </CardTitle>
 
-          <CardMenuIcon />
+          <MoreVertical
+            size={19}
+            className="shrink-0 text-[#A5A3AE]"
+          />
         </CardHeader>
 
         <CardContent className="flex flex-1 flex-col items-center justify-center gap-8 px-6 pb-7 pt-3">
@@ -378,7 +454,10 @@ export default function LogisticsInsights() {
               </CardDescription>
             </div>
 
-            <CardMenuIcon />
+            <MoreVertical
+              size={19}
+              className="shrink-0 text-[#A5A3AE]"
+            />
           </div>
         </CardHeader>
 

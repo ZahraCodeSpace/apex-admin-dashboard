@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 
 import {
   Truck,
@@ -9,6 +12,9 @@ import {
   ArrowUpCircle,
   MoreVertical,
   ChevronDown,
+  RefreshCw,
+  PencilLine,
+  Share2,
 } from "lucide-react";
 
 import {
@@ -20,6 +26,13 @@ import {
 } from "@/components/ui/card";
 
 import { Button } from "@/components/ui/button";
+
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
 
 const statistics = [
   {
@@ -101,9 +114,7 @@ function StatisticCard({ item }) {
   return (
     <Card
       className="gap-0 rounded-lg border border-[#eeedf0] bg-white py-0 shadow-[0_2px_8px_#28243d0a]"
-      style={{
-        borderBottom: `3px solid ${item.color}`,
-      }}
+      style={{ borderBottom: `3px solid ${item.color}` }}
     >
       <CardContent className="p-5 sm:px-6 sm:py-6">
         <div className="flex items-center gap-4">
@@ -122,9 +133,7 @@ function StatisticCard({ item }) {
           </span>
         </div>
 
-        <p className="mt-1.5 text-[15px] text-[#6f6b7d]">
-          {item.label}
-        </p>
+        <p className="mt-1.5 text-[15px] text-[#6f6b7d]">{item.label}</p>
 
         <p className="mt-2 text-sm text-[#a5a2ad]">
           <span className="mr-1 font-medium text-[#4b465c]">
@@ -138,36 +147,96 @@ function StatisticCard({ item }) {
 }
 
 function VehicleOverview() {
+  const [actionMessage, setActionMessage] = useState("");
+
+  function handleRefresh() {
+    setActionMessage("Vehicle overview refreshed");
+  }
+
+  function handleUpdate() {
+    setActionMessage("Vehicle overview is up to date");
+  }
+
+  async function handleShare() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setActionMessage("Link copied successfully");
+    } catch {
+      setActionMessage("Unable to copy link");
+    }
+  }
+
   return (
     <Card className="gap-0 rounded-lg border-[#eeedf0] bg-white py-0 shadow-[0_2px_8px_#28243d0a]">
       <CardHeader className="flex flex-row items-center justify-between px-5 pt-5 sm:px-6 sm:pt-6">
-        <CardTitle className="text-[19px] font-medium text-[#4b465c]">
-          Vehicle Overview
-        </CardTitle>
+        <div className="min-w-0">
+          <CardTitle className="text-[19px] font-medium text-[#4b465c]">
+            Vehicle Overview
+          </CardTitle>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Vehicle overview options"
-          className="size-8 rounded-full text-[#a5a2ad]"
-        >
-          <MoreVertical size={19} />
-        </Button>
+          {actionMessage && (
+            <p role="status" className="mt-1 text-xs text-[#7367f0]">
+              {actionMessage}
+            </p>
+          )}
+        </div>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Vehicle overview options"
+                className="size-8 rounded-full text-[#a5a2ad] hover:bg-[#f3f2ff] hover:text-[#7367f0]"
+              />
+            }
+          >
+            <MoreVertical size={19} />
+          </DropdownMenuTrigger>
+
+          <DropdownMenuContent
+            align="end"
+            sideOffset={8}
+            className="min-w-[130px] rounded-md border border-[#eeedf0] bg-white p-1 shadow-lg"
+          >
+            <DropdownMenuItem
+              onClick={handleRefresh}
+              className="flex cursor-pointer items-center gap-3 px-3 py-2.5 text-sm text-[#4b465c] focus:bg-[#f3f2ff] focus:text-[#7367f0]"
+            >
+              <RefreshCw size={16} />
+              Refresh
+            </DropdownMenuItem>
+
+            <DropdownMenuItem
+              onClick={handleUpdate}
+              className="flex cursor-pointer items-center gap-3 px-3 py-2.5 text-sm text-[#4b465c] focus:bg-[#f3f2ff] focus:text-[#7367f0]"
+            >
+              <PencilLine size={16} />
+              Update
+            </DropdownMenuItem>
+
+            <DropdownMenuItem
+              onClick={handleShare}
+              className="flex cursor-pointer items-center gap-3 px-3 py-2.5 text-sm text-[#4b465c] focus:bg-[#f3f2ff] focus:text-[#7367f0]"
+            >
+              <Share2 size={16} />
+              Share
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </CardHeader>
 
       <CardContent className="px-5 pb-5 pt-6 sm:px-6 sm:pb-6">
-        {/* Vehicle labels */}
         <div className="grid grid-cols-4 gap-3 text-[13px] text-[#8a8697] sm:text-[15px]">
           {vehicleStates.map((state) => (
             <div key={state.label} className="min-w-0">
               <p className="truncate">{state.label}</p>
-
               <div className="mt-2 h-[11px] border-l-2 border-[#e7e7e9]" />
             </div>
           ))}
         </div>
 
-        {/* Segmented progress bar */}
         <div className="mt-2 flex h-[49px] w-full overflow-hidden rounded-lg">
           {vehicleStates.map((state) => (
             <div
@@ -179,14 +248,11 @@ function VehicleOverview() {
                 color: state.textColor,
               }}
             >
-              <span className="truncate">
-                {state.percentage}
-              </span>
+              <span className="truncate">{state.percentage}</span>
             </div>
           ))}
         </div>
 
-        {/* Vehicle status rows */}
         <div className="mt-6">
           {vehicleStates.map((state) => {
             const Icon = state.icon;
@@ -202,7 +268,6 @@ function VehicleOverview() {
                     strokeWidth={1.9}
                     className="shrink-0 text-[#4b465c]"
                   />
-
                   <span className="truncate text-[#5d596c]">
                     {state.label}
                   </span>
@@ -224,17 +289,19 @@ function VehicleOverview() {
   );
 }
 
-const shipmentData = [
-  { day: "1 Jan", shipment: 37, delivery: 23 },
-  { day: "2 Jan", shipment: 44, delivery: 28 },
-  { day: "3 Jan", shipment: 33, delivery: 23 },
-  { day: "4 Jan", shipment: 38, delivery: 32 },
-  { day: "5 Jan", shipment: 32, delivery: 25 },
-  { day: "6 Jan", shipment: 47, delivery: 42 },
-  { day: "7 Jan", shipment: 44, delivery: 32 },
-  { day: "8 Jan", shipment: 40, delivery: 32 },
-  { day: "9 Jan", shipment: 42, delivery: 26 },
-  { day: "10 Jan", shipment: 37, delivery: 24 },
+const months = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 const chart = {
@@ -250,8 +317,14 @@ function getChartY(value) {
   return chart.bottom - (value / 50) * (chart.bottom - chart.top);
 }
 
-function getChartX(index) {
-  return chart.left + 18 + index * 52;
+function getChartX(index, count) {
+  if (count <= 1) return (chart.left + chart.right) / 2;
+
+  return (
+    chart.left +
+    18 +
+    index * ((chart.right - chart.left - 36) / (count - 1))
+  );
 }
 
 function createSmoothPath(points) {
@@ -273,151 +346,411 @@ function createSmoothPath(points) {
 }
 
 function ShipmentStatistics() {
+  const [selectedMonth, setSelectedMonth] = useState("January");
+  const [shipmentData, setShipmentData] = useState([]);
+  const [totalDeliveries, setTotalDeliveries] = useState("23.8k");
+  const [showShipment, setShowShipment] = useState(true);
+  const [showDelivery, setShowDelivery] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadShipmentData() {
+      setLoading(true);
+      setError("");
+      setActiveIndex(null);
+
+      try {
+        const response = await fetch(
+          `/api/logistics/shipment-statistics?month=${selectedMonth}`,
+          { signal: controller.signal, cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("Could not load shipment statistics.");
+        }
+
+        const result = await response.json();
+
+        setShipmentData(Array.isArray(result.data) ? result.data : []);
+        setTotalDeliveries(result.totalDeliveries ?? "0");
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError("Unable to load chart data. Please try again.");
+          setShipmentData([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadShipmentData();
+
+    return () => controller.abort();
+  }, [selectedMonth]);
+
   const deliveryPoints = shipmentData.map((item, index) => ({
-    x: getChartX(index),
-    y: getChartY(item.delivery),
+    x: getChartX(index, shipmentData.length),
+    y: getChartY(Number(item.delivery) || 0),
   }));
 
   const deliveryPath = createSmoothPath(deliveryPoints);
 
+  const activeItem =
+    activeIndex !== null ? shipmentData[activeIndex] : null;
+
+  const activeX =
+    activeIndex !== null
+      ? getChartX(activeIndex, shipmentData.length)
+      : 0;
+
+  const activeY =
+    activeItem && showDelivery
+      ? getChartY(Number(activeItem.delivery) || 0)
+      : activeItem
+        ? getChartY(Number(activeItem.shipment) || 0)
+        : 0;
+
+  const tooltipX = Math.max(
+    65,
+    Math.min(activeX - 65, chart.right - 145)
+  );
+
+  const tooltipY = Math.max(28, activeY - 83);
+
+  function toggleShipment() {
+    setShowShipment((current) => !current);
+  }
+
+  function toggleDelivery() {
+    setShowDelivery((current) => !current);
+  }
+
   return (
     <Card className="gap-0 rounded-lg border-[#eeedf0] bg-white py-0 shadow-[0_2px_8px_#28243d0a]">
-      <CardHeader className="flex flex-row items-start justify-between px-5 pt-5 sm:px-6 sm:pt-6">
+      <CardHeader className="flex flex-row items-start justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
         <div className="min-w-0">
           <CardTitle className="text-[19px] font-medium text-[#4b465c]">
             Shipment Statistics
           </CardTitle>
 
           <CardDescription className="mt-1 text-sm text-[#a5a2ad]">
-            Total number of deliveries 23.8k
+            Total number of deliveries {totalDeliveries}
           </CardDescription>
         </div>
 
-        <div className="flex shrink-0 overflow-hidden rounded-md border border-[#e7e5ff] bg-[#f3f2ff]">
-          <Button
-            variant="ghost"
-            className="h-[34px] rounded-none px-3 text-sm font-normal text-[#7367f0] hover:bg-[#eae8ff] hover:text-[#7367f0]"
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                variant="ghost"
+                aria-label="Select month"
+                className="h-[36px] shrink-0 gap-3 rounded-md border border-[#e7e5ff] bg-[#f3f2ff] px-3 text-sm font-normal text-[#7367f0] hover:bg-[#eae8ff] hover:text-[#7367f0]"
+              />
+            }
           >
-            January
-          </Button>
+            {selectedMonth}
+            <span className="ml-1 border-l border-[#dcd8ff] pl-3">
+              <ChevronDown size={16} />
+            </span>
+          </DropdownMenuTrigger>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="Select month"
-            className="size-[34px] rounded-none border-l border-[#dcd8ff] text-[#7367f0] hover:bg-[#eae8ff]"
+          <DropdownMenuContent
+            align="end"
+            sideOffset={6}
+            className="max-h-[320px] min-w-[145px] overflow-y-auto rounded-md border border-[#eeedf0] bg-white p-1 shadow-lg"
           >
-            <ChevronDown size={16} />
-          </Button>
-        </div>
+            {months.map((month) => (
+              <DropdownMenuItem
+                key={month}
+                onClick={() => setSelectedMonth(month)}
+                className={`cursor-pointer px-3 py-2.5 text-sm ${
+                  selectedMonth === month
+                    ? "bg-[#f0eeff] text-[#7367f0]"
+                    : "text-[#4b465c] focus:bg-[#f3f2ff] focus:text-[#7367f0]"
+                }`}
+              >
+                {month}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </CardHeader>
 
       <CardContent className="px-4 pb-5 pt-5 sm:px-6 sm:pb-6">
-        <div className="w-full overflow-hidden">
-          <svg
-            viewBox={`0 0 ${chart.width} ${chart.height}`}
-            className="h-auto w-full"
-            role="img"
-            aria-label="Shipment columns and delivery line chart from January 1 to January 10"
-          >
-            {/* Horizontal grid and Y-axis labels */}
-            {[0, 10, 20, 30, 40, 50].map((value) => {
-              const y = getChartY(value);
+        {error ? (
+          <div className="flex min-h-[280px] items-center justify-center text-sm text-[#ea5455]">
+            {error}
+          </div>
+        ) : loading ? (
+          <div className="flex min-h-[280px] items-center justify-center text-sm text-[#a5a2ad]">
+            Loading {selectedMonth} statistics...
+          </div>
+        ) : (
+          <div className="w-full overflow-hidden">
+            <svg
+              viewBox={`0 0 ${chart.width} ${chart.height}`}
+              className="h-auto w-full overflow-visible"
+              role="img"
+              aria-label={`${selectedMonth} shipment and delivery statistics chart`}
+              onMouseLeave={() => setActiveIndex(null)}
+            >
+              {[0, 10, 20, 30, 40, 50].map((value) => {
+                const y = getChartY(value);
 
-              return (
-                <g key={value}>
-                  <text
-                    x="36"
-                    y={y + 4}
-                    textAnchor="end"
-                    fontSize="12"
-                    fill="#a5a2ad"
-                  >
-                    {value}
-                  </text>
+                return (
+                  <g key={value}>
+                    <text
+                      x="36"
+                      y={y + 4}
+                      textAnchor="end"
+                      fontSize="12"
+                      fill="#a5a2ad"
+                    >
+                      {value}
+                    </text>
 
-                  <line
-                    x1={chart.left}
-                    y1={y}
-                    x2={chart.right}
-                    y2={y}
+                    <line
+                      x1={chart.left}
+                      y1={y}
+                      x2={chart.right}
+                      y2={y}
+                      stroke="#e9e8ec"
+                      strokeWidth="1"
+                      strokeDasharray="5 6"
+                    />
+                  </g>
+                );
+              })}
+
+              {showShipment &&
+                shipmentData.map((item, index) => {
+                  const x = getChartX(index, shipmentData.length);
+                  const y = getChartY(Number(item.shipment) || 0);
+                  const barHeight = chart.bottom - y;
+                  const isActive = activeIndex === index;
+
+                  return (
+                    <g
+                      key={`${item.day}-shipment`}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      onFocus={() => setActiveIndex(index)}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`${item.day}: Shipment ${item.shipment}`}
+                      className="cursor-pointer outline-none"
+                    >
+                      <rect
+                        x={x - 15}
+                        y={chart.top}
+                        width="30"
+                        height={chart.bottom - chart.top}
+                        fill="transparent"
+                      />
+
+                      <rect
+                        x={x - 9}
+                        y={y}
+                        width="18"
+                        height={barHeight}
+                        rx="5"
+                        fill={
+                          isActive ? "#ffc36e" : "#ff9f43"
+                        }
+                        opacity={
+                          activeIndex !== null && !isActive ? 0.35 : 1
+                        }
+                        className="transition-all duration-200"
+                      />
+                    </g>
+                  );
+                })}
+
+              {showDelivery && (
+                <>
+                  <path
+                    d={deliveryPath}
+                    fill="none"
+                    stroke="#7367f0"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    opacity={
+                      activeIndex !== null && !showShipment ? 0.45 : 1
+                    }
+                  />
+
+                  {deliveryPoints.map((point, index) => (
+                    <g
+                      key={`${shipmentData[index].day}-delivery`}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      onFocus={() => setActiveIndex(index)}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`${shipmentData[index].day}: Delivery ${shipmentData[index].delivery}`}
+                      className="cursor-pointer outline-none"
+                    >
+                      <circle
+                        cx={point.x}
+                        cy={point.y}
+                        r="11"
+                        fill="transparent"
+                      />
+                      <circle
+                        cx={point.x}
+                        cy={point.y}
+                        r={activeIndex === index ? "6.5" : "5"}
+                        fill="#ffffff"
+                        stroke="#7367f0"
+                        strokeWidth="2.5"
+                        className="transition-all duration-200"
+                      />
+                    </g>
+                  ))}
+                </>
+              )}
+
+              {shipmentData.map((item, index) => (
+                <text
+                  key={`${item.day}-label`}
+                  x={getChartX(index, shipmentData.length)}
+                  y="263"
+                  fontSize="11"
+                  textAnchor="middle"
+                  fill="#a5a2ad"
+                >
+                  {item.day}
+                </text>
+              ))}
+
+              {activeItem && (
+                <g pointerEvents="none">
+                  <rect
+                    x={tooltipX}
+                    y={tooltipY}
+                    width="145"
+                    height="76"
+                    rx="7"
+                    fill="#ffffff"
                     stroke="#e9e8ec"
                     strokeWidth="1"
-                    strokeDasharray="5 6"
+                    filter="drop-shadow(0px 3px 8px #28243d18)"
                   />
+
+                  <text
+                    x={tooltipX + 12}
+                    y={tooltipY + 18}
+                    fontSize="11"
+                    fontWeight="600"
+                    fill="#4b465c"
+                  >
+                    {activeItem.day}
+                  </text>
+
+                  {showShipment && (
+                    <>
+                      <circle
+                        cx={tooltipX + 17}
+                        cy={tooltipY + 39}
+                        r="5"
+                        fill="#ff9f43"
+                      />
+                      <text
+                        x={tooltipX + 30}
+                        y={tooltipY + 43}
+                        fontSize="11"
+                        fill="#6f6b7d"
+                      >
+                        Shipment:
+                      </text>
+                      <text
+                        x={tooltipX + 119}
+                        y={tooltipY + 43}
+                        fontSize="11"
+                        textAnchor="end"
+                        fontWeight="600"
+                        fill="#4b465c"
+                      >
+                        {activeItem.shipment}
+                      </text>
+                    </>
+                  )}
+
+                  {showDelivery && (
+                    <>
+                      <circle
+                        cx={tooltipX + 17}
+                        cy={tooltipY + (showShipment ? 62 : 42)}
+                        r="5"
+                        fill="#7367f0"
+                      />
+                      <text
+                        x={tooltipX + 30}
+                        y={tooltipY + (showShipment ? 66 : 46)}
+                        fontSize="11"
+                        fill="#6f6b7d"
+                      >
+                        Delivery:
+                      </text>
+                      <text
+                        x={tooltipX + 119}
+                        y={tooltipY + (showShipment ? 66 : 46)}
+                        fontSize="11"
+                        textAnchor="end"
+                        fontWeight="600"
+                        fill="#4b465c"
+                      >
+                        {activeItem.delivery}
+                      </text>
+                    </>
+                  )}
                 </g>
-              );
-            })}
+              )}
+            </svg>
+          </div>
+        )}
 
-            {/* Shipment bars */}
-            {shipmentData.map((item, index) => {
-              const x = getChartX(index);
-              const y = getChartY(item.shipment);
-              const barHeight = chart.bottom - y;
-
-              return (
-                <rect
-                  key={item.day}
-                  x={x - 9}
-                  y={y}
-                  width="18"
-                  height={barHeight}
-                  rx="5"
-                  fill="#ff9f43"
-                />
-              );
-            })}
-
-            {/* Delivery smooth line */}
-            <path
-              d={deliveryPath}
-              fill="none"
-              stroke="#7367f0"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-
-            {/* Delivery point markers */}
-            {deliveryPoints.map((point, index) => (
-              <circle
-                key={shipmentData[index].day}
-                cx={point.x}
-                cy={point.y}
-                r="5"
-                fill="#ffffff"
-                stroke="#7367f0"
-                strokeWidth="2.5"
-              />
-            ))}
-
-            {/* X-axis labels */}
-            {shipmentData.map((item, index) => (
-              <text
-                key={item.day}
-                x={getChartX(index)}
-                y="263"
-                fontSize="11"
-                textAnchor="middle"
-                fill="#a5a2ad"
-              >
-                {item.day}
-              </text>
-            ))}
-          </svg>
-        </div>
-
-        {/* Legend */}
         <div className="mt-3 flex flex-wrap justify-center gap-3">
-          <div className="flex items-center gap-2 rounded-md border border-[#eeedf0] px-3 py-2 text-sm text-[#5d596c]">
-            <span className="size-2.5 rounded-full bg-[#ff9f43]" />
+          <button
+            type="button"
+            onClick={toggleShipment}
+            aria-pressed={showShipment}
+            className={`flex items-center gap-2 rounded-md border px-3 py-2 text-sm transition-all ${
+              showShipment
+                ? "border-[#eeedf0] text-[#5d596c]"
+                : "border-[#eeedf0] text-[#c8c5ce] opacity-60"
+            }`}
+          >
+            <span
+              className={`size-2.5 rounded-full ${
+                showShipment ? "bg-[#ff9f43]" : "bg-[#f6d8b9]"
+              }`}
+            />
             Shipment
-          </div>
+          </button>
 
-          <div className="flex items-center gap-2 rounded-md border border-[#eeedf0] px-3 py-2 text-sm text-[#5d596c]">
-            <span className="size-2.5 rounded-full bg-[#7367f0]" />
+          <button
+            type="button"
+            onClick={toggleDelivery}
+            aria-pressed={showDelivery}
+            className={`flex items-center gap-2 rounded-md border px-3 py-2 text-sm transition-all ${
+              showDelivery
+                ? "border-[#eeedf0] text-[#5d596c]"
+                : "border-[#eeedf0] text-[#c8c5ce] opacity-60"
+            }`}
+          >
+            <span
+              className={`size-2.5 rounded-full ${
+                showDelivery ? "bg-[#7367f0]" : "bg-[#dcd8ff]"
+              }`}
+            />
             Delivery
-          </div>
+          </button>
         </div>
       </CardContent>
     </Card>
@@ -427,14 +760,12 @@ function ShipmentStatistics() {
 export default function LogisticsDashboard() {
   return (
     <div className="space-y-6">
-      {/* Statistics */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {statistics.map((item) => (
           <StatisticCard key={item.label} item={item} />
         ))}
       </div>
 
-      {/* Vehicle Overview and Shipment Statistics */}
       <div className="grid grid-cols-1 items-start gap-6 2xl:grid-cols-2">
         <VehicleOverview />
         <ShipmentStatistics />
