@@ -25,12 +25,22 @@ import {
 } from "@/components/ui/table";
 
 import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+
+import {
   CarFront,
   MoreVertical,
   ChevronsLeft,
   ChevronLeft,
   ChevronRight,
   ChevronsRight,
+  RefreshCw,
+  Download,
+  Share2,
 } from "lucide-react";
 
 /* -------------------- Vehicle Data -------------------- */
@@ -113,7 +123,6 @@ function VehicleProgress({ value }) {
 function VehicleRow({ vehicle, selected, onSelect }) {
   return (
     <TableRow className="h-[61px] border-b border-[#E8E7EC] hover:bg-[#FAFAFC]">
-
       <TableCell className="px-2 text-center align-middle">
         <Checkbox
           checked={selected}
@@ -158,7 +167,6 @@ function VehicleRow({ vehicle, selected, onSelect }) {
       <TableCell className="px-3 align-middle">
         <VehicleProgress value={vehicle.progress} />
       </TableCell>
-
     </TableRow>
   );
 }
@@ -199,6 +207,7 @@ function PageButton({
 export default function LogisticsTable() {
   const [currentPage, setCurrentPage] = useState(3);
   const [selectedIds, setSelectedIds] = useState([]);
+  const [actionMessage, setActionMessage] = useState("");
 
   const totalPages = Math.ceil(vehicles.length / PAGE_SIZE);
 
@@ -247,25 +256,121 @@ export default function LogisticsTable() {
     setCurrentPage(Math.max(1, Math.min(page, totalPages)));
   }
 
+  /* -------------------- Menu Actions -------------------- */
+
+  function handleRefresh() {
+    setCurrentPage(1);
+    setSelectedIds([]);
+    setActionMessage("Vehicle table refreshed.");
+  }
+
+  function handleDownload() {
+    const headers = [
+      "Vehicle ID",
+      "Starting Route",
+      "Ending Route",
+      "Warning",
+      "Progress",
+    ];
+
+    const rows = vehicles.map((vehicle) => [
+      vehicle.id,
+      vehicle.start,
+      vehicle.end,
+      vehicle.warning,
+      `${vehicle.progress}%`,
+    ]);
+
+    const csvContent = [
+      headers,
+      ...rows,
+    ]
+      .map((row) =>
+        row
+          .map((value) => `"${String(value).replace(/"/g, '""')}"`)
+          .join(",")
+      )
+      .join("\n");
+
+    const blob = new Blob(
+      ["\uFEFF" + csvContent],
+      { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "vehicles-report.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+    setActionMessage("Vehicle report downloaded.");
+  }
+
+  async function handleShare() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setActionMessage("Page link copied to clipboard.");
+    } catch {
+      setActionMessage("Could not copy the page link.");
+    }
+  }
+
   return (
     <>
       <section className="mt-6 w-full min-w-0 max-w-full">
-
         <Card className="!flex !w-full !min-w-0 !max-w-full !flex-col !gap-0 !overflow-hidden !rounded-lg !border !border-[#EBE9F1] !bg-white !p-0 !text-[#4B465C] !shadow-[0_3px_12px_rgba(75,70,92,0.07)]">
 
           {/* Header */}
 
           <CardHeader className="!flex !h-[72px] !min-h-[72px] !flex-row !items-center !justify-between !gap-0 !border-b !border-[#E8E7EC] !px-4 !py-0 sm:!h-[84px] sm:!min-h-[84px] sm:!px-6">
-
             <CardTitle className="!text-[17px] !font-medium !leading-6 !text-[#4B465C] sm:!text-[18px]">
               Course you are taking
             </CardTitle>
 
-            <MoreVertical
-              size={19}
-              className="shrink-0 text-[#A5A3AE]"
-            />
+            <DropdownMenu>
+             <DropdownMenuTrigger
+  aria-label="Vehicle table options"
+  className="flex size-9 items-center justify-center rounded-lg text-[#A5A3AE] outline-none transition-colors hover:bg-[#F5F5F7] hover:text-[#7367F0] focus-visible:ring-2 focus-visible:ring-[#7367F0]/30"
+>
+  <MoreVertical size={19} />
+</DropdownMenuTrigger>
 
+              <DropdownMenuContent
+                align="end"
+                sideOffset={8}
+                className="w-44 rounded-lg border border-[#EBE9F1] bg-white p-1.5 shadow-lg"
+              >
+                <DropdownMenuItem
+                  onSelect={handleRefresh}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2.5 text-[13px] text-[#4B465C] focus:bg-[#F5F4FF] focus:text-[#7367F0]"
+                >
+                  <RefreshCw size={16} />
+                  Refresh
+                </DropdownMenuItem>
+
+                <DropdownMenuItem
+                  onSelect={handleDownload}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2.5 text-[13px] text-[#4B465C] focus:bg-[#F5F4FF] focus:text-[#7367F0]"
+                >
+                  <Download size={16} />
+                  Download
+                </DropdownMenuItem>
+
+                <DropdownMenuItem
+                  onSelect={handleShare}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2.5 text-[13px] text-[#4B465C] focus:bg-[#F5F4FF] focus:text-[#7367F0]"
+                >
+                  <Share2 size={16} />
+                  Share
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </CardHeader>
 
           <CardContent className="!w-full !min-w-0 !p-0">
@@ -283,9 +388,7 @@ export default function LogisticsTable() {
               aria-label="Vehicles table, scroll horizontally to see all columns"
               tabIndex={0}
             >
-
               <Table className="w-full min-w-[1050px] table-fixed border-collapse">
-
                 <colgroup>
                   <col style={{ width: "4.3%" }} />
                   <col style={{ width: "18%" }} />
@@ -297,7 +400,6 @@ export default function LogisticsTable() {
 
                 <TableHeader>
                   <TableRow className="!h-[60px] !border-b !border-[#E8E7EC] hover:!bg-transparent">
-
                     <TableHead className="!px-2 text-center align-middle">
                       <Checkbox
                         checked={allCurrentSelected}
@@ -329,7 +431,6 @@ export default function LogisticsTable() {
                     <TableHead className="!px-3 text-left align-middle text-[13px] font-medium uppercase text-[#4B465C]">
                       Progress
                     </TableHead>
-
                   </TableRow>
                 </TableHeader>
 
@@ -343,20 +444,29 @@ export default function LogisticsTable() {
                     />
                   ))}
                 </TableBody>
-
               </Table>
             </div>
 
-            {/* Pagination - Outside Scroll Area */}
+            {/* Action Feedback */}
+
+            {actionMessage && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="border-t border-[#E8E7EC] px-4 py-2 text-[12px] text-[#7367F0] sm:px-6"
+              >
+                {actionMessage}
+              </div>
+            )}
+
+            {/* Pagination */}
 
             <div className="flex min-w-0 flex-col items-center gap-3 px-3 py-4 sm:flex-row sm:justify-between sm:px-6">
-
               <p className="text-[12px] text-[#A5A3AE] sm:text-[14px]">
                 Showing {startEntry} to {endEntry} of {vehicles.length} entries
               </p>
 
               <div className="flex w-full items-center justify-center gap-1 sm:w-auto sm:gap-1.5">
-
                 <PageButton
                   label="First page"
                   disabled={currentPage === 1}
@@ -403,10 +513,8 @@ export default function LogisticsTable() {
                 >
                   <ChevronsRight size={15} />
                 </PageButton>
-
               </div>
             </div>
-
           </CardContent>
         </Card>
       </section>
@@ -414,7 +522,6 @@ export default function LogisticsTable() {
       {/* Footer */}
 
       <footer className="mt-8 flex w-full min-w-0 flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-6 text-[13px] text-[#A5A3AE] sm:text-[14px]">
-
         <p>
           © 2026, Made with{" "}
           <span className="text-[#EA5455]">♥</span> by{" "}
@@ -440,7 +547,6 @@ export default function LogisticsTable() {
             Support
           </span>
         </div>
-
       </footer>
     </>
   );
