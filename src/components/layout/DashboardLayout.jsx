@@ -47,9 +47,11 @@ export default function DashboardLayout({ children }) {
 
       {/* Main Content */}
       <div className="min-h-screen md:ml-[280px]">
-        <div className="px-4 pt-4 sm:px-6 lg:px-7">
+        <div className="sticky top-0 z-[600] bg-[#f8f7fa] px-4 pt-4 sm:px-6 lg:px-7">
           <Header onMenuClick={() => setSidebarOpen(true)} />
+        </div>
 
+        <div className="px-4 sm:px-6 lg:px-7">
           <main className="pb-8 pt-[18px]">
             {children}
           </main>
@@ -62,7 +64,7 @@ export default function DashboardLayout({ children }) {
         variant="default"
         size="icon"
         aria-label="Theme customization"
-        className="fixed right-0 top-[31%] z-30 h-10 w-10 rounded-l-lg rounded-r-none bg-[#7367f0] text-white shadow-lg hover:bg-[#6257df]"
+        className="fixed right-0 top-[31%] z-[650] h-10 w-10 rounded-l-lg rounded-r-none bg-[#7367f0] text-white shadow-lg hover:bg-[#6257df]"
       >
         <Settings size={20} />
       </Button>

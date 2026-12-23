@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -352,6 +353,7 @@ function ShipmentStatistics() {
   const [showShipment, setShowShipment] = useState(true);
   const [showDelivery, setShowDelivery] = useState(true);
   const [activeIndex, setActiveIndex] = useState(null);
+  const [hoveredShipmentIndex, setHoveredShipmentIndex] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -362,6 +364,7 @@ function ShipmentStatistics() {
       setLoading(true);
       setError("");
       setActiveIndex(null);
+      setHoveredShipmentIndex(null);
 
       try {
         const response = await fetch(
@@ -425,10 +428,16 @@ function ShipmentStatistics() {
 
   function toggleShipment() {
     setShowShipment((current) => !current);
+    setHoveredShipmentIndex(null);
   }
 
   function toggleDelivery() {
     setShowDelivery((current) => !current);
+  }
+
+  function handleChartMouseLeave() {
+    setActiveIndex(null);
+    setHoveredShipmentIndex(null);
   }
 
   return (
@@ -498,7 +507,7 @@ function ShipmentStatistics() {
               className="h-auto w-full overflow-visible"
               role="img"
               aria-label={`${selectedMonth} shipment and delivery statistics chart`}
-              onMouseLeave={() => setActiveIndex(null)}
+              onMouseLeave={handleChartMouseLeave}
             >
               {[0, 10, 20, 30, 40, 50].map((value) => {
                 const y = getChartY(value);
@@ -533,13 +542,19 @@ function ShipmentStatistics() {
                   const x = getChartX(index, shipmentData.length);
                   const y = getChartY(Number(item.shipment) || 0);
                   const barHeight = chart.bottom - y;
-                  const isActive = activeIndex === index;
+                  const isHovered = hoveredShipmentIndex === index;
 
                   return (
                     <g
                       key={`${item.day}-shipment`}
-                      onMouseEnter={() => setActiveIndex(index)}
-                      onFocus={() => setActiveIndex(index)}
+                      onMouseEnter={() => {
+                        setActiveIndex(index);
+                        setHoveredShipmentIndex(index);
+                      }}
+                      onFocus={() => {
+                        setActiveIndex(index);
+                        setHoveredShipmentIndex(index);
+                      }}
                       tabIndex={0}
                       role="button"
                       aria-label={`${item.day}: Shipment ${item.shipment}`}
@@ -559,13 +574,8 @@ function ShipmentStatistics() {
                         width="18"
                         height={barHeight}
                         rx="5"
-                        fill={
-                          isActive ? "#ffc36e" : "#ff9f43"
-                        }
-                        opacity={
-                          activeIndex !== null && !isActive ? 0.35 : 1
-                        }
-                        className="transition-all duration-200"
+                        fill={isHovered ? "#ffc36e" : "#ff9f43"}
+                        className="transition-colors duration-200"
                       />
                     </g>
                   );
@@ -580,16 +590,19 @@ function ShipmentStatistics() {
                     strokeWidth="3"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    opacity={
-                      activeIndex !== null && !showShipment ? 0.45 : 1
-                    }
                   />
 
                   {deliveryPoints.map((point, index) => (
                     <g
                       key={`${shipmentData[index].day}-delivery`}
-                      onMouseEnter={() => setActiveIndex(index)}
-                      onFocus={() => setActiveIndex(index)}
+                      onMouseEnter={() => {
+                        setActiveIndex(index);
+                        setHoveredShipmentIndex(null);
+                      }}
+                      onFocus={() => {
+                        setActiveIndex(index);
+                        setHoveredShipmentIndex(null);
+                      }}
                       tabIndex={0}
                       role="button"
                       aria-label={`${shipmentData[index].day}: Delivery ${shipmentData[index].delivery}`}

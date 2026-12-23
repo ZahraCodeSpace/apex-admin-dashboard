@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -183,4 +184,50 @@
 .apex-scrollbar::-webkit-scrollbar-thumb {
   background: #d7d5df;
   border-radius: 10px;
+}
+
+/* APEX Sidebar - Smooth Collapsible Animation */
+
+[data-slot="collapsible-content"] {
+  box-sizing: border-box;
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    height 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: height;
+}
+
+[data-slot="collapsible-content"]:is(
+  [data-starting-style],
+  [data-ending-style]
+) {
+  height: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="collapsible-content"] {
+    transition-duration: 0.01ms;
+    will-change: auto;
+  }
+}
+
+
+
+/* Sidebar submenu animation */
+
+[data-slot="collapsible-content"] {
+  box-sizing: border-box;
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition: height 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-slot="collapsible-content"]:is(
+  [data-starting-style],
+  [data-ending-style]
+) {
+  height: 0;
 }

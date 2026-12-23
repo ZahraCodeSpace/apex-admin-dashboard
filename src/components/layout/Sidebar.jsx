@@ -1,27 +1,21 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import {
-  ChevronDown,
-  Circle,
-  X,
-} from "lucide-react";
+import { ChevronDown, Circle, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-
 import { navigationSections } from "./navigation";
+
+const OPEN_DURATION = 700;
+const CLOSE_DURATION = 550;
+const ANIMATION_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 function matchesPath(item, pathname) {
   if (item.href) {
@@ -31,9 +25,11 @@ function matchesPath(item, pathname) {
     );
   }
 
-  return item.children?.some((child) =>
-    matchesPath(child, pathname)
-  ) ?? false;
+  return (
+    item.children?.some((child) =>
+      matchesPath(child, pathname)
+    ) ?? false
+  );
 }
 
 function findActiveGroup(items, pathname) {
@@ -46,11 +42,98 @@ function findActiveGroup(items, pathname) {
   );
 }
 
+/* Smooth height animation independent of Base UI */
+
+function AnimatedSubmenu({ open, id, children }) {
+  const panelRef = useRef(null);
+  const animationRef = useRef(null);
+
+  const previousOpen = useRef(open);
+  const initialHeight = useRef(open ? "auto" : "0px");
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+
+    if (!panel || previousOpen.current === open) {
+      return;
+    }
+
+    previousOpen.current = open;
+
+    // Preserve the current visual height when reversing an animation.
+    const currentHeight = panel.getBoundingClientRect().height;
+
+    if (animationRef.current) {
+      animationRef.current.cancel();
+      animationRef.current = null;
+    }
+
+    panel.style.height = `${currentHeight}px`;
+
+    // Measure the real content height.
+    const targetHeight = open ? panel.scrollHeight : 0;
+
+    // Make sure the starting height is applied before animating.
+    void panel.offsetHeight;
+
+    const animation = panel.animate(
+      [
+        { height: `${currentHeight}px` },
+        { height: `${targetHeight}px` },
+      ],
+      {
+        duration: open ? OPEN_DURATION : CLOSE_DURATION,
+        easing: ANIMATION_EASING,
+        fill: "forwards",
+      }
+    );
+
+    animationRef.current = animation;
+
+    animation.onfinish = () => {
+      if (animationRef.current !== animation) {
+        return;
+      }
+
+      // Keep the correct final height after the animation.
+      panel.style.height = open ? "auto" : "0px";
+
+      animationRef.current = null;
+      animation.cancel();
+    };
+  }, [open]);
+
+  useEffect(() => {
+    return () => {
+      if (animationRef.current) {
+        animationRef.current.cancel();
+        animationRef.current = null;
+      }
+    };
+  }, []);
+
+  return (
+    <div
+      ref={panelRef}
+      id={id}
+      aria-hidden={!open}
+      inert={!open}
+      style={{
+        height: initialHeight.current,
+        overflow: "hidden",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
 function NavigationList({
   items,
   level = 0,
   pathname,
   onNavigate,
+  parentKey = "root",
 }) {
   const [openItem, setOpenItem] = useState(() =>
     findActiveGroup(items, pathname)
@@ -93,16 +176,19 @@ function NavigationList({
         const inactiveClass =
           "text-[#5d596c] hover:bg-[#f5f4ff] hover:text-[#7367f0]";
 
+        const panelId = `sidebar-submenu-${parentKey}-${item.id}`;
+
         if (hasChildren) {
           return (
-            <Collapsible
-              key={item.id}
-              open={isOpen}
-              onOpenChange={(nextOpen) =>
-                setOpenItem(nextOpen ? item.id : null)
-              }
-            >
-              <CollapsibleTrigger
+            <div key={item.id}>
+              <Button
+                type="button"
+                variant="ghost"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() =>
+                  setOpenItem(isOpen ? null : item.id)
+                }
                 className={`${commonClass} ${height} ${spacing} ${
                   isActive ? activeClass : inactiveClass
                 }`}
@@ -140,11 +226,14 @@ function NavigationList({
                     isOpen ? "rotate-180" : "rotate-0"
                   }`}
                 />
-              </CollapsibleTrigger>
+              </Button>
 
-              <CollapsibleContent className="overflow-hidden">
+              <AnimatedSubmenu
+                id={panelId}
+                open={isOpen}
+              >
                 <div
-                  className={`ml-3 mt-1 space-y-1 border-l border-[#e7e7e9] pl-2 ${
+                  className={`ml-3 space-y-1 border-l border-[#e7e7e9] pl-2 pt-1 ${
                     level > 0 ? "ml-2 border-[#eeedf0]" : ""
                   }`}
                 >
@@ -153,29 +242,32 @@ function NavigationList({
                     level={level + 1}
                     pathname={pathname}
                     onNavigate={onNavigate}
+                    parentKey={`${parentKey}-${item.id}`}
                   />
                 </div>
-              </CollapsibleContent>
-            </Collapsible>
+              </AnimatedSubmenu>
+            </div>
           );
         }
 
         return (
-    <Button
-  key={item.href || item.title}
-  variant="ghost"
-  nativeButton={false}
-  render={
-    <Link
-      href={item.href}
-      onClick={onNavigate}
-      aria-current={pathname === item.href ? "page" : undefined}
-    />
-  }
-  className={`${commonClass} ${height} ${spacing} ${
-    isActive ? activeClass : inactiveClass
-  }`}
->
+          <Button
+            key={item.href || item.title}
+            variant="ghost"
+            nativeButton={false}
+            render={
+              <Link
+                href={item.href}
+                onClick={onNavigate}
+                aria-current={
+                  pathname === item.href ? "page" : undefined
+                }
+              />
+            }
+            className={`${commonClass} ${height} ${spacing} ${
+              isActive ? activeClass : inactiveClass
+            }`}
+          >
             {Icon ? (
               <Icon
                 size={level === 0 ? 20 : 17}
@@ -254,6 +346,7 @@ export default function Sidebar({
                 items={section.items}
                 pathname={pathname}
                 onNavigate={onNavigate}
+                parentKey={section.id}
               />
             </section>
           ))}
