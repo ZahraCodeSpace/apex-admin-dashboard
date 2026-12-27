@@ -11,6 +11,7 @@ import {
   PartyPopper,
   ArrowUpRight,
   X,
+  Check,
 } from "lucide-react";
 
 import OverviewSection from "./OverviewSection";
@@ -23,13 +24,6 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 const CHARACTER_IMAGE_URL =
   "https://demos.pixinvent.com/vuexy-nextjs-admin-template/demo-1/images/illustrations/characters/8.png";
@@ -180,7 +174,6 @@ function ExpensesGauge({ percentage }) {
 function LeadsDonut({ percentage, total }) {
   const [activeSegment, setActiveSegment] = useState(null);
   const [tooltipPosition, setTooltipPosition] = useState(null);
-
   const donutRef = useRef(null);
 
   const segments = [
@@ -193,7 +186,6 @@ function LeadsDonut({ percentage, total }) {
 
   const circumference = 2 * Math.PI * 46;
   const gap = 3.5;
-
   let currentOffset = 0;
 
   const segmentElements = segments.map((segment, index) => {
@@ -201,9 +193,7 @@ function LeadsDonut({ percentage, total }) {
       (segment.percentage / 100) * circumference - gap;
 
     const offset = currentOffset;
-
-    currentOffset +=
-      (segment.percentage / 100) * circumference;
+    currentOffset += (segment.percentage / 100) * circumference;
 
     const middleAngle =
       -90 + ((offset + segmentLength / 2) / circumference) * 360;
@@ -223,7 +213,7 @@ function LeadsDonut({ percentage, total }) {
   const activeData =
     activeSegment !== null ? segmentElements[activeSegment] : null;
 
-  function handleSegmentInteraction(segment) {
+  function handleSegmentHover(segment) {
     if (!donutRef.current) return;
 
     const rect = donutRef.current.getBoundingClientRect();
@@ -260,15 +250,8 @@ function LeadsDonut({ percentage, total }) {
           : anchorY - tooltipHeight - gapFromDonut;
     }
 
-    left = Math.max(
-      8,
-      Math.min(left, window.innerWidth - tooltipWidth - 8)
-    );
-
-    top = Math.max(
-      8,
-      Math.min(top, window.innerHeight - tooltipHeight - 8)
-    );
+    left = Math.max(8, Math.min(left, window.innerWidth - tooltipWidth - 8));
+    top = Math.max(8, Math.min(top, window.innerHeight - tooltipHeight - 8));
 
     setActiveSegment(segment.index);
     setTooltipPosition({ left, top });
@@ -305,25 +288,21 @@ function LeadsDonut({ percentage, total }) {
                 r="46"
                 fill="none"
                 stroke={segment.color}
-                strokeWidth={
-                  activeSegment === segment.index ? "14" : "12"
-                }
+                strokeWidth={activeSegment === segment.index ? "14" : "12"}
                 strokeDasharray={segment.dashArray}
                 strokeDashoffset={segment.dashOffset}
                 strokeLinecap="butt"
                 className="cursor-pointer"
                 style={{
                   opacity:
-                    activeSegment === null ||
-                    activeSegment === segment.index
+                    activeSegment === null || activeSegment === segment.index
                       ? 1
                       : 0.55,
                   transition:
                     "opacity 180ms ease, stroke-width 180ms ease",
-                  touchAction: "manipulation",
                 }}
-                onMouseEnter={() => handleSegmentInteraction(segment)}
-                onClick={() => handleSegmentInteraction(segment)}
+                onMouseEnter={() => handleSegmentHover(segment)}
+                onClick={() => handleSegmentHover(segment)}
               />
             ))}
           </g>
@@ -389,8 +368,8 @@ function LeadsDonut({ percentage, total }) {
 function RevenueBars({ months }) {
   return (
     <div className="flex h-[267px] min-w-0 flex-col">
-      <div className="flex flex-1">
-        <div className="flex w-[42px] shrink-0 flex-col justify-between pb-1 pt-1 text-xs text-[#aaa8b3]">
+      <div className="flex min-w-0 flex-1">
+        <div className="flex w-[34px] shrink-0 flex-col justify-between pb-1 pt-1 text-[10px] text-[#aaa8b3] sm:w-[42px] sm:text-xs">
           <span>300</span>
           <span>200</span>
           <span>100</span>
@@ -409,7 +388,7 @@ function RevenueBars({ months }) {
             ))}
           </div>
 
-          <div className="relative z-10 grid h-full flex-1 grid-cols-9 gap-2">
+          <div className="relative z-10 grid h-full flex-1 grid-cols-9 gap-0.5 sm:gap-2">
             {months.map((item) => (
               <div
                 key={item.month}
@@ -418,9 +397,9 @@ function RevenueBars({ months }) {
                 <div className="flex h-1/2 w-full items-end justify-center">
                   <div
                     title={`Earning: ${item.earning}`}
-                    className="w-[14px] max-w-full rounded-full bg-[#7367f0] transition-all duration-500"
+                    className="w-[9px] max-w-full rounded-full bg-[#7367f0] sm:w-[14px]"
                     style={{
-                      height: `${(item.earning / 300) * 100}%`,
+                      height: `${Math.min(100, (item.earning / 300) * 100)}%`,
                     }}
                   />
                 </div>
@@ -428,14 +407,14 @@ function RevenueBars({ months }) {
                 <div className="flex h-1/2 w-full items-start justify-center">
                   <div
                     title={`Expense: ${item.expense}`}
-                    className="w-[14px] max-w-full rounded-full bg-[#ff9f43] transition-all duration-500"
+                    className="w-[9px] max-w-full rounded-full bg-[#ff9f43] sm:w-[14px]"
                     style={{
-                      height: `${(item.expense / 200) * 100}%`,
+                      height: `${Math.min(100, (item.expense / 200) * 100)}%`,
                     }}
                   />
                 </div>
 
-                <span className="absolute -bottom-6 whitespace-nowrap text-[11px] text-[#aaa8b3]">
+                <span className="absolute -bottom-6 whitespace-nowrap text-[8px] text-[#aaa8b3] sm:text-[11px]">
                   {item.month}
                 </span>
               </div>
@@ -509,9 +488,7 @@ function StatisticsCard({ statistics }) {
                     {stat.value}
                   </p>
 
-                  <p className="text-sm text-[#777481]">
-                    {stat.label}
-                  </p>
+                  <p className="text-sm text-[#777481]">{stat.label}</p>
                 </div>
               </div>
             );
@@ -522,17 +499,32 @@ function StatisticsCard({ statistics }) {
   );
 }
 
+function parseAmount(value) {
+  const parsed = Number(String(value ?? "").replace(/[^0-9.-]/g, ""));
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function formatAmount(value, originalValue) {
+  const formatted = Math.round(value).toLocaleString("en-US");
+
+  if (typeof originalValue === "string" && originalValue.includes("$")) {
+    return `$${formatted}`;
+  }
+
+  return formatted;
+}
+
 export default function EcommerceDashboard() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   const [selectedYear, setSelectedYear] = useState(2026);
+  const [yearMenuOpen, setYearMenuOpen] = useState(false);
 
-  const [budgetOverrides, setBudgetOverrides] = useState({});
   const [budgetEditorOpen, setBudgetEditorOpen] = useState(false);
   const [budgetIncrease, setBudgetIncrease] = useState("");
-  const [budgetError, setBudgetError] = useState("");
+  const [budgetOverrides, setBudgetOverrides] = useState({});
 
   useEffect(() => {
     let active = true;
@@ -590,49 +582,33 @@ export default function EcommerceDashboard() {
     );
   }
 
-  // Select the actual revenue data belonging to the chosen year.
   const selectedRevenue =
-    data.revenueByYear?.[selectedYear] || data.revenue;
+    data.revenueByYear?.[selectedYear] ??
+    (data.revenue.year === selectedYear ? data.revenue : null) ??
+    data.revenue;
 
-  const currentBudget =
+  const displayedBudget =
     budgetOverrides[selectedYear] ?? selectedRevenue.budget;
 
-  function handleIncreaseBudget() {
-    const increase = Number(
-      String(budgetIncrease).replace(/,/g, "").trim()
-    );
+  function handleSaveBudget(event) {
+    event.preventDefault();
 
-    if (!Number.isFinite(increase) || increase <= 0) {
-      setBudgetError("Enter a valid amount greater than zero.");
-      return;
-    }
+    const increase = parseAmount(budgetIncrease);
 
-    const currentAmount = Number(
-      String(currentBudget).replace(/[$,]/g, "")
-    );
+    if (increase <= 0) return;
 
-    if (!Number.isFinite(currentAmount)) {
-      setBudgetError("The current budget is invalid.");
-      return;
-    }
-
-    const updatedBudget = currentAmount + increase;
+    const currentBudget = parseAmount(displayedBudget);
 
     setBudgetOverrides((current) => ({
       ...current,
-      [selectedYear]: updatedBudget.toLocaleString("en-US"),
+      [selectedYear]: formatAmount(
+        currentBudget + increase,
+        selectedRevenue.budget
+      ),
     }));
 
     setBudgetIncrease("");
-    setBudgetError("");
     setBudgetEditorOpen(false);
-  }
-
-  function handleYearChange(year) {
-    setSelectedYear(year);
-    setBudgetEditorOpen(false);
-    setBudgetIncrease("");
-    setBudgetError("");
   }
 
   return (
@@ -663,13 +639,11 @@ export default function EcommerceDashboard() {
               </Button>
             </div>
 
-            {CHARACTER_IMAGE_URL && (
-              <img
-                src={CHARACTER_IMAGE_URL}
-                alt="Congratulations character"
-                className="pointer-events-none absolute bottom-0 right-2 h-[150px] w-[38%] object-contain object-bottom"
-              />
-            )}
+            <img
+              src={CHARACTER_IMAGE_URL}
+              alt="Congratulations character"
+              className="pointer-events-none absolute bottom-0 right-2 h-[150px] w-[38%] object-contain object-bottom"
+            />
           </CardContent>
         </Card>
 
@@ -718,9 +692,7 @@ export default function EcommerceDashboard() {
                 {data.expenses.value}
               </p>
 
-              <p className="mt-0.5 text-sm text-[#aaa8b3]">
-                Expenses
-              </p>
+              <p className="mt-0.5 text-sm text-[#aaa8b3]">Expenses</p>
 
               <ExpensesGauge percentage={data.expenses.percentage} />
 
@@ -786,52 +758,58 @@ export default function EcommerceDashboard() {
                 </span>
               </div>
 
-              <div className="mt-[26px] overflow-x-auto overflow-y-hidden pb-7">
-                <div className="min-w-[420px]">
-                  <RevenueBars months={selectedRevenue.months} />
-                </div>
+              <div className="mt-[26px] overflow-visible">
+                <RevenueBars months={selectedRevenue.months} />
               </div>
             </div>
 
             {/* RIGHT PANEL */}
 
-            <div className="flex min-h-0 flex-col border-t border-[#eeeef2] p-5 lg:border-l lg:border-t-0 lg:pb-[63px] lg:pt-[68px]">
-              <div className="flex justify-center">
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    render={
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        className="h-10 gap-2 bg-[#eeeaff] px-4 text-[#7367f0] hover:bg-[#e4e0ff]"
-                      />
-                    }
-                  >
-                    {selectedYear}
-                    <ChevronDown size={16} />
-                  </DropdownMenuTrigger>
+            <div className="relative flex min-h-0 flex-col border-t border-[#eeeef2] p-5 pt-8 pb-8 lg:border-l lg:border-t-0 lg:pt-[68px] lg:pb-[63px]">
+              <div className="relative flex justify-center">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setYearMenuOpen((current) => !current);
+                    setBudgetEditorOpen(false);
+                  }}
+                  aria-expanded={yearMenuOpen}
+                  className="h-10 gap-2 bg-[#eeeaff] px-4 text-[#7367f0] hover:bg-[#e4e0ff]"
+                >
+                  {selectedYear}
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform ${
+                      yearMenuOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </Button>
 
-                  <DropdownMenuContent
-                    align="center"
-                    sideOffset={8}
-                    className="z-[100] min-w-[120px]"
-                  >
+                {yearMenuOpen && (
+                  <div className="absolute top-12 z-30 w-[120px] rounded-lg border border-[#eeeef2] bg-white p-1.5 shadow-[0_5px_20px_rgba(47,43,61,0.15)]">
                     {YEARS.map((year) => (
-                      <DropdownMenuItem
+                      <Button
                         key={year}
-                        onSelect={() => handleYearChange(year)}
-                        className={`cursor-pointer ${
+                        type="button"
+                        variant="ghost"
+                        onClick={() => {
+                          setSelectedYear(year);
+                          setYearMenuOpen(false);
+                          setBudgetEditorOpen(false);
+                        }}
+                        className={`h-9 w-full justify-center text-sm ${
                           selectedYear === year
                             ? "bg-[#eeeaff] font-medium text-[#7367f0]"
-                            : ""
+                            : "text-[#777481]"
                         }`}
                       >
                         {year}
-                      </DropdownMenuItem>
+                      </Button>
                     ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                  </div>
+                )}
               </div>
 
               <div className="mt-8 text-center">
@@ -843,7 +821,7 @@ export default function EcommerceDashboard() {
                   <span className="font-medium text-[#444050]">
                     Budget:
                   </span>{" "}
-                  {currentBudget}
+                  {displayedBudget}
                 </p>
               </div>
 
@@ -853,24 +831,28 @@ export default function EcommerceDashboard() {
                 <Button
                   type="button"
                   onClick={() => {
-                    setBudgetEditorOpen((open) => !open);
-                    setBudgetError("");
-                    setBudgetIncrease("");
+                    setBudgetEditorOpen(true);
+                    setYearMenuOpen(false);
                   }}
                   className="h-12 w-full max-w-[195px] bg-[#7367f0] text-base font-medium text-white shadow-md hover:bg-[#685dd8]"
                 >
-                  {budgetEditorOpen ? "Cancel" : "Increase Budget"}
+                  Increase Budget
                 </Button>
               </div>
 
-              {/* BUDGET EDITOR */}
+              {/* DESKTOP BUDGET EDITOR - OVERLAY INSIDE SAME PANEL */}
 
               {budgetEditorOpen && (
-                <div className="mt-4 rounded-lg border border-[#eeeef2] bg-[#faf9ff] p-4">
-                  <div className="mb-3 flex items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-[#444050]">
-                      Increase {selectedYear} Budget
-                    </p>
+                <div className="absolute inset-3 z-20 flex flex-col justify-center rounded-lg border border-[#eeeef2] bg-white p-5 shadow-[0_5px_24px_rgba(47,43,61,0.14)] lg:inset-3">
+                  <div className="mb-5 flex items-center justify-between">
+                    <div>
+                      <h3 className="text-base font-semibold text-[#444050]">
+                        Increase Budget
+                      </h3>
+                      <p className="mt-1 text-xs text-[#aaa8b3]">
+                        Update {selectedYear} budget
+                      </p>
+                    </div>
 
                     <Button
                       type="button"
@@ -878,51 +860,56 @@ export default function EcommerceDashboard() {
                       size="icon"
                       onClick={() => {
                         setBudgetEditorOpen(false);
-                        setBudgetError("");
                         setBudgetIncrease("");
                       }}
-                      aria-label="Close budget editor"
-                      className="size-7 text-[#777481]"
+                      className="h-8 w-8 text-[#777481]"
                     >
-                      <X size={16} />
+                      <X size={17} />
                     </Button>
                   </div>
 
-                  <label
-                    htmlFor="budget-increase"
-                    className="mb-2 block text-xs text-[#777481]"
-                  >
-                    Additional amount
-                  </label>
+                  <form onSubmit={handleSaveBudget} className="space-y-4">
+                    <div>
+                      <label className="mb-2 block text-sm font-medium text-[#777481]">
+                        Additional amount
+                      </label>
 
-                  <Input
-                    id="budget-increase"
-                    type="number"
-                    inputMode="decimal"
-                    min="1"
-                    step="any"
-                    placeholder="Enter amount"
-                    value={budgetIncrease}
-                    onChange={(event) => {
-                      setBudgetIncrease(event.target.value);
-                      setBudgetError("");
-                    }}
-                    className="h-10 border-[#e7e5ef] bg-white"
-                  />
+                      <Input
+                        type="number"
+                        min="1"
+                        step="any"
+                        value={budgetIncrease}
+                        onChange={(event) =>
+                          setBudgetIncrease(event.target.value)
+                        }
+                        placeholder="Enter amount"
+                        required
+                        className="h-11"
+                      />
+                    </div>
 
-                  {budgetError && (
-                    <p className="mt-2 text-xs text-[#ea5455]">
-                      {budgetError}
-                    </p>
-                  )}
+                    <div className="flex gap-2">
+                      <Button
+                        type="submit"
+                        className="h-10 flex-1 bg-[#7367f0] text-white hover:bg-[#685dd8]"
+                      >
+                        <Check size={16} />
+                        Save
+                      </Button>
 
-                  <Button
-                    type="button"
-                    onClick={handleIncreaseBudget}
-                    className="mt-3 h-10 w-full bg-[#7367f0] text-white hover:bg-[#685dd8]"
-                  >
-                    Confirm Increase
-                  </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          setBudgetEditorOpen(false);
+                          setBudgetIncrease("");
+                        }}
+                        className="h-10 flex-1"
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  </form>
                 </div>
               )}
             </div>
