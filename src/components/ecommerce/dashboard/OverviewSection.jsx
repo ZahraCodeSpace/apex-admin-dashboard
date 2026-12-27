@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -31,7 +30,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const cardStyle =
-  "h-[566px] min-w-0 gap-0 rounded-lg border-0 bg-white py-0 shadow-[0_3px_15px_rgba(47,43,61,0.10)]";
+  "h-[470px] min-w-0 gap-0 rounded-lg border-0 bg-white py-0 shadow-[0_3px_15px_rgba(47,43,61,0.10)]";
 
 const statColorMap = {
   purple: "bg-[#eeeaff] text-[#7367f0]",
@@ -63,8 +62,8 @@ function CardMenu({ children }) {
 
 function WeeklyChart({ data }) {
   return (
-    <div className="mt-auto pt-8">
-      <div className="flex h-[165px] items-end justify-between gap-3 px-1">
+    <div className="mt-auto pt-4">
+      <div className="flex h-[130px] items-end justify-between gap-3 px-1">
         {data.map((item) => (
           <div
             key={item.day}
@@ -137,6 +136,7 @@ function EarningReports({ data, onRefresh }) {
             <CardTitle className="text-lg font-medium text-[#444050]">
               Earning Reports
             </CardTitle>
+
             <p className="mt-1 text-sm text-[#aaa8b3]">
               {data.subtitle}
             </p>
@@ -160,7 +160,7 @@ function EarningReports({ data, onRefresh }) {
           </CardMenu>
         </div>
 
-        <div className="mt-7 space-y-[27px]">
+        <div className="mt-5 space-y-4">
           {data.stats.map((item) => {
             const Icon = statIcons[item.icon] || TrendingUp;
 
@@ -180,6 +180,7 @@ function EarningReports({ data, onRefresh }) {
                     <p className="truncate text-[15px] font-medium text-[#444050]">
                       {item.title}
                     </p>
+
                     <p className="mt-0.5 truncate text-xs text-[#777481]">
                       {item.subtitle}
                     </p>
@@ -190,6 +191,7 @@ function EarningReports({ data, onRefresh }) {
                   <p className="text-sm font-medium text-[#777481]">
                     {item.value}
                   </p>
+
                   <p className="mt-1 flex items-center justify-end gap-1 text-xs text-[#28c76f]">
                     <TrendingUp size={14} />
                     {item.change}
@@ -229,6 +231,7 @@ function PopularProducts({ data, onRefresh }) {
             <CardTitle className="text-lg font-medium text-[#444050]">
               Popular Products
             </CardTitle>
+
             <p className="mt-1 text-sm text-[#aaa8b3]">
               {data.subtitle}
             </p>
@@ -262,14 +265,14 @@ function PopularProducts({ data, onRefresh }) {
           </CardMenu>
         </div>
 
-        <div className="mt-6 flex-1">
+        <div className="mt-5 flex-1">
           {data.products.map((product) => (
             <div
               key={product.id}
-              className="flex min-h-[77px] items-center justify-between gap-3"
+              className="flex min-h-[54px] items-center justify-between gap-3"
             >
               <div className="flex min-w-0 items-center gap-4">
-                <div className="flex h-[46px] w-[46px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#f7f7f9]">
+                <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#f7f7f9]">
                   <img
                     src={product.image}
                     alt={product.name}
@@ -281,6 +284,7 @@ function PopularProducts({ data, onRefresh }) {
                   <p className="truncate text-[15px] font-medium text-[#444050]">
                     {product.name}
                   </p>
+
                   <p className="mt-0.5 text-xs text-[#777481]">
                     Item: {product.sku}
                   </p>
@@ -332,6 +336,7 @@ function OrdersByCountries({ data, onRefresh }) {
             <CardTitle className="text-lg font-medium text-[#444050]">
               Orders by Countries
             </CardTitle>
+
             <p className="mt-1 text-sm text-[#aaa8b3]">
               {data.subtitle}
             </p>
@@ -357,7 +362,7 @@ function OrdersByCountries({ data, onRefresh }) {
           </CardMenu>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 border-b border-[#eeeef2]">
+        <div className="mt-5 grid grid-cols-3 border-b border-[#eeeef2]">
           {data.tabs.map((tab) => (
             <Button
               key={tab}
@@ -381,7 +386,7 @@ function OrdersByCountries({ data, onRefresh }) {
           {currentOrders.map((order, index) => (
             <div
               key={order.id}
-              className={`relative py-6 ${
+              className={`relative py-4 ${
                 index !== currentOrders.length - 1
                   ? "border-b border-dashed border-[#e8e8ec]"
                   : ""
@@ -412,7 +417,7 @@ function OrdersByCountries({ data, onRefresh }) {
                 </div>
               </div>
 
-              <div className="relative mt-5 flex gap-4">
+              <div className="relative mt-4 flex gap-4">
                 <div className="z-10 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-white">
                   <MapPin size={18} className="text-[#7367f0]" />
                 </div>
@@ -482,6 +487,7 @@ export default function OverviewSection() {
           <p className="text-sm text-destructive">
             Dashboard overview could not be loaded.
           </p>
+
           <Button onClick={loadOverview}>Try again</Button>
         </CardContent>
       </Card>
