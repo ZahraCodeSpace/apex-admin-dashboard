@@ -341,7 +341,7 @@ export default function FleetPage() {
   }
 
   return (
-    <div className="relative h-[calc(100svh-155px)] min-h-[520px] w-full overflow-hidden rounded-xl border border-[#eeedf0] bg-white shadow-[0_3px_12px_#28243d0a]">
+    <div className="relative isolate h-[calc(100svh-155px)] min-h-[520px] w-full overflow-hidden rounded-xl border border-[#eeedf0] bg-white shadow-[0_3px_12px_#28243d0a]">
       <div className="flex h-full w-full">
         {/* Desktop Fleet Panel */}
         <aside
@@ -451,7 +451,7 @@ export default function FleetPage() {
           </button>
         </div>
 
-       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable] px-3 pb-5 pt-2">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable] px-3 pb-5 pt-2">
           {renderVehicleList(true)}
         </div>
       </div>

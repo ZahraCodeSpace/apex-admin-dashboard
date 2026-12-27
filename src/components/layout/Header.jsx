@@ -10,6 +10,7 @@ import {
   Grid2X2,
   Languages,
   Menu,
+  X,
   UserRound,
   Settings,
   LogOut,
@@ -42,7 +43,10 @@ import {
 const iconButton =
   "relative size-9 rounded-full text-[#5d596c] hover:bg-[#f3f2ff] hover:text-[#7367f0]";
 
-export default function Header({ onMenuClick }) {
+export default function Header({
+  onMenuClick,
+  sidebarOpen = false,
+}) {
   const [darkMode, setDarkMode] = useState(false);
 
   const toggleTheme = () => {
@@ -59,10 +63,11 @@ export default function Header({ onMenuClick }) {
           variant="ghost"
           size="icon"
           onClick={onMenuClick}
-          aria-label="Open menu"
+          aria-label={sidebarOpen ? "Close menu" : "Open menu"}
+          aria-expanded={sidebarOpen}
           className="shrink-0 text-[#5d596c] hover:bg-[#f3f2ff] md:hidden"
         >
-          <Menu />
+          {sidebarOpen ? <X size={22} /> : <Menu size={22} />}
         </Button>
 
         <Search
