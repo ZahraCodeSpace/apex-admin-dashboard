@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Clock3,
   Users,
@@ -52,13 +51,43 @@ const cardStyle =
   "rounded-lg border-0 bg-white py-0 shadow-[0_3px_15px_rgba(47,43,61,0.10)] gap-0";
 
 function ProfitChart({ points }) {
-  const coordinates = points
-    .map((point, index) => `${5 + index * 24},${65 - point * 0.65}`)
+  const [straightLine, setStraightLine] = useState(false);
+
+  const coordinates = points.map((point, index) => ({
+    x: points.length > 1 ? 5 + (index * 125) / (points.length - 1) : 67.5,
+    y: 74 - point * 0.58,
+  }));
+
+  const smoothPath = coordinates.reduce((path, point, index) => {
+    if (index === 0) {
+      return `M ${point.x} ${point.y}`;
+    }
+
+    const previous = coordinates[index - 1];
+    const beforePrevious = coordinates[index - 2] || previous;
+    const next = coordinates[index + 1] || point;
+
+    const cp1x = previous.x + (point.x - beforePrevious.x) / 3;
+    const cp1y = previous.y + (point.y - beforePrevious.y) / 3;
+    const cp2x = point.x - (next.x - previous.x) / 3;
+    const cp2y = point.y - (next.y - previous.y) / 3;
+
+    return `${path} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${point.x} ${point.y}`;
+  }, "");
+
+  const straightPath = coordinates
+    .map((point, index) =>
+      `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
+    )
     .join(" ");
 
   return (
-    <svg viewBox="0 0 135 75" className="h-[55px] w-full">
-      {[15, 40, 65].map((y) => (
+    <svg
+      viewBox="0 0 135 90"
+      preserveAspectRatio="none"
+      className="h-[90px] w-full overflow-visible"
+    >
+      {[15, 42, 69].map((y) => (
         <line
           key={y}
           x1="5"
@@ -70,31 +99,63 @@ function ProfitChart({ points }) {
         />
       ))}
 
-      <polyline
-        points={coordinates}
+      <path
+        d={straightLine ? straightPath : smoothPath}
         fill="none"
         stroke="#00b8c9"
-        strokeWidth="3"
+        strokeWidth="4"
         strokeLinecap="round"
         strokeLinejoin="round"
+        style={{
+          transition: "all 350ms ease",
+        }}
       />
 
-      {points.map((point, index) => (
-        <circle
+      {coordinates.map((point, index) => (
+        <g
           key={index}
-          cx={5 + index * 24}
-          cy={65 - point * 0.65}
-          r="3.5"
-          fill="#00b8c9"
-        />
+          className="cursor-pointer"
+          onClick={() => setStraightLine((current) => !current)}
+          role="button"
+          tabIndex={0}
+          aria-label={`Change Profit chart line style at point ${index + 1}`}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setStraightLine((current) => !current);
+            }
+          }}
+        >
+          <circle
+            cx={point.x}
+            cy={point.y}
+            r="10"
+            fill="transparent"
+          />
+
+          <circle
+            cx={point.x}
+            cy={point.y}
+            r="4"
+            fill="#00b8c9"
+            stroke="#ffffff"
+            strokeWidth="1.5"
+          />
+        </g>
       ))}
     </svg>
   );
 }
 
 function ExpensesGauge({ percentage }) {
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
-    <div className="relative mx-auto mt-0.5 h-[62px] w-[116px] overflow-hidden">
+    <div
+      className="relative mx-auto mt-0.5 h-[62px] w-[116px] overflow-hidden"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <svg viewBox="0 0 130 75" className="h-full w-full">
         <path
           d="M 8 68 A 57 57 0 0 1 122 68"
@@ -107,11 +168,14 @@ function ExpensesGauge({ percentage }) {
         <path
           d="M 8 68 A 57 57 0 0 1 122 68"
           fill="none"
-          stroke="#ff9f43"
+          stroke={isHovered ? "#ffc078" : "#ff9f43"}
           strokeWidth="9"
           strokeLinecap="round"
           pathLength="100"
           strokeDasharray={`${percentage} 100`}
+          style={{
+            transition: "stroke 250ms ease",
+          }}
         />
       </svg>
 
@@ -122,21 +186,265 @@ function ExpensesGauge({ percentage }) {
   );
 }
 
+/* GENERATED LEADS DONUT */
+
 function LeadsDonut({ percentage, total }) {
+  const [activeSegment, setActiveSegment] = useState(null);
+  const [tooltipPosition, setTooltipPosition] = useState(null);
+
+  const donutRef = useRef(null);
+
+  const segments = [
+    {
+      label: "Website Leads",
+      value: 42,
+      color: "#28c76f",
+      percentage: 18,
+    },
+    {
+      label: "Social Media",
+      value: 36,
+      color: "#48d597",
+      percentage: 15,
+    },
+    {
+      label: "Referral Leads",
+      value: 28,
+      color: "#71dfa9",
+      percentage: 14,
+    },
+    {
+      label: "Campaign Leads",
+      value: 45,
+      color: "#9cebc3",
+      percentage: 13,
+    },
+    {
+      label: "Other Sources",
+      value: 33,
+      color: "#c5f3da",
+      percentage: 12,
+    },
+  ];
+
+  const circumference = 2 * Math.PI * 46;
+  const gap = 3.5;
+
+  let currentOffset = 0;
+
+  const segmentElements = segments.map((segment, index) => {
+    const segmentLength =
+      (segment.percentage / 100) * circumference - gap;
+
+    const offset = currentOffset;
+
+    currentOffset +=
+      (segment.percentage / 100) * circumference;
+
+    const middleAngle =
+      -90 + ((offset + segmentLength / 2) / circumference) * 360;
+
+    const radians = (middleAngle * Math.PI) / 180;
+
+    const anchorX = 54 + Math.cos(radians) * 46;
+    const anchorY = 54 + Math.sin(radians) * 46;
+
+    return {
+      ...segment,
+      index,
+      dashArray: `${segmentLength} ${circumference - segmentLength}`,
+      dashOffset: -offset,
+      anchorX,
+      anchorY,
+    };
+  });
+
+  const activeData =
+    activeSegment !== null
+      ? segmentElements[activeSegment]
+      : null;
+
+  function handleSegmentHover(segment) {
+    if (!donutRef.current) return;
+
+    const rect = donutRef.current.getBoundingClientRect();
+
+    const anchorX = rect.left + (segment.anchorX / 108) * rect.width;
+    const anchorY = rect.top + (segment.anchorY / 108) * rect.height;
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const horizontalDistance = Math.abs(anchorX - centerX);
+    const verticalDistance = Math.abs(anchorY - centerY);
+
+    const tooltipWidth = 170;
+    const tooltipHeight = 88;
+    const gapFromDonut = 13;
+
+    let left;
+    let top;
+
+    if (horizontalDistance >= verticalDistance) {
+      if (anchorX >= centerX) {
+        left = anchorX + gapFromDonut;
+      } else {
+        left = anchorX - tooltipWidth - gapFromDonut;
+      }
+
+      top = anchorY - tooltipHeight / 2;
+    } else {
+      left = anchorX - tooltipWidth / 2;
+
+      if (anchorY >= centerY) {
+        top = anchorY + gapFromDonut;
+      } else {
+        top = anchorY - tooltipHeight - gapFromDonut;
+      }
+    }
+
+    left = Math.max(
+      8,
+      Math.min(left, window.innerWidth - tooltipWidth - 8)
+    );
+
+    top = Math.max(
+      8,
+      Math.min(top, window.innerHeight - tooltipHeight - 8)
+    );
+
+    setActiveSegment(segment.index);
+    setTooltipPosition({ left, top });
+  }
+
+  function handleDonutLeave() {
+    setActiveSegment(null);
+    setTooltipPosition(null);
+  }
+
   return (
-    <div
-      className="relative flex h-[108px] w-[108px] shrink-0 items-center justify-center rounded-full"
-      style={{
-        background: `conic-gradient(#28c76f 0% ${percentage}%, #d9f4e8 ${percentage}% 100%)`,
-      }}
-    >
-      <div className="flex h-[84px] w-[84px] flex-col items-center justify-center rounded-full bg-white">
-        <span className="text-[24px] font-medium leading-none text-[#444050]">
-          {total}
-        </span>
-        <span className="mt-1 text-xs text-[#28c76f]">Total</span>
+    <>
+      <div
+        ref={donutRef}
+        className="relative flex h-[108px] w-[108px] shrink-0 items-center justify-center"
+        onMouseLeave={handleDonutLeave}
+      >
+        <svg
+          viewBox="0 0 108 108"
+          className="h-full w-full overflow-visible"
+        >
+          {/* FULL BACKGROUND RING */}
+
+          <circle
+            cx="54"
+            cy="54"
+            r="46"
+            fill="none"
+            stroke="#e5f7ed"
+            strokeWidth="12"
+          />
+
+          {/* GREEN SEGMENTS */}
+
+          <g transform="rotate(-90 54 54)">
+            {segmentElements.map((segment) => (
+              <circle
+                key={segment.label}
+                cx="54"
+                cy="54"
+                r="46"
+                fill="none"
+                stroke={segment.color}
+                strokeWidth={
+                  activeSegment === segment.index ? "14" : "12"
+                }
+                strokeDasharray={segment.dashArray}
+                strokeDashoffset={segment.dashOffset}
+                strokeLinecap="butt"
+                className="cursor-pointer"
+                style={{
+                  opacity:
+                    activeSegment === null ||
+                    activeSegment === segment.index
+                      ? 1
+                      : 0.55,
+                  transition:
+                    "opacity 180ms ease, stroke-width 180ms ease",
+                }}
+                onMouseEnter={() => handleSegmentHover(segment)}
+              />
+            ))}
+          </g>
+
+          {/* WHITE CENTER */}
+
+          <circle
+            cx="54"
+            cy="54"
+            r="35"
+            fill="white"
+            pointerEvents="none"
+          />
+        </svg>
+
+        {/* CENTER VALUE */}
+
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-[24px] font-medium leading-none text-[#444050]">
+            {activeData ? activeData.value : total}
+          </span>
+
+          <span className="mt-1 text-xs text-[#28c76f]">
+            {activeData ? "Leads" : "Total"}
+          </span>
+        </div>
       </div>
-    </div>
+
+      {/* FLOATING TOOLTIP - OUTSIDE THE DONUT AND CARD */}
+
+      {activeData && tooltipPosition && (
+        <div
+          className="pointer-events-none fixed z-[9999] w-[170px] rounded-lg border border-[#eeeef2] bg-white p-3 shadow-[0_5px_20px_rgba(47,43,61,0.18)]"
+          style={{
+            left: tooltipPosition.left,
+            top: tooltipPosition.top,
+          }}
+        >
+          <div className="flex items-center gap-2">
+            <span
+              className="h-2.5 w-2.5 shrink-0 rounded-full"
+              style={{
+                backgroundColor: activeData.color,
+              }}
+            />
+
+            <span className="text-xs font-medium text-[#444050]">
+              {activeData.label}
+            </span>
+          </div>
+
+          <div className="mt-2 flex items-center justify-between">
+            <span className="text-xs text-[#aaa8b3]">
+              Leads
+            </span>
+
+            <span className="text-sm font-semibold text-[#444050]">
+              {activeData.value}
+            </span>
+          </div>
+
+          <div className="mt-1 flex items-center justify-between">
+            <span className="text-xs text-[#aaa8b3]">
+              Percentage
+            </span>
+
+            <span className="text-xs font-semibold text-[#28c76f]">
+              {activeData.percentage}%
+            </span>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -172,7 +480,7 @@ function RevenueBars({ months }) {
                 <div className="flex h-1/2 w-full items-end justify-center">
                   <div
                     title={`Earning: ${item.earning}`}
-                    className="w-[10px] max-w-full rounded-full bg-[#7367f0]"
+                    className="w-[14px] max-w-full rounded-full bg-[#7367f0]"
                     style={{
                       height: `${(item.earning / 300) * 100}%`,
                     }}
@@ -182,7 +490,7 @@ function RevenueBars({ months }) {
                 <div className="flex h-1/2 w-full items-start justify-center">
                   <div
                     title={`Expense: ${item.expense}`}
-                    className="w-[10px] max-w-full rounded-full bg-[#ff9f43]"
+                    className="w-[14px] max-w-full rounded-full bg-[#ff9f43]"
                     style={{
                       height: `${(item.expense / 200) * 100}%`,
                     }}
@@ -262,7 +570,10 @@ function StatisticsCard({ statistics }) {
                   <p className="whitespace-nowrap text-lg font-medium text-[#444050]">
                     {stat.value}
                   </p>
-                  <p className="text-sm text-[#777481]">{stat.label}</p>
+
+                  <p className="text-sm text-[#777481]">
+                    {stat.label}
+                  </p>
                 </div>
               </div>
             );
@@ -338,6 +649,7 @@ export default function EcommerceDashboard() {
   return (
     <div className="space-y-6 pb-5">
       {/* TOP ROW */}
+
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <Card
           className={`relative h-[203px] min-h-0 overflow-hidden xl:col-span-4 ${cardStyle}`}
@@ -378,9 +690,11 @@ export default function EcommerceDashboard() {
       </div>
 
       {/* SECOND ROW */}
+
       <div className="grid grid-cols-1 items-stretch gap-6 xl:grid-cols-12">
         <div className="grid grid-cols-2 grid-rows-[220px_175px] gap-6 xl:col-span-4">
           {/* PROFIT */}
+
           <Card className={`h-[220px] ${cardStyle}`}>
             <CardContent className="flex h-full flex-col p-4">
               <CardTitle className="text-lg font-medium text-[#444050]">
@@ -408,6 +722,7 @@ export default function EcommerceDashboard() {
           </Card>
 
           {/* EXPENSES */}
+
           <Card className={`h-[220px] ${cardStyle}`}>
             <CardContent className="flex h-full flex-col p-4">
               <p className="text-[20px] font-medium text-[#444050]">
@@ -427,6 +742,7 @@ export default function EcommerceDashboard() {
           </Card>
 
           {/* GENERATED LEADS */}
+
           <Card className={`col-span-2 h-[175px] ${cardStyle}`}>
             <CardContent className="flex h-full items-center justify-between gap-3 p-4">
               <div className="min-w-0">
@@ -457,11 +773,13 @@ export default function EcommerceDashboard() {
         </div>
 
         {/* REVENUE REPORT */}
+
         <Card
           className={`h-full min-h-[419px] min-w-0 overflow-hidden xl:col-span-8 ${cardStyle}`}
         >
           <div className="grid h-full grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
             {/* LEFT CHART */}
+
             <div className="min-w-0 p-6">
               <CardTitle className="text-lg font-medium text-[#444050]">
                 Revenue Report
@@ -485,6 +803,7 @@ export default function EcommerceDashboard() {
             </div>
 
             {/* RIGHT PANEL */}
+
             <div className="flex min-h-0 flex-col border-t border-[#eeeef2] p-5 pt-[68px] pb-[63px] lg:border-l lg:border-t-0">
               <div className="flex justify-center">
                 <DropdownMenu>
@@ -545,6 +864,7 @@ export default function EcommerceDashboard() {
       </div>
 
       {/* OVERVIEW SECTION - FULL WIDTH */}
+
       <OverviewSection />
     </div>
   );

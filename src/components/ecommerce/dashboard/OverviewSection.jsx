@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const cardStyle =
-  "h-[470px] min-w-0 gap-0 rounded-lg border-0 bg-white py-0 shadow-[0_3px_15px_rgba(47,43,61,0.10)]";
+  "h-[510px] min-w-0 gap-0 rounded-lg border-0 bg-white py-0 shadow-[0_3px_15px_rgba(47,43,61,0.10)]";
 
 const statColorMap = {
   purple: "bg-[#eeeaff] text-[#7367f0]",
