@@ -533,16 +533,14 @@ function OrderEditor({
                   </div>
                 </div>
 
-                {fields(
-                  [
-                    { key: "cardBrand", label: "Payment Method" },
-                    { key: "cardNumber", label: "Card Number" },
-                    { key: "cardHolder", label: "Cardholder Name" },
-                    { key: "cardExpiry", label: "Expiry Date" },
-                    { key: "paymentReference", label: "Payment Reference" },
-                    { key: "paymentStatus", label: "Payment Status" },
-                  ]
-                )}
+                {fields([
+                  { key: "cardBrand", label: "Payment Method" },
+                  { key: "cardNumber", label: "Card Number" },
+                  { key: "cardHolder", label: "Cardholder Name" },
+                  { key: "cardExpiry", label: "Expiry Date" },
+                  { key: "paymentReference", label: "Payment Reference" },
+                  { key: "paymentStatus", label: "Payment Status" },
+                ])}
               </div>
             </div>
           )}
@@ -593,9 +591,10 @@ function OrderDetailsPageContent() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    const queryId = new URLSearchParams(
-      window.location.search
-    ).get("id");
+    const params = new URLSearchParams(window.location.search);
+
+    const queryId = params.get("id");
+    const queryCustomerId = params.get("customerId");
 
     const id = queryId ? Number(queryId) : 5434;
 
@@ -605,8 +604,13 @@ function OrderDetailsPageContent() {
       try {
         setLoading(true);
 
+        const customerQuery = queryCustomerId
+          ? `&customerId=${encodeURIComponent(queryCustomerId)}`
+          : "";
+
         const response = await fetch(
-          `/api/ecommerce/orders/details?id=${id}`
+          `/api/ecommerce/orders/details?id=${encodeURIComponent(id)}${customerQuery}`,
+          { cache: "no-store" }
         );
 
         const data = await response.json();
@@ -618,7 +622,7 @@ function OrderDetailsPageContent() {
         setOrder(data.order);
         setError("");
       } catch (err) {
-        setError(err.message);
+        setError(err.message || "Unable to load order.");
       } finally {
         setLoading(false);
       }

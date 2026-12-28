@@ -1,3 +1,4 @@
+
 const COUNTRY_OPTIONS = [
   { name: "Australia", code: "au" },
   { name: "United States", code: "us" },
@@ -67,6 +68,29 @@ const getCustomersStore = () => {
     });
 
     globalThis.apexEcommerceCustomers = customers;
+  }
+
+  // Restore the default customer if it was previously deleted.
+  const defaultCustomerExists = globalThis.apexEcommerceCustomers.some(
+    (customer) => String(customer.id) === "879861"
+  );
+
+  if (!defaultCustomerExists) {
+    globalThis.apexEcommerceCustomers.unshift({
+      id: 879861,
+      customerId: "#879861",
+      name: "Stanfield Baser",
+      email: "stanfield0@boston.com",
+      avatar: "https://randomuser.me/api/portraits/women/0.jpg",
+      country: "Australia",
+      countryCode: "au",
+      addressLine1: "120 Main Street",
+      addressLine2: "",
+      phone: "",
+      postalCode: "",
+      orders: 157,
+      totalSpent: 2074.22,
+    });
   }
 
   return globalThis.apexEcommerceCustomers;

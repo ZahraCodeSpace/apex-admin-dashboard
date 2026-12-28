@@ -1,4 +1,3 @@
-
 import { getOrderDetails } from "@/lib/ecommerce-orders";
 
 const getStore = () => {
@@ -9,9 +8,96 @@ const getStore = () => {
   return globalThis.apexOrderDetailsStore;
 };
 
+function attachCustomer(order, customerId) {
+  if (!customerId || !order) {
+    return order;
+  }
+
+  const customers = globalThis.apexEcommerceCustomers || [];
+
+  const customer = customers.find(
+    (item) => String(item.id) === String(customerId)
+  );
+
+  if (!customer) {
+    return order;
+  }
+
+  const shippingAddress = {
+    ...(order.shippingAddress || {}),
+    street:
+      customer.addressLine1 ||
+      order.shippingAddress?.street ||
+      "",
+    apartment:
+      customer.addressLine2 ||
+      order.shippingAddress?.apartment ||
+      "",
+    postalCode:
+      customer.postalCode ||
+      order.shippingAddress?.postalCode ||
+      "",
+    country:
+      customer.country ||
+      order.shippingAddress?.country ||
+      "",
+    phone:
+      customer.phone ||
+      order.shippingAddress?.phone ||
+      "",
+    recipient:
+      customer.name ||
+      order.shippingAddress?.recipient ||
+      "",
+  };
+
+  const billingAddress = {
+    ...(order.billingAddress || {}),
+    street:
+      customer.addressLine1 ||
+      order.billingAddress?.street ||
+      "",
+    apartment:
+      customer.addressLine2 ||
+      order.billingAddress?.apartment ||
+      "",
+    postalCode:
+      customer.postalCode ||
+      order.billingAddress?.postalCode ||
+      "",
+    country:
+      customer.country ||
+      order.billingAddress?.country ||
+      "",
+    phone:
+      customer.phone ||
+      order.billingAddress?.phone ||
+      "",
+  };
+
+  return {
+    ...order,
+
+    customer: {
+      ...(order.customer || {}),
+      id: customer.id,
+      name: customer.name,
+      email: customer.email,
+      phone: customer.phone,
+      avatar: customer.avatar,
+      orders: customer.orders ?? 0,
+    },
+
+    shippingAddress,
+    billingAddress,
+  };
+}
+
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
+
   const id = Number(searchParams.get("id"));
+  const customerId = searchParams.get("customerId");
 
   if (!id) {
     return Response.json(
@@ -39,12 +125,15 @@ export async function GET(request) {
     );
   }
 
-  return Response.json({ order });
+  return Response.json({
+    order: attachCustomer(order, customerId),
+  });
 }
 
 export async function PATCH(request) {
   try {
     const body = await request.json();
+
     const id = Number(body.id);
 
     if (!id) {
@@ -129,7 +218,9 @@ export async function PATCH(request) {
 
       const subtotal = body.data.reduce(
         (sum, item) =>
-          sum + Number(item.price || 0) * Number(item.quantity || 0),
+          sum +
+          Number(item.price || 0) *
+            Number(item.quantity || 0),
         0
       );
 
@@ -171,6 +262,7 @@ export async function PATCH(request) {
 
 export async function DELETE(request) {
   const { searchParams } = new URL(request.url);
+
   const id = Number(searchParams.get("id"));
 
   if (!id) {
