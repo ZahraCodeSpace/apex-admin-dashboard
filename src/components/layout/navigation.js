@@ -1,7 +1,5 @@
-
 import {
   LayoutDashboard,
-  Globe,
   ShoppingCart,
   GraduationCap,
   Truck,
@@ -46,20 +44,11 @@ export const navigationSections = [
           { title: "Analytics", href: "/dashboards/analytics" },
           { title: "CRM", href: "/dashboards/crm" },
           { title: "eCommerce", href: "/apps/ecommerce/dashboard" },
-{ title: "Academy", href: "/apps/ecommerce/academy/dashboard" },
+          {
+            title: "Academy",
+            href: "/apps/ecommerce/academy/dashboard",
+          },
           { title: "Logistics", href: "/" },
-        ],
-      },
-      {
-        id: "front-pages",
-        title: "Front Pages",
-        icon: Globe,
-        children: [
-          { title: "Landing Page", href: "/front-pages/landing" },
-          { title: "Pricing", href: "/front-pages/pricing" },
-          { title: "Payment", href: "/front-pages/payment" },
-          { title: "Checkout", href: "/front-pages/checkout" },
-          { title: "Help Center", href: "/front-pages/help-center" },
         ],
       },
     ],
@@ -132,10 +121,22 @@ export const navigationSections = [
         title: "Academy",
         icon: GraduationCap,
         children: [
-          { title: "Dashboard", href: "/apps/academy/dashboard" },
-          { title: "My Courses", href: "/apps/academy/my-courses" },
-          { title: "Course Details", href: "/apps/academy/course-details" },
-          { title: "Course List", href: "/apps/academy/courses" },
+          {
+            title: "Dashboard",
+            href: "/apps/ecommerce/academy/dashboard",
+          },
+          {
+            title: "My Courses",
+            href: "/apps/ecommerce/academy/my-courses",
+          },
+          {
+            title: "Course Details",
+            href: "/apps/ecommerce/academy/course-details",
+          },
+          {
+            title: "Course List",
+            href: "/apps/ecommerce/academy/courses",
+          },
         ],
       },
 
