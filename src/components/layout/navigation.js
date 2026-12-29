@@ -45,9 +45,9 @@ export const navigationSections = [
         children: [
           { title: "Analytics", href: "/dashboards/analytics" },
           { title: "CRM", href: "/dashboards/crm" },
-          { title: "eCommerce", href: "/dashboards/ecommerce" },
-          { title: "Academy", href: "/dashboards/academy" },
-          { title: "Logistics", href: "/dashboards/logistics" },
+          { title: "eCommerce", href: "/apps/ecommerce/dashboard" },
+{ title: "Academy", href: "/apps/ecommerce/academy/dashboard" },
+          { title: "Logistics", href: "/" },
         ],
       },
       {
