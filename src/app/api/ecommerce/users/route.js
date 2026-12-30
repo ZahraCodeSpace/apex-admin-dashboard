@@ -1,4 +1,4 @@
-const STORE_VERSION = 2;
+const STORE_VERSION = 3;
 
 const initialUsers = [
   ["Galen Slixby", "gslixby0", "Editor", "Enterprise", "Auto Debit", "Inactive", 21],
@@ -53,19 +53,34 @@ const initialUsers = [
   ["Riley Stewart", "rstewart49", "Maintainer", "Team", "Manual Paypal", "Active", 69],
 ];
 
+function createUser(user, index) {
+  const parts = user[0].trim().split(/\s+/);
+  const firstName = parts[0] || "";
+  const lastName = parts.slice(1).join(" ");
+
+  return {
+    id: index + 1,
+    name: user[0],
+    firstName,
+    lastName,
+    username: user[1],
+    role: user[2],
+    plan: user[3],
+    billing: user[4],
+    status: user[5],
+    avatar: `https://i.pravatar.cc/150?img=${user[6]}`,
+    billingEmail: `${user[1]}@gmail.com`,
+    taxId: `Tax-${8894 + index}`,
+    contact: "+1 (234) 464-0600",
+    language: "English",
+    country: "France",
+    useAsBillingAddress: true,
+  };
+}
+
 function getUsersStore() {
   if (globalThis.__APEX_ECOMMERCE_USERS_VERSION__ !== STORE_VERSION) {
-    globalThis.__APEX_ECOMMERCE_USERS__ = initialUsers.map((user, index) => ({
-      id: index + 1,
-      name: user[0],
-      username: user[1],
-      role: user[2],
-      plan: user[3],
-      billing: user[4],
-      status: user[5],
-      avatar: `https://i.pravatar.cc/150?img=${user[6]}`,
-    }));
-
+    globalThis.__APEX_ECOMMERCE_USERS__ = initialUsers.map(createUser);
     globalThis.__APEX_ECOMMERCE_USERS_VERSION__ = STORE_VERSION;
   }
 
@@ -132,11 +147,10 @@ export async function POST(request) {
     }
 
     const users = getUsersStore();
+    const username = body.username.trim();
 
     const usernameExists = users.some(
-      (user) =>
-        user.username.toLowerCase() ===
-        body.username.trim().toLowerCase()
+      (user) => user.username.toLowerCase() === username.toLowerCase()
     );
 
     if (usernameExists) {
@@ -146,15 +160,25 @@ export async function POST(request) {
       );
     }
 
+    const parts = body.name.trim().split(/\s+/);
+
     const newUser = {
       id: Math.max(0, ...users.map((user) => user.id)) + 1,
       name: body.name.trim(),
-      username: body.username.trim(),
+      firstName: parts[0] || "",
+      lastName: parts.slice(1).join(" "),
+      username,
       role: body.role || "Subscriber",
       plan: body.plan || "Team",
       billing: body.billing || "Auto Debit",
       status: body.status || "Pending",
       avatar: `https://i.pravatar.cc/150?img=${Math.floor(Math.random() * 70) + 1}`,
+      billingEmail: body.billingEmail || `${username}@gmail.com`,
+      taxId: body.taxId || "Tax-8894",
+      contact: body.contact || "+1 (234) 464-0600",
+      language: body.language || "English",
+      country: body.country || "France",
+      useAsBillingAddress: body.useAsBillingAddress ?? true,
     };
 
     users.unshift(newUser);
@@ -170,8 +194,10 @@ export async function POST(request) {
 
 export async function PATCH(request) {
   try {
-    const { id, status } = await request.json();
-    const user = getUsersStore().find((item) => item.id === Number(id));
+    const body = await request.json();
+    const users = getUsersStore();
+
+    const user = users.find((item) => item.id === Number(body.id));
 
     if (!user) {
       return Response.json(
@@ -180,14 +206,77 @@ export async function PATCH(request) {
       );
     }
 
-    if (!["Active", "Pending", "Inactive"].includes(status)) {
-      return Response.json(
-        { message: "Invalid user status." },
-        { status: 400 }
-      );
+    if (body.status !== undefined) {
+      if (!["Active", "Pending", "Inactive"].includes(body.status)) {
+        return Response.json(
+          { message: "Invalid user status." },
+          { status: 400 }
+        );
+      }
+
+      user.status = body.status;
     }
 
-    user.status = status;
+    if (body.firstName !== undefined) {
+      user.firstName = String(body.firstName).trim();
+    }
+
+    if (body.lastName !== undefined) {
+      user.lastName = String(body.lastName).trim();
+    }
+
+    if (body.name !== undefined) {
+      user.name = String(body.name).trim();
+    } else if (
+      body.firstName !== undefined ||
+      body.lastName !== undefined
+    ) {
+      user.name = `${user.firstName} ${user.lastName}`.trim();
+    }
+
+    if (body.username !== undefined) {
+      const username = String(body.username).trim();
+
+      if (!username) {
+        return Response.json(
+          { message: "Username is required." },
+          { status: 400 }
+        );
+      }
+
+      const duplicate = users.some(
+        (item) =>
+          item.id !== user.id &&
+          item.username.toLowerCase() === username.toLowerCase()
+      );
+
+      if (duplicate) {
+        return Response.json(
+          { message: "This username already exists." },
+          { status: 409 }
+        );
+      }
+
+      user.username = username;
+    }
+
+    const editableFields = [
+      "billingEmail",
+      "taxId",
+      "contact",
+      "language",
+      "country",
+    ];
+
+    editableFields.forEach((field) => {
+      if (body[field] !== undefined) {
+        user[field] = String(body[field]).trim();
+      }
+    });
+
+    if (body.useAsBillingAddress !== undefined) {
+      user.useAsBillingAddress = Boolean(body.useAsBillingAddress);
+    }
 
     return Response.json(user);
   } catch {

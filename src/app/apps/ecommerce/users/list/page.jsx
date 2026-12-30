@@ -749,7 +749,9 @@ export default function UserListPage() {
                             variant="ghost"
                             size="icon"
                             className="size-8 text-muted-foreground"
-                            onClick={() => setViewUser(user)}
+                            onClick={() => {
+  window.location.href = `/apps/ecommerce/users/view?id=${user.id}`;
+}}
                             title="View user"
                           >
                             <Eye className="size-4" />
