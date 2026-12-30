@@ -129,14 +129,7 @@ export const navigationSections = [
             title: "My Courses",
             href: "/apps/ecommerce/academy/my-courses",
           },
-          {
-            title: "Course Details",
-            href: "/apps/ecommerce/academy/course-details",
-          },
-          {
-            title: "Course List",
-            href: "/apps/ecommerce/academy/courses",
-          },
+          
         ],
       },
 
@@ -155,10 +148,10 @@ export const navigationSections = [
         title: "Invoice",
         icon: Receipt,
         children: [
-          { title: "Invoice List", href: "/apps/invoice/list" },
-          { title: "Add Invoice", href: "/apps/invoice/add" },
-          { title: "Preview", href: "/apps/invoice/preview" },
-          { title: "Edit Invoice", href: "/apps/invoice/edit" },
+{ title: "Invoice List", href: "/apps/ecommerce/invoice/list" },
+{ title: "Add Invoice", href: "/apps/ecommerce/invoice/add" },
+{ title: "Preview", href: "/apps/ecommerce/invoice/preview" },
+{ title: "Edit Invoice", href: "/apps/ecommerce/invoice/edit" },
         ],
       },
 
@@ -189,17 +182,6 @@ export const navigationSections = [
     title: "Pages",
     items: [
       {
-        id: "user-profile",
-        title: "User Profile",
-        icon: UserCog,
-        children: [
-          { title: "Profile", href: "/pages/profile" },
-          { title: "Teams", href: "/pages/profile/teams" },
-          { title: "Projects", href: "/pages/profile/projects" },
-          { title: "Connections", href: "/pages/profile/connections" },
-        ],
-      },
-      {
         id: "account-settings",
         title: "Account Settings",
         icon: Settings,
@@ -210,150 +192,9 @@ export const navigationSections = [
           { title: "Notifications", href: "/pages/account/notifications" },
         ],
       },
-      {
-        id: "faq",
-        title: "FAQ",
-        icon: CircleHelp,
-        href: "/pages/faq",
-      },
-      {
-        id: "pricing",
-        title: "Pricing",
-        icon: CreditCard,
-        href: "/pages/pricing",
-      },
-      {
-        id: "miscellaneous",
-        title: "Miscellaneous",
-        icon: FileSearch,
-        children: [
-          { title: "Coming Soon", href: "/pages/misc/coming-soon" },
-          { title: "Under Maintenance", href: "/pages/misc/maintenance" },
-          { title: "Page Not Found - 404", href: "/pages/misc/404" },
-          { title: "Server Error - 500", href: "/pages/misc/500" },
-        ],
-      },
+
     ],
   },
 
-  {
-    id: "ui",
-    title: "User Interface",
-    items: [
-      {
-        id: "ui-elements",
-        title: "UI Elements",
-        icon: Component,
-        children: [
-          { title: "Typography", href: "/ui/typography", icon: Type },
-          { title: "Icons", href: "/ui/icons", icon: Layers },
-          { title: "Cards", href: "/ui/cards", icon: Component },
-          { title: "Components", href: "/ui/components", icon: Folder },
-          {
-            id: "extensions",
-            title: "Extensions",
-            children: [
-              { title: "SweetAlert", href: "/ui/extensions/sweet-alert" },
-              { title: "Carousel", href: "/ui/extensions/carousel" },
-              { title: "Clipboard", href: "/ui/extensions/clipboard" },
-              { title: "Drag & Drop", href: "/ui/extensions/drag-drop" },
-              { title: "Image Gallery", href: "/ui/extensions/gallery" },
-              { title: "Tour", href: "/ui/extensions/tour" },
-            ],
-          },
-        ],
-      },
-      {
-        id: "icon-library",
-        title: "Icon Library",
-        icon: Palette,
-        href: "/ui/icon-library",
-      },
-    ],
-  },
 
-  {
-    id: "forms",
-    title: "Forms & Tables",
-    items: [
-      {
-        id: "form-elements",
-        title: "Form Elements",
-        icon: FormInput,
-        children: [
-          { title: "Text Fields", href: "/forms/fields" },
-          { title: "Select", href: "/forms/select" },
-          { title: "Checkbox & Radio", href: "/forms/checkbox-radio" },
-          { title: "Switch", href: "/forms/switch" },
-          { title: "Date Picker", href: "/forms/date-picker" },
-        ],
-      },
-      {
-        title: "Form Layouts",
-        href: "/forms/layouts",
-        icon: Layers,
-      },
-      {
-        title: "Form Wizard",
-        href: "/forms/wizard",
-        icon: FileText,
-      },
-      {
-        title: "Form Validation",
-        href: "/forms/validation",
-        icon: BadgeCheck,
-      },
-      {
-        id: "tables",
-        title: "Tables",
-        icon: Table2,
-        children: [
-          { title: "Basic Tables", href: "/tables/basic" },
-          { title: "Data Tables", href: "/tables/data" },
-        ],
-      },
-    ],
-  },
-
-  {
-    id: "charts",
-    title: "Charts & Maps",
-    items: [
-      {
-        id: "chart-types",
-        title: "Charts",
-        icon: ChartNoAxesCombined,
-        children: [
-          { title: "Apex Charts", href: "/charts/apex" },
-          { title: "Chart.js", href: "/charts/chartjs" },
-          { title: "Recharts", href: "/charts/recharts" },
-        ],
-      },
-      {
-        id: "maps",
-        title: "Maps",
-        icon: Map,
-        children: [
-          { title: "Leaflet Maps", href: "/maps/leaflet" },
-        ],
-      },
-    ],
-  },
-
-  {
-    id: "other",
-    title: "Others",
-    items: [
-      {
-        title: "Documentation",
-        href: "/documentation",
-        icon: BookOpen,
-      },
-      {
-        title: "Support",
-        href: "/support",
-        icon: CircleHelp,
-      },
-    ],
-  },
 ];
