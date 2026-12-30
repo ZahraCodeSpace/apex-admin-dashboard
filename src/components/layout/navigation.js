@@ -171,7 +171,7 @@ export const navigationSections = [
         icon: ShieldCheck,
         children: [
           { title: "Roles", href: "/apps/ecommerce/roles"},
-          { title: "Permissions", href: "/apps/permissions" },
+          { title: "Permissions", href: "/apps/ecommerce/permissions" },
         ],
       },
     ],
