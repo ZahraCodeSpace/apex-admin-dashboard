@@ -6,28 +6,13 @@ import {
   Receipt,
   UserRound,
   ShieldCheck,
-  UserCog,
   Settings,
   Package,
   ClipboardList,
   Users,
   Star,
   Gift,
-  BookOpen,
-  FileText,
-  CreditCard,
-  CircleHelp,
-  Type,
-  Component,
-  Layers,
-  FormInput,
-  Table2,
-  ChartNoAxesCombined,
-  Map,
-  BadgeCheck,
-  Palette,
-  FileSearch,
-  Folder,
+  CalendarDays,
 } from "lucide-react";
 
 export const navigationSections = [
@@ -69,8 +54,14 @@ export const navigationSections = [
             title: "Products",
             icon: Package,
             children: [
-              { title: "Product List", href: "/apps/ecommerce/products/list" },
-              { title: "Add Product", href: "/apps/ecommerce/products/add" },
+              {
+                title: "Product List",
+                href: "/apps/ecommerce/products/list",
+              },
+              {
+                title: "Add Product",
+                href: "/apps/ecommerce/products/add",
+              },
               {
                 title: "Product Categories",
                 href: "/apps/ecommerce/products/categories",
@@ -82,8 +73,14 @@ export const navigationSections = [
             title: "Orders",
             icon: ClipboardList,
             children: [
-              { title: "Order List", href: "/apps/ecommerce/orders/list" },
-              { title: "Order Details", href: "/apps/ecommerce/orders/details" },
+              {
+                title: "Order List",
+                href: "/apps/ecommerce/orders/list",
+              },
+              {
+                title: "Order Details",
+                href: "/apps/ecommerce/orders/details",
+              },
             ],
           },
           {
@@ -91,7 +88,10 @@ export const navigationSections = [
             title: "Customers",
             icon: Users,
             children: [
-              { title: "Customer List", href: "/apps/ecommerce/customers/list" },
+              {
+                title: "Customer List",
+                href: "/apps/ecommerce/customers/list",
+              },
               {
                 title: "Customer Details",
                 href: "/apps/ecommerce/customers/details",
@@ -129,7 +129,6 @@ export const navigationSections = [
             title: "My Courses",
             href: "/apps/ecommerce/academy/my-courses",
           },
-          
         ],
       },
 
@@ -144,14 +143,33 @@ export const navigationSections = [
       },
 
       {
+        id: "calendar",
+        title: "Calendar",
+        icon: CalendarDays,
+        href: "/apps/calendar",
+      },
+
+      {
         id: "invoice",
         title: "Invoice",
         icon: Receipt,
         children: [
-{ title: "Invoice List", href: "/apps/ecommerce/invoice/list" },
-{ title: "Add Invoice", href: "/apps/ecommerce/invoice/add" },
-{ title: "Preview", href: "/apps/ecommerce/invoice/preview" },
-{ title: "Edit Invoice", href: "/apps/ecommerce/invoice/edit" },
+          {
+            title: "Invoice List",
+            href: "/apps/ecommerce/invoice/list",
+          },
+          {
+            title: "Add Invoice",
+            href: "/apps/ecommerce/invoice/add",
+          },
+          {
+            title: "Preview",
+            href: "/apps/ecommerce/invoice/preview",
+          },
+          {
+            title: "Edit Invoice",
+            href: "/apps/ecommerce/invoice/edit",
+          },
         ],
       },
 
@@ -160,8 +178,14 @@ export const navigationSections = [
         title: "User",
         icon: UserRound,
         children: [
-          { title: "User List", href: "/apps/ecommerce/users/list" },
-          { title: "User View", href: "/apps/ecommerce/users/view" },
+          {
+            title: "User List",
+            href: "/apps/ecommerce/users/list",
+          },
+          {
+            title: "User View",
+            href: "/apps/ecommerce/users/view",
+          },
         ],
       },
 
@@ -170,31 +194,16 @@ export const navigationSections = [
         title: "Roles & Permissions",
         icon: ShieldCheck,
         children: [
-          { title: "Roles", href: "/apps/ecommerce/roles"},
-          { title: "Permissions", href: "/apps/ecommerce/permissions" },
+          {
+            title: "Roles",
+            href: "/apps/ecommerce/roles",
+          },
+          {
+            title: "Permissions",
+            href: "/apps/ecommerce/permissions",
+          },
         ],
       },
     ],
   },
-
-  {
-    id: "pages",
-    title: "Pages",
-    items: [
-      {
-        id: "account-settings",
-        title: "Account Settings",
-        icon: Settings,
-        children: [
-          { title: "Account", href: "/pages/account" },
-          { title: "Security", href: "/pages/account/security" },
-          { title: "Billing & Plans", href: "/pages/account/billing" },
-          { title: "Notifications", href: "/pages/account/notifications" },
-        ],
-      },
-
-    ],
-  },
-
-
 ];
