@@ -160,7 +160,7 @@ export const navigationSections = [
         title: "User",
         icon: UserRound,
         children: [
-          { title: "User List", href: "/apps/user/list" },
+          { title: "User List", href: "/apps/ecommerce/users/list" },
           { title: "User View", href: "/apps/user/view" },
         ],
       },
