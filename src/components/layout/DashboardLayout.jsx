@@ -1,4 +1,3 @@
-  
 "use client";
 
 import { useState } from "react";
@@ -7,6 +6,7 @@ import { Settings } from "lucide-react";
 
 import Sidebar from "./Sidebar";
 import Header from "./Header";
+import PortfolioFooter from "./PortfolioFooter";
 
 import { Button } from "@/components/ui/button";
 
@@ -61,8 +61,7 @@ export default function DashboardLayout({ children }) {
         </div>
 
         <div className="px-4 sm:px-6 lg:px-7">
-          <main className="pb-8 pt-[18px]">
-            <div
+<main className="pb-36 pt-[18px]">            <div
               key={pathname}
               className="apex-page-transition"
             >
@@ -70,6 +69,9 @@ export default function DashboardLayout({ children }) {
             </div>
           </main>
         </div>
+
+        {/* Personal Portfolio Footer */}
+        <PortfolioFooter />
       </div>
 
       {/* Floating Settings */}
