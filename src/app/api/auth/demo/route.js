@@ -35,7 +35,10 @@ export async function POST(request) {
     return Response.json({
       success: true,
       role,
-      redirectTo: role === "admin" ? "/" : "/member",
+      redirectTo:
+        role === "admin"
+          ? "/dashboards/analytics"
+          : "/member",
     });
   } catch (error) {
     console.error("Demo login error:", error);
