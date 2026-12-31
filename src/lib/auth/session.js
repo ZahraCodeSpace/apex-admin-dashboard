@@ -4,8 +4,12 @@ import {
 } from "node:crypto";
 
 export const SESSION_COOKIE_NAME = "apex_admin_session";
-
 export const SESSION_MAX_AGE = 60 * 60 * 8;
+
+const ROLE_SUBJECTS = {
+  admin: "apex-admin",
+  member: "apex-member",
+};
 
 function getSecret() {
   const secret = process.env.APEX_SESSION_SECRET;
@@ -17,10 +21,16 @@ function getSecret() {
   return secret;
 }
 
-export function createAdminSession() {
+export function createRoleSession(role) {
+  const sub = ROLE_SUBJECTS[role];
+
+  if (!sub) {
+    throw new Error("Invalid session role.");
+  }
+
   const payload = {
-    sub: "apex-admin",
-    role: "admin",
+    sub,
+    role,
     exp: Math.floor(Date.now() / 1000) + SESSION_MAX_AGE,
   };
 
@@ -35,7 +45,15 @@ export function createAdminSession() {
   return `${encodedPayload}.${signature}`;
 }
 
-export function verifyAdminSession(token) {
+export function createAdminSession() {
+  return createRoleSession("admin");
+}
+
+export function createMemberSession() {
+  return createRoleSession("member");
+}
+
+export function verifySession(token) {
   try {
     if (typeof token !== "string") return null;
 
@@ -63,8 +81,9 @@ export function verifyAdminSession(token) {
     );
 
     if (
-      payload.sub !== "apex-admin" ||
-      payload.role !== "admin" ||
+      !payload ||
+      typeof payload !== "object" ||
+      payload.sub !== ROLE_SUBJECTS[payload.role] ||
       typeof payload.exp !== "number" ||
       payload.exp <= Math.floor(Date.now() / 1000)
     ) {
@@ -75,4 +94,14 @@ export function verifyAdminSession(token) {
   } catch {
     return null;
   }
+}
+
+export function verifyAdminSession(token) {
+  const session = verifySession(token);
+  return session?.role === "admin" ? session : null;
+}
+
+export function verifyMemberSession(token) {
+  const session = verifySession(token);
+  return session?.role === "member" ? session : null;
 }
