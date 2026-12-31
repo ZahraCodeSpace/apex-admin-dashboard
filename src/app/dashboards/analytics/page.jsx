@@ -61,6 +61,50 @@ import {
   Layers,
 } from "lucide-react";
 
+/* -------------------------------------------------
+   LOCAL WEBSITE ANALYTICS SLIDES
+   Independent from API
+------------------------------------------------- */
+
+const WEBSITE_ANALYTICS_SLIDES = [
+  {
+    title: "Website Analytics",
+    subtitle: "Total 28.5% Conversion Rate",
+    label: "Traffic",
+    image: "/analytics/graphic-illustration-1.png",
+    metrics: [
+      { label: "Sessions", value: "28%" },
+      { label: "Leads", value: "1.2k" },
+      { label: "Page Views", value: "3.1k" },
+      { label: "Conversions", value: "12%" },
+    ],
+  },
+  {
+    title: "Website Analytics",
+    subtitle: "Spending Overview",
+    label: "Spending",
+    image: "/analytics/graphic-illustration-2.png",
+    metrics: [
+      { label: "Spend", value: "12h" },
+      { label: "Order", value: "127" },
+      { label: "Order Size", value: "18" },
+      { label: "Items", value: "2.3k" },
+    ],
+  },
+  {
+    title: "Website Analytics",
+    subtitle: "Revenue Sources",
+    label: "Revenue Sources",
+    image: "/analytics/graphic-illustration-3.png",
+    metrics: [
+      { label: "Direct", value: "268" },
+      { label: "Organic", value: "890" },
+      { label: "Referral", value: "62" },
+      { label: "Campaign", value: "1.2k" },
+    ],
+  },
+];
+
 const ANALYTICS_API = "/api/dashboard/analytics";
 
 /* -------------------------------------------------
@@ -68,10 +112,6 @@ const ANALYTICS_API = "/api/dashboard/analytics";
 ------------------------------------------------- */
 
 function normalizeAnalyticsData(raw) {
-  const slides = Array.isArray(raw?.websiteSlides)
-    ? raw.websiteSlides
-    : [];
-
   const campaignStyles = {
     emails: {
       icon: "email",
@@ -138,21 +178,6 @@ function normalizeAnalyticsData(raw) {
   const safeArray = (value) => (Array.isArray(value) ? value : []);
 
   return {
-    websiteAnalytics: {
-      title: slides[0]?.title || "Website Analytics",
-      conversion: slides[0]?.subtitle || "",
-      slides: slides.map((slide) => ({
-        title: slide.title || "Website Analytics",
-        subtitle: slide.subtitle || "",
-        label: slide.label || "Analytics",
-        image: slide.image || "",
-        metrics: safeArray(slide.metrics).map((metric) => ({
-          label: metric.label || "",
-          value: metric.value ?? "0",
-        })),
-      })),
-    },
-
     averageDailySales: {
       value: raw?.averageDailySales?.total || "$0",
       subtitle:
@@ -605,8 +630,8 @@ function TrendBadge({ value, positive = true, className = "" }) {
    WEBSITE ANALYTICS SLIDER
 ------------------------------------------------- */
 
-function WebsiteAnalyticsCard({ data }) {
-  const slides = Array.isArray(data.slides) ? data.slides : [];
+function WebsiteAnalyticsCard() {
+  const slides = WEBSITE_ANALYTICS_SLIDES;
   const slideCount = slides.length;
 
   const [activeIndex, setActiveIndex] = useState(1);
@@ -618,7 +643,7 @@ function WebsiteAnalyticsCard({ data }) {
       ? [slides[slideCount - 1], ...slides, slides[0]]
       : slides;
 
-  // Start loading all slide artwork as soon as the API data arrives.
+  // Preload all local slide images immediately.
   useEffect(() => {
     slides.forEach((slide) => {
       if (!slide.image) return;
@@ -627,7 +652,7 @@ function WebsiteAnalyticsCard({ data }) {
       image.decoding = "async";
       image.src = slide.image;
     });
-  }, [slides]);
+  }, []);
 
   useEffect(() => {
     if (slideCount < 2) return;
@@ -798,6 +823,9 @@ function WebsiteAnalyticsCard({ data }) {
                 className="pointer-events-none absolute bottom-1 right-2 top-7 z-0 w-[36%] bg-contain bg-center bg-no-repeat sm:right-5 sm:w-[38%]"
                 style={{
                   backgroundImage: `url("${slide.image}")`,
+                  backgroundSize: "70%",
+                  backgroundPosition: "center calc(50% + 20px)",
+                  backgroundRepeat: "no-repeat",
                 }}
                 aria-hidden="true"
               />
@@ -1682,8 +1710,6 @@ function ProjectListCard({
         </div>
       </div>
 
-      {/* Horizontal scrolling is retained on narrow screens,
-          but the visible scrollbar below the table is hidden. */}
       <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="min-w-[720px]">
           <div className="grid grid-cols-[36px_minmax(185px,1.5fr)_minmax(85px,.75fr)_112px_minmax(100px,.8fr)_36px] items-center border-y border-[#ebe9f1] bg-[#fcfbfd] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#a5a3ae] sm:px-5">
@@ -1919,9 +1945,10 @@ export default function AnalyticsDashboard() {
     async (showMessage = false, signal = undefined) => {
       let lastError = null;
 
-      try {
-        setError("");
+      setLoading(true);
+      setError("");
 
+      try {
         // Retry brief network/server hiccups automatically on first load.
         for (let attempt = 0; attempt < 3; attempt += 1) {
           if (signal?.aborted) return;
@@ -1939,20 +1966,7 @@ export default function AnalyticsDashboard() {
             }
 
             const result = await response.json();
-
-            // Do not display an incomplete dashboard if the API response is empty.
-            if (
-              !Array.isArray(result?.websiteSlides) ||
-              result.websiteSlides.length === 0
-            ) {
-              throw new Error("Analytics data is temporarily unavailable.");
-            }
-
             const normalizedData = normalizeAnalyticsData(result);
-
-            if (!normalizedData.websiteAnalytics.slides.length) {
-              throw new Error("Website Analytics slides are unavailable.");
-            }
 
             if (signal?.aborted) return;
 
@@ -2024,42 +2038,56 @@ export default function AnalyticsDashboard() {
     setToast(message);
   };
 
+  // The local slider is displayed immediately while API data is loading.
   if (!data && loading) {
     return (
       <DashboardLayout>
-        <div className="flex min-h-[65vh] items-center justify-center">
-          <div className="text-center">
-            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-[3px] border-[#7367f0]/20 border-t-[#7367f0]" />
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-4">
+          <div className="xl:col-span-2">
+            <WebsiteAnalyticsCard />
+          </div>
 
-            <p className="mt-4 text-[13px] text-[#a5a3ae]">
-              Loading analytics dashboard...
-            </p>
+          <div className="xl:col-span-2 flex min-h-[225px] items-center justify-center rounded-[6px] border border-[#ebe9f1] bg-white">
+            <div className="text-center">
+              <div className="mx-auto h-9 w-9 animate-spin rounded-full border-[3px] border-[#7367f0]/20 border-t-[#7367f0]" />
+
+              <p className="mt-4 text-[13px] text-[#a5a3ae]">
+                Loading analytics data...
+              </p>
+            </div>
           </div>
         </div>
       </DashboardLayout>
     );
   }
 
+  // The local slider remains visible even if the API request fails.
   if (!data && error) {
     return (
       <DashboardLayout>
-        <div className="rounded-[7px] border border-[#ffcccc] bg-white p-6">
-          <p className="text-[14px] font-semibold text-[#ea5455]">
-            Unable to load dashboard
-          </p>
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-4">
+          <div className="xl:col-span-2">
+            <WebsiteAnalyticsCard />
+          </div>
 
-          <p className="mt-2 text-[13px] text-[#6f6b7d]">
-            {error}
-          </p>
+          <div className="xl:col-span-2 flex min-h-[225px] flex-col items-center justify-center rounded-[6px] border border-[#ebe9f1] bg-white p-6 text-center">
+            <p className="text-[14px] font-semibold text-[#ea5455]">
+              Unable to load dashboard
+            </p>
 
-          <Button
-            type="button"
-            onClick={() => loadDashboard()}
-            className="mt-4 bg-[#7367f0] text-white hover:bg-[#6257df]"
-          >
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Try again
-          </Button>
+            <p className="mt-2 text-[13px] text-[#6f6b7d]">
+              {error}
+            </p>
+
+            <Button
+              type="button"
+              onClick={() => loadDashboard()}
+              className="mt-4 bg-[#7367f0] text-white hover:bg-[#6257df]"
+            >
+              <RefreshCw className="mr-2 h-4 w-4" />
+              Try again
+            </Button>
+          </div>
         </div>
       </DashboardLayout>
     );
@@ -2073,7 +2101,7 @@ export default function AnalyticsDashboard() {
         {/* TOP ROW */}
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-4">
           <div className="xl:col-span-2">
-            <WebsiteAnalyticsCard data={data.websiteAnalytics} />
+            <WebsiteAnalyticsCard />
           </div>
 
           <AverageDailySalesCard

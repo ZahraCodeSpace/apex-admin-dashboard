@@ -1,45 +1,5 @@
 const ANALYTICS_DASHBOARD_DATA = {
-  websiteSlides: [
-    {
-      title: "Website Analytics",
-      subtitle: "Total 28.5% Conversion Rate",
-      label: "Traffic",
-      image:
-        "https://demos.pixinvent.com/vuexy-nextjs-admin-template/demo-1/images/cards/graphic-illustration-1.png",
-      metrics: [
-        { value: "28%", label: "Sessions" },
-        { value: "1.2k", label: "Leads" },
-        { value: "3.1k", label: "Page Views" },
-        { value: "12%", label: "Conversions" },
-      ],
-    },
-    {
-      title: "Website Analytics",
-      subtitle: "Total 28.5% Conversion Rate",
-      label: "Spending",
-      image:
-        "https://demos.pixinvent.com/vuexy-nextjs-admin-template/demo-1/images/cards/graphic-illustration-2.png",
-      metrics: [
-        { value: "12h", label: "Spend" },
-        { value: "127", label: "Order" },
-        { value: "18", label: "Order Size" },
-        { value: "2.3k", label: "Items" },
-      ],
-    },
-    {
-      title: "Website Analytics",
-      subtitle: "Total 28.5% Conversion Rate",
-      label: "Revenue Sources",
-      image:
-        "https://demos.pixinvent.com/vuexy-nextjs-admin-template/demo-1/images/cards/graphic-illustration-3.png",
-      metrics: [
-        { value: "268", label: "Direct" },
-        { value: "890", label: "Organic" },
-        { value: "62", label: "Referral" },
-        { value: "1.2k", label: "Campaign" },
-      ],
-    },
-  ],
+
 
   averageDailySales: {
     total: "$28,450",
@@ -332,15 +292,15 @@ const ANALYTICS_DASHBOARD_DATA = {
       team: [
         {
           name: "Keith",
-          avatar: "https://randomuser.me/api/portraits/men/45.jpg",
+          image: "/analytics/graphic-illustration-1.png",
         },
         {
           name: "Elwin",
-          avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+          image: "/analytics/graphic-illustration-2.png",
         },
         {
           name: "Emma",
-          avatar: "https://randomuser.me/api/portraits/women/68.jpg",
+          image: "/analytics/graphic-illustration-3.png",
         },
       ],
     },

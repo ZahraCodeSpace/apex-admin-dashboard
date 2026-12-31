@@ -1,7 +1,8 @@
-
+  
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Settings } from "lucide-react";
 
 import Sidebar from "./Sidebar";
@@ -18,6 +19,7 @@ import {
 
 export default function DashboardLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleSidebar = () => {
     setSidebarOpen((open) => !open);
@@ -60,7 +62,12 @@ export default function DashboardLayout({ children }) {
 
         <div className="px-4 sm:px-6 lg:px-7">
           <main className="pb-8 pt-[18px]">
-            {children}
+            <div
+              key={pathname}
+              className="apex-page-transition"
+            >
+              {children}
+            </div>
           </main>
         </div>
       </div>
