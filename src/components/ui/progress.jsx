@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
@@ -26,7 +25,7 @@ function Progress({
         <ProgressPrimitive.Indicator
           data-slot="progress-indicator"
           className={cn(
-            "block h-full rounded-full bg-[#7367F0] transition-all duration-300",
+            "block h-full rounded-full bg-[var(--apex-primary)] transition-all duration-300",
             indicatorClassName
           )}
         />

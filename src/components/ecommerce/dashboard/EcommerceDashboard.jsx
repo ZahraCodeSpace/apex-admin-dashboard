@@ -307,11 +307,12 @@ function LeadsDonut({ percentage, total }) {
             ))}
           </g>
 
+          {/* DONUT CENTER BACKGROUND */}
           <circle
             cx="54"
             cy="54"
             r="35"
-            fill="white"
+            fill="#eeeaff"
             pointerEvents="none"
           />
         </svg>
@@ -321,7 +322,7 @@ function LeadsDonut({ percentage, total }) {
             {activeData ? activeData.value : total}
           </span>
 
-          <span className="mt-1 text-xs text-[#28c76f]">
+          <span className="mt-1 text-xs text-[#7367f0]">
             {activeData ? "Leads" : "Total"}
           </span>
         </div>
@@ -355,7 +356,7 @@ function LeadsDonut({ percentage, total }) {
 
           <div className="mt-1 flex items-center justify-between">
             <span className="text-xs text-[#aaa8b3]">Percentage</span>
-            <span className="text-xs font-semibold text-[#28c76f]">
+            <span className="text-xs font-semibold text-[#7367f0]">
               {activeData.percentage}%
             </span>
           </div>
@@ -475,10 +476,19 @@ function StatisticsCard({ statistics }) {
           {statistics.map((stat) => {
             const Icon = statIcons[stat.icon];
 
+            const colors = {
+              purple: "bg-[#7367f0] text-white",
+              cyan: "bg-[#00b8d9] text-white",
+              red: "bg-[#ea5455] text-white",
+              green: "bg-[#28c76f] text-white",
+            };
+
             return (
               <div key={stat.label} className="flex items-center gap-3">
                 <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${statColors[stat.color]}`}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${
+                    colors[stat.color] || colors.purple
+                  }`}
                 >
                   <Icon size={20} />
                 </div>
@@ -498,7 +508,6 @@ function StatisticsCard({ statistics }) {
     </Card>
   );
 }
-
 function parseAmount(value) {
   const parsed = Number(String(value ?? "").replace(/[^0-9.-]/g, ""));
   return Number.isFinite(parsed) ? parsed : 0;

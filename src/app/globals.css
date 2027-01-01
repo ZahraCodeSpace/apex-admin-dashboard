@@ -7,33 +7,24 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -42,13 +33,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -57,7 +46,13 @@
   --radius-3xl: calc(var(--radius) * 2.2);
 }
 
+/* =========================================
+   LIGHT THEME
+========================================= */
+
 :root {
+  color-scheme: light;
+
   --background: #f8f7fa;
   --foreground: #4b465c;
 
@@ -101,51 +96,70 @@
   --sidebar-accent-foreground: #7367f0;
   --sidebar-border: #e7e7e9;
   --sidebar-ring: #7367f0;
+
+  --apex-primary: #7367f0;
+  --apex-primary-soft: #f1efff;
+  --apex-primary-hover: #6257df;
+  --apex-primary-contrast: #292536;
+  --apex-primary-active-bg: #d8d4fb;
+  --apex-primary-shadow: color-mix(in srgb, var(--apex-primary) 20%, transparent);
+  --apex-primary-border: color-mix(in srgb, var(--apex-primary) 30%, transparent);
 }
 
+/* =========================================
+   DARK THEME VARIABLES
+========================================= */
+
+html.dark,
 .dark {
-  --background: #25293c;
-  --foreground: #e7e3fc;
+  color-scheme: dark;
 
-  --card: #2f3349;
-  --card-foreground: #e7e3fc;
+  --background: #222638;
+  --foreground: #ffffff;
 
-  --popover: #2f3349;
-  --popover-foreground: #e7e3fc;
+  --card: #2a2f43;
+  --card-foreground: #ffffff;
+
+  --popover: #30354a;
+  --popover-foreground: #ffffff;
 
   --primary: #8c82f7;
   --primary-foreground: #ffffff;
 
-  --secondary: #3a3f5c;
-  --secondary-foreground: #e7e3fc;
+  --secondary: #353a4e;
+  --secondary-foreground: #ffffff;
 
-  --muted: #3a3f5c;
-  --muted-foreground: #a5a2ad;
+  --muted: #353a4e;
+  --muted-foreground: #ffffff;
 
-  --accent: #3a3f5c;
-  --accent-foreground: #8c82f7;
+  --accent: #393650;
+  --accent-foreground: #ffffff;
 
-  --destructive: #ea5455;
+  --destructive: #ef727b;
 
-  --border: #44485e;
-  --input: #44485e;
+  --border: #41465b;
+  --input: #41465b;
   --ring: #8c82f7;
 
   --chart-1: #8c82f7;
-  --chart-2: #ff9f43;
-  --chart-3: #00cfe8;
-  --chart-4: #ea5455;
-  --chart-5: #a5a2ad;
+  --chart-2: #ffad64;
+  --chart-3: #35c9dc;
+  --chart-4: #ef727b;
+  --chart-5: #b7b4c8;
 
-  --sidebar: #2f3349;
-  --sidebar-foreground: #e7e3fc;
+  --sidebar: #2a2f43;
+  --sidebar-foreground: #ffffff;
   --sidebar-primary: #8c82f7;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #3a3f5c;
-  --sidebar-accent-foreground: #8c82f7;
-  --sidebar-border: #44485e;
+  --sidebar-accent: #393650;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #41465b;
   --sidebar-ring: #8c82f7;
 }
+
+/* =========================================
+   BASE
+========================================= */
 
 @layer base {
   * {
@@ -171,9 +185,17 @@
   }
 }
 
+/* =========================================
+   SCROLLBARS
+========================================= */
+
 * {
   scrollbar-width: thin;
   scrollbar-color: #d7d5df transparent;
+}
+
+html.dark * {
+  scrollbar-color: #50566d #222638;
 }
 
 .apex-scrollbar::-webkit-scrollbar {
@@ -185,7 +207,13 @@
   border-radius: 10px;
 }
 
-/* Sidebar collapsible animation */
+.dark .apex-scrollbar::-webkit-scrollbar-thumb {
+  background: #50566d;
+}
+
+/* =========================================
+   SIDEBAR SUBMENU ANIMATION
+========================================= */
 
 [data-slot="collapsible-content"] {
   box-sizing: border-box;
@@ -206,29 +234,6 @@
   opacity: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-slot="collapsible-content"] {
-    transition-duration: 0.01ms;
-    will-change: auto;
-  }
-}
-
-/* Sidebar submenu animation */
-
-[data-slot="collapsible-content"] {
-  box-sizing: border-box;
-  height: var(--collapsible-panel-height);
-  overflow: hidden;
-  transition: height 320ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-[data-slot="collapsible-content"]:is(
-  [data-starting-style],
-  [data-ending-style]
-) {
-  height: 0;
-}
-
 /* =========================================
    APEX PAGE TRANSITION
 ========================================= */
@@ -246,96 +251,45 @@
 }
 
 .apex-page-transition > * {
-  animation: apex-page-rise-in 560ms
-    cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: apex-page-rise-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.apex-page-transition > *:nth-child(1) {
-  animation-delay: 0ms;
-}
-
-.apex-page-transition > *:nth-child(2) {
-  animation-delay: 70ms;
-}
-
-.apex-page-transition > *:nth-child(3) {
-  animation-delay: 140ms;
-}
-
-.apex-page-transition > *:nth-child(4) {
-  animation-delay: 210ms;
-}
-
-.apex-page-transition > *:nth-child(5) {
-  animation-delay: 280ms;
-}
-
-.apex-page-transition > *:nth-child(6) {
-  animation-delay: 350ms;
-}
+.apex-page-transition > *:nth-child(1) { animation-delay: 0ms; }
+.apex-page-transition > *:nth-child(2) { animation-delay: 70ms; }
+.apex-page-transition > *:nth-child(3) { animation-delay: 140ms; }
+.apex-page-transition > *:nth-child(4) { animation-delay: 210ms; }
+.apex-page-transition > *:nth-child(5) { animation-delay: 280ms; }
+.apex-page-transition > *:nth-child(6) { animation-delay: 350ms; }
 
 .apex-page-transition [class*="grid-cols"] > * {
-  animation: apex-page-rise-in 600ms
-    cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: apex-page-rise-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.apex-page-transition [class*="grid-cols"] > *:nth-child(1) {
-  animation-delay: 70ms;
-}
-
-.apex-page-transition [class*="grid-cols"] > *:nth-child(2) {
-  animation-delay: 130ms;
-}
-
-.apex-page-transition [class*="grid-cols"] > *:nth-child(3) {
-  animation-delay: 190ms;
-}
-
-.apex-page-transition [class*="grid-cols"] > *:nth-child(4) {
-  animation-delay: 250ms;
-}
-
-.apex-page-transition [class*="grid-cols"] > *:nth-child(5) {
-  animation-delay: 310ms;
-}
-
-.apex-page-transition [class*="grid-cols"] > *:nth-child(6) {
-  animation-delay: 370ms;
-}
+.apex-page-transition [class*="grid-cols"] > *:nth-child(1) { animation-delay: 70ms; }
+.apex-page-transition [class*="grid-cols"] > *:nth-child(2) { animation-delay: 130ms; }
+.apex-page-transition [class*="grid-cols"] > *:nth-child(3) { animation-delay: 190ms; }
+.apex-page-transition [class*="grid-cols"] > *:nth-child(4) { animation-delay: 250ms; }
+.apex-page-transition [class*="grid-cols"] > *:nth-child(5) { animation-delay: 310ms; }
+.apex-page-transition [class*="grid-cols"] > *:nth-child(6) { animation-delay: 370ms; }
 
 /* =========================================
-   APEX CHART ANIMATIONS
+   CHART ANIMATIONS
 ========================================= */
 
-/* Line chart draws itself */
-
 @keyframes apex-chart-line-draw {
-  from {
-    stroke-dashoffset: 1000;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
 }
 
-/* Chart background fades in */
-
 @keyframes apex-chart-area-appear {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .apex-page-transition svg[aria-label="Sales trend chart"] polyline {
   stroke-dasharray: 1000;
   stroke-dashoffset: 1000;
-  animation: apex-chart-line-draw 1350ms
-    cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+  animation: apex-chart-line-draw 1350ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
 }
 
 .apex-page-transition svg[aria-label="Sales trend chart"] path {
@@ -344,7 +298,7 @@
 }
 
 /* =========================================
-   BAR CHART GROW ANIMATION
+   BAR CHART ANIMATION
 ========================================= */
 
 @keyframes apex-chart-bar-grow {
@@ -364,73 +318,30 @@
   }
 }
 
-/* Earning Reports bars */
-
 .apex-page-transition [class*="h-[170px]"] > div > div > div {
   transform-origin: center bottom;
-  animation: apex-chart-bar-grow 950ms
-    cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: apex-chart-bar-grow 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.apex-page-transition [class*="h-[170px]"] > div:nth-child(1) > div > div {
-  animation-delay: 100ms;
-}
-
-.apex-page-transition [class*="h-[170px]"] > div:nth-child(2) > div > div {
-  animation-delay: 160ms;
-}
-
-.apex-page-transition [class*="h-[170px]"] > div:nth-child(3) > div > div {
-  animation-delay: 220ms;
-}
-
-.apex-page-transition [class*="h-[170px]"] > div:nth-child(4) > div > div {
-  animation-delay: 280ms;
-}
-
-.apex-page-transition [class*="h-[170px]"] > div:nth-child(5) > div > div {
-  animation-delay: 340ms;
-}
-
-.apex-page-transition [class*="h-[170px]"] > div:nth-child(6) > div > div {
-  animation-delay: 400ms;
-}
-
-.apex-page-transition [class*="h-[170px]"] > div:nth-child(7) > div > div {
-  animation-delay: 460ms;
-}
-
-/* Total Earning bars */
+.apex-page-transition [class*="h-[170px]"] > div:nth-child(1) > div > div { animation-delay: 100ms; }
+.apex-page-transition [class*="h-[170px]"] > div:nth-child(2) > div > div { animation-delay: 160ms; }
+.apex-page-transition [class*="h-[170px]"] > div:nth-child(3) > div > div { animation-delay: 220ms; }
+.apex-page-transition [class*="h-[170px]"] > div:nth-child(4) > div > div { animation-delay: 280ms; }
+.apex-page-transition [class*="h-[170px]"] > div:nth-child(5) > div > div { animation-delay: 340ms; }
+.apex-page-transition [class*="h-[170px]"] > div:nth-child(6) > div > div { animation-delay: 400ms; }
+.apex-page-transition [class*="h-[170px]"] > div:nth-child(7) > div > div { animation-delay: 460ms; }
 
 .apex-page-transition [class*="h-[112px]"] > div > div {
   transform-origin: center bottom;
-  animation: apex-chart-bar-grow 850ms
-    cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: apex-chart-bar-grow 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.apex-page-transition [class*="h-[112px]"] > div:nth-child(1) > div {
-  animation-delay: 100ms;
-}
-
-.apex-page-transition [class*="h-[112px]"] > div:nth-child(2) > div {
-  animation-delay: 160ms;
-}
-
-.apex-page-transition [class*="h-[112px]"] > div:nth-child(3) > div {
-  animation-delay: 220ms;
-}
-
-.apex-page-transition [class*="h-[112px]"] > div:nth-child(4) > div {
-  animation-delay: 280ms;
-}
-
-.apex-page-transition [class*="h-[112px]"] > div:nth-child(5) > div {
-  animation-delay: 340ms;
-}
-
-.apex-page-transition [class*="h-[112px]"] > div:nth-child(6) > div {
-  animation-delay: 400ms;
-}
+.apex-page-transition [class*="h-[112px]"] > div:nth-child(1) > div { animation-delay: 100ms; }
+.apex-page-transition [class*="h-[112px]"] > div:nth-child(2) > div { animation-delay: 160ms; }
+.apex-page-transition [class*="h-[112px]"] > div:nth-child(3) > div { animation-delay: 220ms; }
+.apex-page-transition [class*="h-[112px]"] > div:nth-child(4) > div { animation-delay: 280ms; }
+.apex-page-transition [class*="h-[112px]"] > div:nth-child(5) > div { animation-delay: 340ms; }
+.apex-page-transition [class*="h-[112px]"] > div:nth-child(6) > div { animation-delay: 400ms; }
 
 /* =========================================
    SUPPORT GAUGE ANIMATION
@@ -451,36 +362,749 @@
 .apex-page-transition svg[aria-label*="support tasks completed"] line {
   transform-box: fill-box;
   transform-origin: center;
-  animation: apex-gauge-segment-appear 450ms
-    cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: apex-gauge-segment-appear 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(1) {
-  animation-delay: 20ms;
+.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(1) { animation-delay: 20ms; }
+.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(2) { animation-delay: 35ms; }
+.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(3) { animation-delay: 50ms; }
+.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(4) { animation-delay: 65ms; }
+.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(5) { animation-delay: 80ms; }
+.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(6) { animation-delay: 95ms; }
+.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(n + 7) { animation-delay: 110ms; }
+
+/* =========================================
+   BORDERED SKIN
+========================================= */
+
+html[data-apex-skin="bordered"] [data-slot="card"] {
+  border: 1px solid #d9d5e5 !important;
+  box-shadow: none !important;
 }
 
-.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(2) {
-  animation-delay: 35ms;
+html[data-apex-skin="bordered"] [data-apex-sidebar="true"] {
+  border-color: #d9d5e5 !important;
 }
 
-.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(3) {
-  animation-delay: 50ms;
+html.dark[data-apex-skin="bordered"] [data-slot="card"],
+html.dark[data-apex-skin="bordered"] [data-apex-sidebar="true"] {
+  border-color: #41465b !important;
 }
 
-.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(4) {
-  animation-delay: 65ms;
+/* =========================================
+   SEMI DARK SIDEBAR
+========================================= */
+
+[data-apex-sidebar="true"][data-semi-dark="true"] {
+  background-color: #2a2f43 !important;
+  color: #f1f0f5 !important;
+  border-color: #41465b !important;
 }
 
-.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(5) {
-  animation-delay: 80ms;
+[data-apex-sidebar="true"][data-semi-dark="true"] [class*="text-[#4b465c]"],
+[data-apex-sidebar="true"][data-semi-dark="true"] [class*="text-[#5d596c]"] {
+  color: #f1f0f5 !important;
 }
 
-.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(6) {
-  animation-delay: 95ms;
+[data-apex-sidebar="true"][data-semi-dark="true"] [class*="text-[#a5a2ad]"],
+[data-apex-sidebar="true"][data-semi-dark="true"] [class*="text-[#8a8697]"] {
+  color: #d0cddd !important;
 }
 
-.apex-page-transition svg[aria-label*="support tasks completed"] line:nth-child(n + 7) {
-  animation-delay: 110ms;
+[data-apex-sidebar="true"][data-semi-dark="true"] [class*="border-[#e7e7e9]"],
+[data-apex-sidebar="true"][data-semi-dark="true"] [class*="border-[#eeedf0]"] {
+  border-color: #41465b !important;
+}
+
+[data-apex-sidebar="true"][data-semi-dark="true"] [class*="hover:bg-[#f5f4ff]"]:hover,
+[data-apex-sidebar="true"][data-semi-dark="true"] [class*="hover:bg-[#f3f2ff]"]:hover {
+  background-color: #393e54 !important;
+}
+
+/* =========================================
+   APEX GLOBAL PRIMARY COLOR
+========================================= */
+
+[data-apex-theme-root="true"] {
+  --apex-primary-hover: color-mix(in srgb, var(--apex-primary) 86%, black);
+}
+
+[data-apex-theme-root="true"] [class*="bg-[#7367f0]" i] {
+  background-color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] [class*="text-[#7367f0]" i] {
+  color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] [class*="border-[#7367f0]" i] {
+  border-color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] [class*="ring-[#7367f0]" i] {
+  --tw-ring-color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] [fill="#7367f0" i],
+[data-apex-theme-root="true"] [stroke="#7367f0" i],
+[data-apex-theme-root="true"] [stop-color="#7367f0" i] {
+  fill: var(--apex-primary) !important;
+  stroke: var(--apex-primary) !important;
+  stop-color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  [class*="bg-[#f1efff]" i],
+  [class*="bg-[#f3f2ff]" i],
+  [class*="bg-[#f5f4ff]" i],
+  [class*="bg-[#f5f3ff]" i],
+  [class*="bg-[#eeeaff]" i],
+  [class*="bg-[#eeecff]" i],
+  [class*="bg-[#e9e6fb]" i],
+  [class*="bg-[#e9e6ff]" i],
+  [class*="bg-[#f0edff]" i],
+  [class*="bg-[#f0eeff]" i],
+  [class*="bg-[#faf9ff]" i]
+) {
+  background-color: var(--apex-primary-soft) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  [class*="hover:bg-[#f5f4ff]" i],
+  [class*="hover:bg-[#f3f2ff]" i],
+  [class*="hover:bg-[#f1efff]" i],
+  [class*="hover:bg-[#eeeaff]" i],
+  [class*="hover:bg-[#dedaff]" i],
+  [class*="hover:bg-[#e9e6ff]" i],
+  [class*="hover:bg-[#e4e0ff]" i],
+  [class*="hover:bg-[#eeeafe]" i],
+  [class*="hover:bg-violet-50"],
+  [class*="hover:bg-violet-100"]
+):hover {
+  background-color: var(--apex-primary-soft) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  [class*="hover:bg-[#6257df]" i],
+  [class*="hover:bg-[#6258d9]" i],
+  [class*="hover:bg-[#685dd8]" i],
+  [class*="hover:bg-[#6558e8]" i],
+  [class*="hover:bg-[#685ce7]" i]
+):hover {
+  background-color: var(--apex-primary-hover) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  [class*="hover:border-[#c9c3f6]" i],
+  [class*="hover:border-[#d9d5ff]" i]
+):hover {
+  border-color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  [class*="border-[#d8d2ff]" i],
+  [class*="border-[#d9d5ff]" i],
+  [class*="border-[#e7e5ff]" i],
+  [class~="border-violet-200"]
+) {
+  border-color: var(--apex-primary-border) !important;
+}
+
+[data-apex-theme-root="true"] [class*="hover:text-[#7367f0]" i]:hover {
+  color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  [class*="from-[#7367f0]" i],
+  [class*="via-[#7367f0]" i]
+) {
+  --tw-gradient-from: var(--apex-primary) var(--tw-gradient-from-position) !important;
+  --tw-gradient-via: var(--apex-primary) var(--tw-gradient-via-position) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="bg-violet-600"],
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="bg-violet-700"],
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="bg-violet-500"] {
+  background-color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="hover:bg-violet-700"]:hover,
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="hover:bg-violet-600"]:hover {
+  background-color: var(--apex-primary-hover) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="border-violet-600"],
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="border-violet-500"] {
+  border-color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="text-violet-600"],
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="text-violet-700"],
+[data-apex-theme-root="true"] :is(
+  button,
+  a,
+  [role="tab"],
+  [data-state="active"]
+)[class~="hover:text-violet-600"]:hover {
+  color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] :is(
+  button,
+  [role="tab"],
+  [data-state="active"]
+)[class~="bg-violet-50"],
+[data-apex-theme-root="true"] :is(
+  button,
+  [role="tab"],
+  [data-state="active"]
+)[class~="bg-violet-100"] {
+  background-color: var(--apex-primary-soft) !important;
+}
+
+[data-apex-theme-root="true"] div[class~="bg-violet-50"],
+[data-apex-theme-root="true"] div[class~="bg-violet-100"] {
+  background-color: var(--apex-primary-soft) !important;
+}
+
+[data-apex-theme-root="true"] svg[class~="text-violet-500"],
+[data-apex-theme-root="true"] svg[class~="text-violet-600"],
+[data-apex-theme-root="true"] svg[class~="text-violet-700"] {
+  color: var(--apex-primary) !important;
+}
+
+[data-apex-theme-root="true"] [class~="focus:ring-violet-500"]:focus,
+[data-apex-theme-root="true"] [class~="focus-visible:ring-violet-500"]:focus-visible {
+  --tw-ring-color: var(--apex-primary) !important;
+}
+
+/* Fixed purple exceptions: Analytics slider, theme button and scale slider. */
+
+[data-apex-theme-root="true"] [aria-roledescription="carousel"][aria-label="Website analytics slides"] {
+  --primary: #7367f0;
+  --apex-primary: #7367f0;
+  --chart-1: #7367f0;
+}
+
+[data-apex-theme-root="true"] [aria-roledescription="carousel"][aria-label="Website analytics slides"] [class*="bg-[#7367f0]" i] {
+  background-color: #7367f0 !important;
+}
+
+[data-apex-theme-root="true"] button[aria-label="Open theme customization"] {
+  --primary: #7367f0;
+  --apex-primary: #7367f0;
+  background-color: #7367f0 !important;
+}
+
+[data-apex-theme-root="true"] button[aria-label="Open theme customization"]:hover {
+  background-color: #6257df !important;
+}
+
+[data-apex-theme-root="true"] input[type="range"] {
+  accent-color: #7367f0 !important;
+}
+
+/* =========================================
+   AUTH PAGE PRIMARY COLOR
+========================================= */
+
+[data-apex-auth-root="true"] [class*="bg-[#7367f0]" i] {
+  background-color: var(--apex-primary) !important;
+}
+
+[data-apex-auth-root="true"] [class*="text-[#7367f0]" i] {
+  color: var(--apex-primary) !important;
+}
+
+[data-apex-auth-root="true"] [class*="border-[#7367f0]" i] {
+  border-color: var(--apex-primary) !important;
+}
+
+[data-apex-auth-root="true"] [class*="hover:bg-[#6257df]" i]:hover {
+  background-color: var(--apex-primary-hover) !important;
+}
+
+[data-apex-auth-root="true"] [class*="bg-[#eeecff]" i],
+[data-apex-auth-root="true"] [class*="bg-[#e8e5ff]" i] {
+  background-color: var(--apex-primary-soft) !important;
+}
+
+/* =========================================
+   GLOBAL DARK MODE - MAIN BACKGROUNDS
+========================================= */
+
+html.dark body {
+  background-color: #222638 !important;
+  color: #ffffff !important;
+}
+
+html.dark [data-apex-theme-root="true"] {
+  background-color: #222638 !important;
+  color: #ffffff !important;
+}
+
+/* Main page backgrounds */
+
+html.dark [class~="bg-white"],
+html.dark [class*="bg-[#ffffff" i],
+html.dark [class*="bg-[#fff" i],
+html.dark [class*="bg-[#fcfbfd" i],
+html.dark [class*="bg-[#faf9fd" i],
+html.dark [class*="bg-[#faf9fc" i],
+html.dark [class*="bg-[#faf9ff" i],
+html.dark [class*="bg-[#f8f7fa" i],
+html.dark [class*="bg-[#f8f7fc" i],
+html.dark [class*="bg-[#f7f7fb" i],
+html.dark [class*="bg-[#f7f6fa" i],
+html.dark [class*="bg-[#f7f6ff" i],
+html.dark [class*="bg-[#f5f5f5" i],
+html.dark [class*="bg-[#f4f3f8" i],
+html.dark [class*="bg-[#f1f0f2" i],
+html.dark [class*="bg-[#f1f0f4" i],
+html.dark [class*="bg-[#f1f1f3" i],
+html.dark [class*="bg-[#f0eff4" i],
+html.dark [class*="bg-[#f0eff5" i],
+html.dark [class*="bg-[#f0eef5" i],
+html.dark [class*="bg-[#eeeef4" i] {
+  background-color: #2a2f43 !important;
+  border-color: #41465b !important;
+}
+
+/* Main page outer surfaces */
+
+html.dark [class*="bg-[#f8f7fa" i],
+html.dark [class*="bg-[#f7f7fb" i] {
+  background-color: #222638 !important;
+}
+
+/* Soft gray surfaces and small boxes */
+
+html.dark [class*="bg-[#f1f0f4" i],
+html.dark [class*="bg-[#f1f0f2" i],
+html.dark [class*="bg-[#f1f1f3" i],
+html.dark [class*="bg-[#f0eff4" i],
+html.dark [class*="bg-[#f0eff5" i],
+html.dark [class*="bg-[#f0eef5" i],
+html.dark [class*="bg-[#ecebf0" i],
+html.dark [class*="bg-[#e5e4e9" i],
+html.dark [class*="bg-[#e7e6eb" i],
+html.dark [class*="bg-[#ebeaf0" i],
+html.dark [class*="bg-[#e9e8ed" i],
+html.dark [class*="bg-[#dbdade" i],
+html.dark [class*="bg-[#f4f3f8" i] {
+  background-color: #353a4e !important;
+  border-color: #41465b !important;
+}
+
+/* Soft purple surfaces */
+
+html.dark [class*="bg-[#f1efff" i],
+html.dark [class*="bg-[#f3f2ff" i],
+html.dark [class*="bg-[#f5f4ff" i],
+html.dark [class*="bg-[#f5f3ff" i],
+html.dark [class*="bg-[#eeeaff" i],
+html.dark [class*="bg-[#eeecff" i],
+html.dark [class*="bg-[#e9e6fb" i],
+html.dark [class*="bg-[#e9e6ff" i],
+html.dark [class*="bg-[#f0edff" i],
+html.dark [class*="bg-[#f0eeff" i],
+html.dark [class*="bg-[#faf9ff" i] {
+  background-color: #393650 !important;
+  border-color: #514b70 !important;
+}
+
+/* Other pale colored surfaces */
+
+html.dark [class*="bg-[#e4f8ef" i],
+html.dark [class*="bg-[#dff8f8" i],
+html.dark [class*="bg-[#fff0df" i],
+html.dark [class*="bg-[#eae7ff" i],
+html.dark [class*="bg-[#e6e2ff" i],
+html.dark [class*="bg-[#dcd6ff" i],
+html.dark [class*="bg-[#fce" i],
+html.dark [class*="bg-[#ffe" i] {
+  background-color: #34394d !important;
+  border-color: #48506a !important;
+}
+
+/* Neutral Tailwind surfaces */
+
+html.dark [class~="bg-gray-50"],
+html.dark [class~="bg-slate-50"],
+html.dark [class~="bg-zinc-50"],
+html.dark [class~="bg-neutral-50"],
+html.dark [class~="bg-gray-100"],
+html.dark [class~="bg-slate-100"],
+html.dark [class~="bg-zinc-100"],
+html.dark [class~="bg-neutral-100"] {
+  background-color: #2a2f43 !important;
+}
+
+html.dark [class~="bg-gray-200"],
+html.dark [class~="bg-slate-200"],
+html.dark [class~="bg-zinc-200"],
+html.dark [class~="bg-neutral-200"],
+html.dark [class~="bg-gray-300"],
+html.dark [class~="bg-slate-300"],
+html.dark [class~="bg-zinc-300"],
+html.dark [class~="bg-neutral-300"] {
+  background-color: #41465b !important;
+}
+
+/* Cards */
+
+html.dark [data-slot="card"] {
+  background-color: #2a2f43 !important;
+  border-color: #41465b !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* =========================================
+   GLOBAL DARK MODE - ALL TEXT WHITE
+========================================= */
+
+html.dark {
+  color: #ffffff !important;
+}
+
+html.dark body,
+html.dark [data-apex-theme-root="true"],
+html.dark [data-slot="card"],
+html.dark [data-slot="sheet-content"],
+html.dark [data-slot="dropdown-menu-content"],
+html.dark [data-slot="popover-content"],
+html.dark [data-slot="dialog-content"],
+html.dark [data-slot="select-content"] {
+  color: #ffffff !important;
+}
+
+/* Text utilities */
+
+html.dark [class*="text-"] {
+  color: #ffffff !important;
+}
+
+/* Text elements */
+
+html.dark :is(
+  h1, h2, h3, h4, h5, h6,
+  p, span, label, small,
+  strong, b, em, i,
+  a, li, td, th, dt, dd,
+  button, input, textarea, select,
+  legend, summary, figcaption,
+  blockquote, cite, code,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  [role="cell"],
+  [role="columnheader"]
+) {
+  color: #ffffff !important;
+}
+
+/* SVG text and markers */
+
+html.dark svg text {
+  fill: #ffffff !important;
+}
+
+html.dark *::marker {
+  color: #ffffff !important;
+}
+
+html.dark ::placeholder {
+  color: #ffffff !important;
+  opacity: 0.7;
+}
+
+/* =========================================
+   GLOBAL DARK MODE - BORDERS
+========================================= */
+
+html.dark [class*="border-[#" i],
+html.dark [class~="border-gray-100"],
+html.dark [class~="border-gray-200"],
+html.dark [class~="border-gray-300"],
+html.dark [class~="border-slate-100"],
+html.dark [class~="border-slate-200"],
+html.dark [class~="border-slate-300"] {
+  border-color: #41465b !important;
+}
+
+html.dark table td,
+html.dark table th,
+html.dark hr,
+html.dark [class*="divide-"] > * + * {
+  border-color: #41465b !important;
+}
+
+/* =========================================
+   GLOBAL DARK MODE - HOVER
+========================================= */
+
+/* White and light hover backgrounds */
+
+html.dark [class*="hover:bg-white"]:hover,
+html.dark [class*="hover:bg-[#ffffff" i]:hover,
+html.dark [class*="hover:bg-[#fff" i]:hover,
+html.dark [class*="hover:bg-[#fcfbfd" i]:hover,
+html.dark [class*="hover:bg-[#faf9fd" i]:hover,
+html.dark [class*="hover:bg-[#faf9fc" i]:hover,
+html.dark [class*="hover:bg-[#faf9ff" i]:hover,
+html.dark [class*="hover:bg-[#f8f7fa" i]:hover,
+html.dark [class*="hover:bg-[#f7f7fb" i]:hover,
+html.dark [class*="hover:bg-[#f7f6fa" i]:hover,
+html.dark [class*="hover:bg-[#f7f6ff" i]:hover,
+html.dark [class*="hover:bg-[#f5f5f5" i]:hover,
+html.dark [class*="hover:bg-[#f4f3f8" i]:hover,
+html.dark [class*="hover:bg-[#f1f0f4" i]:hover,
+html.dark [class*="hover:bg-[#f1f0f2" i]:hover,
+html.dark [class*="hover:bg-[#f0eff4" i]:hover,
+html.dark [class*="hover:bg-[#f0eff5" i]:hover,
+html.dark [class*="hover:bg-[#eeeafe" i]:hover,
+html.dark [class*="hover:bg-[#f5f4ff" i]:hover,
+html.dark [class*="hover:bg-[#f5f3ff" i]:hover,
+html.dark [class*="hover:bg-[#f3f2ff" i]:hover,
+html.dark [class*="hover:bg-[#f1efff" i]:hover,
+html.dark [class~="hover:bg-gray-50"]:hover,
+html.dark [class~="hover:bg-gray-100"]:hover,
+html.dark [class~="hover:bg-slate-50"]:hover,
+html.dark [class~="hover:bg-slate-100"]:hover {
+  background-color: #393e54 !important;
+  color: #ffffff !important;
+  transition: background-color 180ms ease;
+}
+
+/* Generic highlighted menu items */
+
+html.dark [data-highlighted],
+html.dark [data-slot="dropdown-menu-item"]:hover,
+html.dark [data-slot="select-item"][data-highlighted],
+html.dark [role="option"][data-highlighted] {
+  background-color: #393e54 !important;
+  color: #ffffff !important;
+}
+
+/* Sidebar hover */
+
+html.dark [data-apex-sidebar="true"] a:hover,
+html.dark [data-apex-sidebar="true"] button:hover,
+html.dark [data-apex-sidebar="true"] [role="button"]:hover {
+  background-color: rgba(255, 255, 255, 0.035) !important;
+  color: #ffffff !important;
+}
+
+/* Active sidebar item */
+
+html.dark [data-apex-sidebar="true"] [data-active="true"],
+html.dark [data-apex-sidebar="true"] [aria-current="page"],
+html.dark [data-apex-sidebar="true"] [data-state="active"] {
+  background-color: var(--apex-primary) !important;
+  color: #ffffff !important;
+}
+
+/* =========================================
+   GLOBAL DARK MODE - MENUS AND DIALOGS
+========================================= */
+
+html.dark [data-slot="popover-content"],
+html.dark [data-slot="dropdown-menu-content"],
+html.dark [data-slot="select-content"],
+html.dark [data-slot="dialog-content"],
+html.dark [data-slot="sheet-content"],
+html.dark [data-slot="alert-dialog-content"],
+html.dark [role="listbox"] {
+  background-color: #30354a !important;
+  color: #ffffff !important;
+  border-color: #41465b !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Menu separators */
+
+html.dark [data-slot="dropdown-menu-separator"],
+html.dark [data-slot="separator"] {
+  background-color: #41465b !important;
+}
+
+/* =========================================
+   GLOBAL DARK MODE - INPUTS AND CONTROLS
+========================================= */
+
+html.dark input:not([type="range"]),
+html.dark textarea,
+html.dark select {
+  background-color: #30354a !important;
+  color: #ffffff !important;
+  border-color: #41465b !important;
+}
+
+html.dark input:not([type="range"])::placeholder,
+html.dark textarea::placeholder {
+  color: #ffffff !important;
+  opacity: 0.65;
+}
+
+html.dark input[type="checkbox"],
+html.dark input[type="radio"] {
+  accent-color: var(--apex-primary);
+}
+
+html.dark :focus-visible {
+  outline-color: var(--apex-primary);
+}
+
+/* =========================================
+   GLOBAL DARK MODE - TABLES
+========================================= */
+
+html.dark table thead,
+html.dark table thead tr,
+html.dark table thead th,
+html.dark [role="columnheader"] {
+  background-color: #30354a !important;
+  color: #ffffff !important;
+}
+
+html.dark table tbody tr {
+  background-color: #2a2f43;
+}
+
+html.dark table tbody tr:hover {
+  background-color: #393e54 !important;
+}
+
+html.dark table tbody td,
+html.dark table tbody td span,
+html.dark [role="cell"] {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   GLOBAL DARK MODE - PROGRESS AND SKELETONS
+========================================= */
+
+html.dark [class*="animate-pulse"],
+html.dark [data-slot="skeleton"] {
+  background-color: #41465b !important;
+}
+
+html.dark [role="progressbar"] {
+  background-color: #41465b !important;
+}
+
+/* =========================================
+   DARK MODE - LIGHT GRADIENTS
+========================================= */
+
+html.dark [class*="from-[#eae7ff" i] {
+  --tw-gradient-from: #353a4e var(--tw-gradient-from-position) !important;
+}
+
+html.dark [class*="via-[#e6e2ff" i] {
+  --tw-gradient-via: #30354a var(--tw-gradient-via-position) !important;
+}
+
+html.dark [class*="to-[#dcd6ff" i] {
+  --tw-gradient-to: #2a2f43 var(--tw-gradient-to-position) !important;
+}
+
+/* =========================================
+   DARK MODE - CHARTS
+========================================= */
+
+html.dark svg .recharts-cartesian-grid-horizontal line,
+html.dark svg .recharts-cartesian-grid-vertical line {
+  stroke: #51566b !important;
+}
+
+html.dark svg text {
+  fill: #ffffff !important;
+}
+
+/* =========================================
+   DARK MODE - KEEP PURPLE EXCEPTIONS
+========================================= */
+
+/* Analytics hero slider remains purple */
+
+html.dark [data-apex-theme-root="true"]
+[aria-roledescription="carousel"][aria-label="Website analytics slides"] {
+  --primary: #7367f0;
+  --apex-primary: #7367f0;
+  --chart-1: #7367f0;
+}
+
+html.dark [data-apex-theme-root="true"]
+[aria-roledescription="carousel"][aria-label="Website analytics slides"]
+[class*="bg-[#7367f0" i] {
+  background-color: #7367f0 !important;
+}
+
+/* Floating theme customizer button remains purple */
+
+html.dark [data-apex-theme-root="true"] button[aria-label="Open theme customization"] {
+  background-color: #7367f0 !important;
+  color: #ffffff !important;
+}
+
+html.dark [data-apex-theme-root="true"] button[aria-label="Open theme customization"]:hover {
+  background-color: #6257df !important;
+}
+
+/* Interface scale slider remains purple */
+
+html.dark [data-apex-theme-root="true"] input[type="range"] {
+  accent-color: #7367f0 !important;
 }
 
 /* =========================================
@@ -488,6 +1112,11 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  [data-slot="collapsible-content"] {
+    transition-duration: 0.01ms;
+    will-change: auto;
+  }
+
   .apex-page-transition > *,
   .apex-page-transition [class*="grid-cols"] > *,
   .apex-page-transition svg[aria-label="Sales trend chart"] polyline,
@@ -500,4 +1129,140 @@
     opacity: 1 !important;
     stroke-dashoffset: 0 !important;
   }
+}
+
+/* =========================================
+   APEX DARK MODE - BADGES AND ROW HOVERS
+========================================= */
+
+/* Light badges become dark surfaces */
+html.dark .apex-dark-mode-badge {
+  background-color: #353a4e !important;
+  border-color: #41465b !important;
+  color: #ffffff !important;
+}
+
+html.dark .apex-dark-mode-badge:hover {
+  background-color: #393e54 !important;
+  color: #ffffff !important;
+}
+
+/* Dark hover for dashboard rows on all pages */
+html.dark [data-apex-theme-root="true"]
+.apex-page-transition
+:is(div, tr, li)[class*="hover:bg-"]:hover {
+  background-color: #393e54 !important;
+}
+
+/* Keep the Analytics hero slider unchanged */
+html.dark [aria-roledescription="carousel"][aria-label="Website analytics slides"] {
+  --apex-primary: #7367f0;
+  --primary: #7367f0;
+}
+/* =========================================
+   APEX ANALYTICS - COMPLETE DARK MODE FIX
+========================================= */
+
+html.dark [data-analytics-dashboard] {
+  color: #f1f0f5 !important;
+}
+
+/* White and pale surfaces */
+html.dark [data-analytics-dashboard] :is(
+  [class~="bg-white"],
+  [class*="bg-[#ffffff"],
+  [class*="bg-[#fff"],
+  [class*="bg-[#fcfbfd"],
+  [class*="bg-[#faf9fc"],
+  [class*="bg-[#f8f7fa"],
+  [class*="bg-[#f7f6fa"],
+  [class*="bg-[#f5f5f5"],
+  [class*="bg-[#f4f3f8"],
+  [class*="bg-[#f1f1f3"],
+  [class*="bg-[#f1f0f2"],
+  [class*="bg-[#f0eff5"],
+  [class*="bg-[#f0eff4"],
+  [class*="bg-[#f3f2ff"],
+  [class*="bg-[#f1efff"],
+  [class*="bg-[#eeeaff"],
+  [class*="bg-[#eeecff"]
+) {
+  background-color: #353a4e !important;
+  border-color: #41465b !important;
+}
+
+/* Main card surfaces */
+html.dark [data-analytics-dashboard] [data-slot="card"] {
+  background-color: #2a2f43 !important;
+  border-color: #41465b !important;
+  color: #f1f0f5 !important;
+}
+
+/* Small icon containers and statistic boxes */
+html.dark [data-analytics-dashboard] :is(
+  [class*="rounded-["],
+  [class*="rounded-full"]
+) {
+  border-color: #41465b;
+}
+
+/* Text readability */
+html.dark [data-analytics-dashboard] :is(
+  h1, h2, h3, h4, h5, h6,
+  p, span, label, strong, small
+) {
+  color: #f1f0f5;
+}
+
+/* Muted descriptions */
+html.dark [data-analytics-dashboard] :is(
+  p, span
+)[class*="text-[#a5a3ae"],
+html.dark [data-analytics-dashboard] :is(
+  p, span
+)[class*="text-[#a5a2ad"],
+html.dark [data-analytics-dashboard] :is(
+  p, span
+)[class*="text-[#8a8697"] {
+  color: #b9b7c8 !important;
+}
+
+/* Table headers and rows */
+html.dark [data-analytics-dashboard] :is(
+  [class*="border-y"],
+  [class*="border-b"]
+) {
+  border-color: #41465b !important;
+}
+
+html.dark [data-analytics-dashboard] [class*="bg-[#fcfbfd"] {
+  background-color: #30354a !important;
+}
+
+/* Progress backgrounds */
+html.dark [data-analytics-dashboard] [class*="bg-[#f0eff5"] {
+  background-color: #41465b !important;
+}
+
+/* Hover states */
+html.dark [data-analytics-dashboard] [class*="hover:bg-"]:hover {
+  background-color: #393e54 !important;
+}
+
+/* Inputs */
+html.dark [data-analytics-dashboard] input {
+  background-color: #30354a !important;
+  border-color: #41465b !important;
+  color: #ffffff !important;
+}
+
+/* Preserve colored chart elements and SVG graphics */
+html.dark [data-analytics-dashboard] svg {
+  border-color: inherit;
+}
+
+/* Dropdown menus */
+html.dark [data-analytics-dashboard] [data-slot="dropdown-menu-content"] {
+  background-color: #30354a !important;
+  border-color: #41465b !important;
 }

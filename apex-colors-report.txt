@@ -1,0 +1,356 @@
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:53: <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#7367f0]/10 blur-3xl" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:59: <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#7367F0] text-white shadow-xl shadow-[#7367F0]/25">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:72: <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e8e5ff] bg-white px-3 py-1.5 text-xs font-semibold text-[#7367F0] shadow-sm">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:95: className="group relative overflow-hidden rounded-2xl border border-[#e8e5ff] bg-white p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#7367F0]/50 hover:shadow-xl hover:shadow-[#7367F0]/10 disabled:cursor-not-allowed disabled:opacity-60 sm:p-8"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:97: <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[#7367F0]/5 blur-2xl transition-all group-hover:bg-[#7367F0]/10" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:101: <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#7367F0] text-white shadow-lg shadow-[#7367F0]/20">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:105: <span className="rounded-full bg-[#eeecff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:128: <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7367F0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:134: <div className="flex h-11 items-center justify-center gap-2 rounded-lg bg-[#7367F0] text-sm font-semibold text-white transition-colors group-hover:bg-[#6257df]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\auth\login\route.js:194: <div className="flex h-11 items-center justify-center gap-2 rounded-lg border border-[#e7e5ed] bg-white text-sm font-semibold text-[#4b465c] transition-all group-hover:border-[#7367F0] group-hover:text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\academy\my-courses\route.js:14: categoryColor: "#7367F0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\academy\my-courses\route.js:89: categoryColor: "#7367F0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\academy\route.js:77: iconColor: "#7367F0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\academy\route.js:137: color: "#7367F0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\academy\route.js:219: color: "#7367F0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\academy\route.js:272: color: "#7367F0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\analytics\route.js:40: color: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\analytics\route.js:62: { label: "New Tickets", value: "142", color: "#7367f0" },
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\analytics\route.js:130: color: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\crm\route.js:154: color: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\api\dashboard\crm\route.js:178: color: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:52: --fc-now-indicator-color: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:116: color: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:133: border-color: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:137: border-color: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:202: text: "#7367F0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:203: solid: "#7367F0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:674: className="h-10 gap-2 bg-[#7367F0] px-4 text-sm text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:766: ? "bg-[#7367F0] font-semibold text-white"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:768: ? "bg-violet-50 font-semibold text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:777: <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-[#7367F0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:823: ? "border-[#7367F0] bg-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:851: <div className="flex items-center gap-2 text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:927: ? "bg-[#7367F0] text-white hover:bg-[#6257df] hover:text-white"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:942: <Loader2 className="h-6 w-6 animate-spin text-[#7367F0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:1056: ? "bg-[#7367F0] text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:1113: ? "border-[#7367F0] bg-violet-50 text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\calendar\page.jsx:1180: className="min-w-28 bg-[#7367F0] text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:104: className="h-9 w-9 text-[#A5A2AD] hover:bg-[#F4F3F8] hover:text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:118: className="h-10 w-full justify-start px-3 text-[13px] font-medium text-[#6F6B7D] hover:bg-[#F5F4FF] hover:text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:344: <div className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-xl bg-[#EEEAFE] text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:352: <p className="mt-1 text-[24px] font-semibold leading-none text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:631: <p className="min-w-0 flex-1 text-[13px] font-medium leading-5 text-[#6F6B7D] transition-colors group-hover:text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:659: <Badge className="absolute left-3 top-3 z-20 border-0 bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-[#7367F0] shadow-sm hover:bg-white/90">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:674: <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EEEAFE] text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:687: <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EEEAFE] text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:704: className="mt-6 h-12 w-full rounded-lg bg-[#7367F0] text-[14px] font-semibold text-white shadow-[0_3px_8px_rgba(115,103,240,0.25)] hover:bg-[#6558E8] disabled:bg-[#28C76F]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:773: className="h-9 w-9 shrink-0 rounded-md bg-[#F1F0F4] text-[#8A8795] hover:bg-[#EEEAFE] hover:text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:811: <Badge className="w-fit border-0 bg-[#EEEAFE] text-[#7367F0] hover:bg-[#EEEAFE]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:827: className="h-11 rounded-lg border-[#DBDADE] pl-9 text-[13px] focus-visible:ring-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:855: ? "border-[#7367F0] bg-[#7367F0] text-white hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:890: ? "border-[#7367F0] bg-[#7367F0] text-white hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:943: className="h-full rounded-full bg-[#7367F0] transition-all duration-500"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:954: <div className="flex items-center gap-2 text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:1036: ? "bg-[#7367F0] text-white hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:1126: <Sparkles className="mx-auto h-10 w-10 text-[#7367F0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\dashboard\page.jsx:1139: className="mt-5 bg-[#7367F0] hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:37: className="h-full rounded-full bg-[#7367F0] transition-all duration-500"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:88: <h3 className="mt-2.5 line-clamp-1 text-[16px] font-semibold text-[#4B465C] transition-colors group-hover:text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:121: className="h-9 min-w-0 rounded-md border-[#E7E6EB] bg-[#F3F2F5] px-2 text-[11px] font-medium text-[#6F6B7D] hover:border-[#D9D5FF] hover:bg-[#EEEAFE] hover:text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:131: className="h-9 min-w-0 rounded-md bg-[#EEEAFE] px-2 text-[11px] font-semibold text-[#7367F0] shadow-none hover:bg-[#7367F0] hover:text-white"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:156: isPurple ? "text-[#7367F0]" : "text-[#EA5455]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:171: ? "bg-[#7367F0] hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:376: ? "bg-[#7367F0] text-white hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:600: <GraduationCap className="mx-auto h-12 w-12 text-[#7367F0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:613: className="mt-5 bg-[#7367F0] hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:642: <p className="mt-1 text-[21px] font-semibold text-[#7367F0] sm:text-[24px]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:669: className="h-10 flex-1 rounded-md border-[#DBDADE] bg-white text-[12px] shadow-sm focus-visible:ring-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:676: className="h-10 w-10 shrink-0 rounded-md bg-[#7367F0] text-white hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:731: ? "bg-[#EEEAFE] font-semibold text-[#7367F0] hover:bg-[#EEEAFE]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:754: hideCompleted ? "bg-[#7367F0]" : "bg-[#D8D6DE]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:804: className="mt-4 border-[#DBDADE] text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:848: <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#EEEAFE] text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:863: className="mt-4 h-9 rounded-md bg-[#7367F0] px-5 text-[11px] font-semibold text-white hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:912: <span className="font-semibold text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\academy\my-courses\page.jsx:923: className="mt-6 h-11 w-full bg-[#7367F0] text-[13px] font-semibold text-white hover:bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\customers\list\page.jsx:431: className="h-9 w-full gap-2 bg-[#7367f0] px-4 text-sm text-white shadow-md shadow-[#7367f0]/20 hover:bg-[#6258d9] sm:w-auto"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\customers\list\page.jsx:617: ? "bg-[#7367f0] text-white hover:bg-[#6258d9]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\customers\list\page.jsx:838: className="bg-[#7367f0] text-white hover:bg-[#6258d9]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\add\page.jsx:104: checked ? "bg-[#7367f0]" : "bg-[#d8d7dc]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\add\page.jsx:554: <span className="flex size-9 items-center justify-center rounded-lg bg-[#7367f0] text-[19px] font-bold text-white">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\add\page.jsx:866: className="mt-3 h-[37px] gap-2 rounded-md bg-[#7367f0] px-3 text-[14px] font-medium text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\add\page.jsx:1003: className="h-[41px] w-full gap-2 rounded-md bg-[#7367f0] text-[14px] font-medium text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\edit\page.jsx:198: checked ? "bg-[#7367f0]" : "bg-[#d8d7dc]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\edit\page.jsx:656: className="mt-5 bg-[#7367f0] text-white"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\edit\page.jsx:675: <span className="flex size-9 items-center justify-center rounded-lg bg-[#7367f0] text-[19px] font-bold text-white">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\edit\page.jsx:1008: className="mt-3 h-[37px] gap-2 rounded-md bg-[#7367f0] px-3 text-[14px] font-medium text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\edit\page.jsx:1160: className="h-[41px] w-full gap-2 rounded-md bg-[#7367f0] text-[14px] font-medium text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\list\page.jsx:64: color: "bg-[#eee8ff] text-[#7367f0]",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\list\page.jsx:144: ? "border-[#7367f0] bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\list\page.jsx:193: className="text-[14px] font-medium text-[#7367f0] hover:underline"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\list\page.jsx:265: className="size-8 rounded-md text-[#6d6b77] hover:bg-[#f1f0f2] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\list\page.jsx:397: className="w-full bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\list\page.jsx:648: className="h-[40px] gap-2 rounded-md bg-[#7367f0] px-4 text-[14px] font-medium text-white shadow-sm hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\list\page.jsx:669: className="h-[40px] rounded-md border-[#d8d7dc] pl-9 text-[14px] shadow-none placeholder:text-[#aaa8b1] focus-visible:ring-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\list\page.jsx:812: ? "bg-[#7367f0] text-white shadow-sm hover:bg-[#685dd8] hover:text-white"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\preview\page.jsx:116: primary: "bg-[#7367f0] text-white hover:bg-[#685dd8]",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\preview\page.jsx:371: className="mt-5 bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\invoice\preview\page.jsx:392: <span className="flex size-9 items-center justify-center rounded-lg bg-[#7367f0] text-[19px] font-bold text-white">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\orders\list\page.jsx:112: ? "border-[#7367f0] bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\orders\list\page.jsx:147: className="text-[14px] font-medium text-[#7367f0] hover:underline"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\orders\list\page.jsx:339: className="w-full bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\orders\list\page.jsx:548: className="h-[39px] rounded-md border-[#d8d7dc] pl-9 text-[14px] shadow-none placeholder:text-[#aaa8b1] focus-visible:ring-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\orders\list\page.jsx:702: ? "bg-[#7367f0] text-white shadow-sm hover:bg-[#685dd8] hover:text-white"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\orders\list\page.jsx:724: ? "bg-[#7367f0] text-white"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:66: tone: "bg-[#f0edff] text-[#7367f0]",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:296: <AvatarFallback className="bg-[#f0edff] text-[12px] font-semibold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:609: <div className="flex h-[58px] w-[58px] items-center justify-center rounded-full border border-dashed border-[#7367f0] bg-white text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:620: <p className="mt-1.5 text-[15px] font-semibold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:655: className="h-[42px] min-w-0 rounded-[5px] border-[#dbdade] px-3 text-[14px] shadow-none placeholder:text-[#a5a3ae] focus-visible:ring-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:661: className="h-[42px] shrink-0 rounded-[5px] bg-[#7367f0] px-5 text-[14px] font-medium text-white shadow-[0_2px_5px_rgba(115,103,240,0.25)] hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:697: className="h-[42px] rounded-[5px] border-[#dbdade] pr-11 text-[12px] text-[#6f6b7d] shadow-none placeholder:text-[#a5a3ae] focus-visible:ring-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:707: className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 rounded-[4px] text-[#7367f0] hover:bg-[#f3f2ff]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:806: <p className="mt-1 text-[12px] text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:817: <SelectTrigger className="h-[40px] w-[88px] rounded-[5px] border-[#dbdade] text-[13px] shadow-none focus:ring-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\referrals\page.jsx:913: ? "border-[#7367f0] bg-[#7367f0] text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\reviews\page.jsx:101: <span className="text-[30px] font-semibold leading-none text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\reviews\page.jsx:104: <Star className="h-6 w-6 fill-[#7367f0] text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\reviews\page.jsx:115: <div className="mt-3 inline-flex rounded-[4px] bg-[#f0efff] px-2.5 py-1 text-[12px] font-medium text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\reviews\page.jsx:129: className="h-full rounded-full bg-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\reviews\page.jsx:513: className="h-[42px] rounded-[5px] border-[#dbdade] pl-9 text-[14px] shadow-none placeholder:text-[#a5a3ae] focus-visible:ring-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\reviews\page.jsx:697: <p className="text-[13px] font-medium leading-5 text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\reviews\page.jsx:730: className="flex h-9 w-9 items-center justify-center rounded-full text-[#6f6b7d] outline-none transition-colors hover:bg-[#f3f2f5] focus-visible:ring-2 focus-visible:ring-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\reviews\page.jsx:792: <span className="ml-2 font-medium text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\reviews\page.jsx:843: ? "bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:297: "h-[43px] w-full rounded-[4px] border-[#dbdade] bg-white px-3 text-[14px] text-[#5d596c] shadow-none placeholder:text-[#a5a3ae] focus-visible:border-[#7367f0] focus-visible:ring-2 focus-visible:ring-[#7367f0]/15";
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:300: "h-[43px] w-full rounded-[4px] border-[#dbdade] bg-white px-3 text-[14px] text-[#5d596c] shadow-none focus:ring-2 focus:ring-[#7367f0]/15";
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:437: className="h-[42px] rounded-[4px] bg-[#7367f0] px-5 text-[14px] font-medium text-white shadow-[0_2px_5px_rgba(115,103,240,0.25)] hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:459: className={`h-[40px] rounded-[5px] bg-[#e9e6ff] px-4 text-[13px] font-medium text-[#7367f0] shadow-none hover:bg-[#dedaff] ${className}`}
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:477: selected ? "border-[#7367f0]" : "border-[#b8b7bd]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:481: <span className="h-[7px] w-[7px] rounded-full bg-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:582: <LoaderCircle className="h-5 w-5 animate-spin text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:899: className="h-[42px] justify-between rounded-[4px] border-[#dbdade] bg-white px-3 text-[13px] text-[#5d596c] hover:border-[#7367f0] hover:bg-[#f8f7ff]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:903: <Check className="h-4 w-4 text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:914: <span className="font-medium text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:951: className="h-auto justify-start p-0 text-[13px] font-medium text-[#7367f0] hover:bg-transparent hover:text-[#6257df] sm:justify-end"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1023: className="flex min-h-[42px] w-full items-center justify-between rounded-[4px] border border-[#ebe9f1] bg-white px-3 text-left text-[13px] text-[#5d596c] transition-colors hover:border-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1032: <span className="text-[#7367f0]">Add</span>
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1046: className="rounded-[4px] bg-[#f3f2ff] px-3 py-2 text-[12px] text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1078: className="h-[40px] rounded-l-none rounded-r-[5px] border-l border-[#d8d2ff] bg-[#e9e6ff] px-2 text-[#7367f0] shadow-none hover:bg-[#dedaff]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1392: className="h-[40px] rounded-[4px] bg-[#7367f0] px-5 text-[13px] text-white shadow-none hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1438: className="h-9 w-9 rounded-[4px] p-0 text-[#8a8697] hover:bg-[#f5f4f8] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1490: className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] text-[#6f6b7d] transition-colors hover:bg-[#f5f4f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7367f0]/25"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1541: className="mt-3 h-[34px] rounded-[3px] bg-[#e9e6ff] px-3 text-[12px] font-medium text-[#7367f0] shadow-none hover:bg-[#dedaff]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1593: className="h-9 shrink-0 justify-start px-0 text-[13px] font-medium text-[#7367f0] hover:bg-transparent hover:text-[#6257df] sm:justify-end"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1677: className="h-[18px] w-[18px] rounded-[4px] border-[#dbdade] data-[state=checked]:border-[#7367f0] data-[state=checked]:bg-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1829: className="h-[16px] w-[16px] rounded-[3px] border-[#b8b7bd] data-[state=checked]:border-[#7367f0] data-[state=checked]:bg-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:1840: className="h-[16px] w-[16px] rounded-[3px] border-[#b8b7bd] data-[state=checked]:border-[#7367f0] data-[state=checked]:bg-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\apps\ecommerce\settings\page.jsx:2565: ? "bg-[#7367f0] text-white shadow-[0_2px_5px_rgba(115,103,240,0.25)] hover:bg-[#685ce7] hover:text-white"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:133: color: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:171: ["#7367f0", "#f1efff"],
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:229: color: item.color || "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:253: color: item.color || "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:285: color: item.color || "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:303: color: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:499: className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] text-[#a5a3ae] transition-colors hover:bg-[#f5f4f8] hover:text-[#5d596c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7367f0]/25"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:602: className="h-9 rounded-[4px] bg-[#7367f0] px-5 text-[13px] text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:728: <Card className="h-full min-h-[225px] rounded-[6px] border-0 bg-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:749: className="relative h-full min-h-[225px] overflow-hidden rounded-[6px] border-0 bg-[#7367f0] text-white shadow-[0_3px_10px_rgba(115,103,240,0.23)]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:779: ? "linear-gradient(112deg, #7367f0 0%, #8065ed 58%, #6656d8 100%)"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:780: : "linear-gradient(112deg, #6656d8 0%, #8065ed 58%, #7367f0 100%)",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:914: <ShoppingCart className="h-3.5 w-3.5 text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:950: className="h-full rounded-r-full bg-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:993: ? "bg-[#7367f0] shadow-[0_3px_9px_rgba(115,103,240,0.2)]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:994: : "bg-[#7367f0]/20"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1002: isHighlighted ? "text-[#7367f0]" : "text-[#a5a3ae]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1128: <stop offset="100%" stopColor="#7367f0" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1334: className="w-[8px] max-w-[11px] rounded-t-full bg-[#7367f0] transition-all duration-300"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1505: style={{ color: item.color || "#7367f0" }}
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1590: <AvatarFallback className="bg-[#f1efff] text-[9px] text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1597: <span className="ml-1 flex h-[25px] w-[25px] items-center justify-center rounded-full border-2 border-white bg-[#f1efff] text-[9px] font-semibold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1705: className="h-[36px] rounded-[4px] border-[#dbdade] bg-white pl-9 text-[12px] text-[#5d596c] placeholder:text-[#a5a3ae] focus-visible:ring-[#7367f0]/20"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1776: className="h-full rounded-full bg-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1851: <span className="ml-2 font-medium text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:1892: ? "bg-[#7367f0] text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:2052: <div className="mx-auto h-9 w-9 animate-spin rounded-full border-[3px] border-[#7367f0]/20 border-t-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\analytics\page.jsx:2085: className="mt-4 bg-[#7367f0] text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:129: className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] text-[#a5a3ae] transition-colors hover:bg-[#f5f4f8] hover:text-[#5d596c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7367f0]/25"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:262: className="h-[40px] rounded-[4px] bg-[#7367f0] px-5 text-[14px] text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:394: color={metric.positive ? "#28c76f" : "#7367f0"}
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:559: fill={index === 2 ? "#7367f0" : "#ebe9fb"}
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:642: ? "border-[#7367f0] bg-white text-[#7367f0] ring-1 ring-[#7367f0]/10"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:643: : "border-dashed border-[#dbdade] bg-white text-[#6f6b7d] hover:border-[#7367f0] hover:bg-[#f8f7ff]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:662: className="h-[72px] w-full min-w-0 flex-col gap-1.5 rounded-[5px] border-dashed border-[#dbdade] px-1 text-[#a5a3ae] shadow-none hover:border-[#7367f0] hover:bg-[#f8f7ff] hover:text-[#7367f0] sm:h-[76px] sm:gap-2 sm:px-2"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:679: <span className="rounded-[4px] bg-[#f1efff] px-2.5 py-1.5 text-[12px] font-medium text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:835: fill="#7367f0"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:837: stroke="#7367f0"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:848: fill="#7367f0"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:913: ? "bg-[#f1efff] text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:919: showSales ? "bg-[#7367f0]" : "bg-[#c5c3cc]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:1435: <TimelineDot color="#7367f0" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:1495: <AvatarFallback className="bg-[#f1efff] text-[11px] font-semibold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:1544: <AvatarFallback className="bg-[#f1efff] text-[9px] text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:1638: <LoaderCircle className="h-5 w-5 animate-spin text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\dashboards\crm\page.jsx:1650: className="h-[40px] rounded-[4px] bg-[#7367f0] px-5 text-[13px] text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:53: <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#7367f0]/10 blur-3xl" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:58: <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#7367F0] text-white shadow-xl shadow-[#7367F0]/25">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:71: <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e8e5ff] bg-white px-3 py-1.5 text-xs font-semibold text-[#7367F0] shadow-sm">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:93: className="group relative overflow-hidden rounded-2xl border border-[#e8e5ff] bg-white p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#7367F0]/50 hover:shadow-xl hover:shadow-[#7367F0]/10 disabled:cursor-not-allowed disabled:opacity-60 sm:p-8"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:95: <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[#7367F0]/5 blur-2xl transition-all group-hover:bg-[#7367F0]/10" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:99: <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#7367F0] text-white shadow-lg shadow-[#7367F0]/20">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:103: <span className="rounded-full bg-[#eeecff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:126: <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7367F0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:132: <div className="flex h-11 items-center justify-center gap-2 rounded-lg bg-[#7367F0] text-sm font-semibold text-white transition-colors group-hover:bg-[#6257df]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\login\page.jsx:192: <div className="flex h-11 items-center justify-center gap-2 rounded-lg border border-[#e7e5ed] bg-white text-sm font-semibold text-[#4b465c] transition-all group-hover:border-[#7367F0] group-hover:text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\member\page.jsx:77: <div className="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-4 border-[#e7e5ff] border-t-[#7367F0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\member\page.jsx:97: className="mt-5 rounded-lg bg-[#7367F0] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\member\page.jsx:115: <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7367F0] text-white">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\member\page.jsx:169: <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#eeecff] text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\member\page.jsx:228: <Package className="h-5 w-5 text-[#7367F0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\member\page.jsx:283: <UserRound className="h-5 w-5 text-[#7367F0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\member\page.jsx:290: <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#eeecff] text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\register\page.jsx:92: <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#7367F0] text-white shadow-lg shadow-violet-200">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\register\page.jsx:131: className="h-11 w-full bg-[#7367F0] text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\register\page.jsx:271: className="h-11 w-full bg-[#7367F0] text-sm font-semibold text-white hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\register\page.jsx:287: className="font-semibold text-[#7367F0] hover:underline"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:77: --primary: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:87: --accent-foreground: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:93: --ring: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:95: --chart-1: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:105: --sidebar-primary: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:108: --sidebar-accent-foreground: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:110: --sidebar-ring: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:112: --apex-primary: #7367f0;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:132: --primary: #8c82f7;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:142: --accent-foreground: #8c82f7;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:148: --ring: #8c82f7;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:150: --chart-1: #8c82f7;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:158: --sidebar-primary: #8c82f7;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:161: --sidebar-accent-foreground: #8c82f7;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:163: --sidebar-ring: #8c82f7;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:491: [class*="bg-[#7367f0]"]:not([aria-roledescription="carousel"]):not([aria-label="Open theme customization"]) {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:496: [class*="bg-[#7367f0]/20"] {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:505: [class*="text-[#7367f0]"] {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:510: [class*="border-[#7367f0]"] {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:515: [class*="ring-[#7367f0]"] {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:520: [class*="from-[#7367f0]"] {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:524: [class*="to-[#9e95f5]"] {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:533: [class*="hover:bg-[#7367f0]"]:hover {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:537: [class*="hover:bg-[#6257df]"]:hover {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:545: [class*="hover:text-[#7367f0]"]:hover {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:556: [stroke="#7367f0"] {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:560: [fill="#7367f0"] {
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:587: background-color: #7367f0 !important;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:592: background-color: #7367f0 !important;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\app\globals.css:597: accent-color: #7367f0 !important;
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\FleetMap.jsx:66: background: ${selected ? "#7367f0" : "#ffffff"};
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\FleetMap.jsx:67: border: 2px solid ${selected ? "#ffffff" : "#7367f0"};
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\FleetMap.jsx:172: <p className="mt-2 text-xs font-medium text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\FleetPage.jsx:168: className="text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\FleetPage.jsx:186: ? "text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\FleetPage.jsx:235: className="shrink-0 text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\FleetPage.jsx:261: className="h-full rounded-full bg-[#7367f0] transition-all duration-500"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\FleetPage.jsx:484: <PackageCheck size={16} className="text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:44: color: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:88: barColor: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:179: <p role="status" className="mt-1 text-xs text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:192: className="size-8 rounded-full text-[#a5a2ad] hover:bg-[#f3f2ff] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:206: className="flex cursor-pointer items-center gap-3 px-3 py-2.5 text-sm text-[#4b465c] focus:bg-[#f3f2ff] focus:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:214: className="flex cursor-pointer items-center gap-3 px-3 py-2.5 text-sm text-[#4b465c] focus:bg-[#f3f2ff] focus:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:222: className="flex cursor-pointer items-center gap-3 px-3 py-2.5 text-sm text-[#4b465c] focus:bg-[#f3f2ff] focus:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:462: className="h-[36px] shrink-0 gap-3 rounded-md border border-[#e7e5ff] bg-[#f3f2ff] px-3 text-sm font-normal text-[#7367f0] hover:bg-[#eae8ff] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:483: ? "bg-[#f0eeff] text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:484: : "text-[#4b465c] focus:bg-[#f3f2ff] focus:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:589: stroke="#7367f0"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:622: stroke="#7367f0"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:703: fill="#7367f0"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsDashboard.jsx:762: showDelivery ? "bg-[#7367f0]" : "bg-[#dcd8ff]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:49: iconColor: "#7367F0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:199: className="size-8 rounded-full text-[#A5A3AE] shadow-none outline-none hover:bg-[#F3F2FF] hover:text-[#7367F0] focus-visible:ring-0 focus-visible:ring-offset-0"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:239: className="size-8 rounded-full text-[#A5A3AE] shadow-none outline-none hover:bg-[#F3F2FF] hover:text-[#7367F0] focus-visible:ring-0 focus-visible:ring-offset-0"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:524: className={isSender ? "text-[#28C76F]" : "text-[#7367F0]"}
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:531: isSender ? "text-[#28C76F]" : "text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:716: className="rounded-md bg-[#F3F2FF] px-3 py-2 text-[12px] text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:752: className="w-full rounded-md bg-[#F3F2FF] px-3 py-2 text-center text-[12px] text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:796: className="mx-6 mb-3 rounded-md bg-[#F3F2FF] px-3 py-2 text-center text-[12px] text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:817: ? "border-b-[#7367F0] text-[#7367F0] hover:text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsInsights.jsx:818: : "border-b-transparent text-[#4B465C] hover:text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:87: "Fuel Problems": "bg-[#EAE7FB] text-[#7367F0]",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:111: indicatorClassName="!bg-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:194: ? "!bg-[#7367F0] !text-white hover:!bg-[#6558E8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:339: className="flex size-9 items-center justify-center rounded-lg text-[#A5A3AE] outline-none transition-colors hover:bg-[#F5F5F7] hover:text-[#7367F0] focus-visible:ring-2 focus-visible:ring-[#7367F0]/30"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:351: className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2.5 text-[13px] text-[#4B465C] focus:bg-[#F5F4FF] focus:text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:359: className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2.5 text-[13px] text-[#4B465C] focus:bg-[#F5F4FF] focus:text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:367: className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2.5 text-[13px] text-[#4B465C] focus:bg-[#F5F4FF] focus:text-[#7367F0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:456: className="border-t border-[#E8E7EC] px-4 py-2 text-[12px] text-[#7367F0] sm:px-6"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:528: <span className="font-medium text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:534: <span className="cursor-pointer hover:text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:538: <span className="cursor-pointer hover:text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:542: <span className="cursor-pointer hover:text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\dashboard\LogisticsTable.jsx:546: <span className="cursor-pointer hover:text-[#7367F0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:41: purple: "bg-[#eeeaff] text-[#7367f0]",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:400: className="w-[9px] max-w-full rounded-full bg-[#7367f0] sm:w-[14px]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:443: stroke="#7367f0"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:564: <div className="h-9 w-9 animate-spin rounded-full border-4 border-[#7367f0] border-t-transparent" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:633: <p className="mt-3 text-[27px] font-medium leading-tight text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:637: <Button className="mt-2 h-9 bg-[#7367f0] px-5 text-white hover:bg-[#685dd8]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:751: <span className="h-3 w-3 rounded-full bg-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:779: className="h-10 gap-2 bg-[#eeeaff] px-4 text-[#7367f0] hover:bg-[#e4e0ff]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:804: ? "bg-[#eeeaff] font-medium text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:837: className="h-12 w-full max-w-[195px] bg-[#7367f0] text-base font-medium text-white shadow-md hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\EcommerceDashboard.jsx:894: className="h-10 flex-1 bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\OverviewSection.jsx:36: purple: "bg-[#eeeaff] text-[#7367f0]",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\OverviewSection.jsx:49: className="h-8 w-8 text-[#aaa8b3] hover:bg-[#f5f5f7] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\OverviewSection.jsx:75: item.day === "Fr" ? "bg-[#7367f0]" : "bg-[#e9e6fb]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\OverviewSection.jsx:247: ? "bg-[#eeeaff] font-medium text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\OverviewSection.jsx:376: ? "border-b-[#7367f0] text-[#7367f0] hover:bg-transparent"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\OverviewSection.jsx:422: <MapPin size={18} className="text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\OverviewSection.jsx:426: <p className="text-xs font-medium uppercase tracking-wide text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\OverviewSection.jsx:478: <div className="h-9 w-9 animate-spin rounded-full border-4 border-[#7367f0] border-t-transparent" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:62: wallet: "bg-[#eeeaff] text-[#7367f0]",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:137: className="h-8 w-8 text-[#aaa8b3] hover:bg-[#f5f5f7] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:295: ? "border-[#7367f0] bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:303: <td className="whitespace-nowrap px-3 py-3 text-[12px] font-medium text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:327: className="h-7 w-7 text-[#777481] hover:bg-[#eeeaff] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:338: className="h-7 w-7 text-[#777481] hover:bg-[#eeeaff] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:350: className="h-7 w-7 text-[#777481] hover:bg-[#eeeaff] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:392: <Receipt size={17} className="text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:711: <div className="h-9 w-9 animate-spin rounded-full border-4 border-[#7367f0] border-t-transparent" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:726: className="bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:795: ? "bg-[#eeeaff] font-medium text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:810: className="h-8 gap-1.5 bg-[#7367f0] px-3 text-xs text-white shadow-sm hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:879: ? "bg-[#eeeaff] font-medium text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:935: className="h-9 bg-[#7367f0] text-xs text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:958: ? "border-[#7367f0] bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ecommerce\dashboard\TransactionsInvoicesSection.jsx:1058: ? "bg-[#7367f0] text-white hover:bg-[#685dd8]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\DashboardLayout.jsx:23: primaryColor: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\DashboardLayout.jsx:235: className="fixed right-0 top-[31%] z-[800] h-10 w-10 rounded-l-lg rounded-r-none bg-[#7367f0] text-white shadow-lg hover:bg-[#6257df]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\Header.jsx:44: "relative size-9 rounded-full text-[#5d596c] hover:bg-[#f3f2ff] hover:text-[#7367f0]";
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\Header.jsx:112: <Check className="ml-auto size-4 text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\Header.jsx:192: <span className="rounded-full bg-[#f3f2ff] px-2 py-1 text-[10px] text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\Header.jsx:201: <Package className="mt-1 size-4 shrink-0 text-[#7367f0]" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\Header.jsx:244: <AvatarFallback className="bg-gradient-to-br from-[#7367f0] to-[#b4aaff] font-bold text-white">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\PortfolioFooter.jsx:79: className="group relative flex h-[96px] w-[96px] items-center justify-center rounded-full outline-none transition-transform duration-300 hover:scale-105 focus-visible:ring-4 focus-visible:ring-[#7367f0]/25"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\PortfolioFooter.jsx:98: <stop offset="50%" stopColor="#7367f0" />
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\PortfolioFooter.jsx:207: className="rounded-md border border-[#eae6ff] bg-[#f5f3ff] px-2.5 py-1 text-[9px] font-bold text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\PortfolioFooter.jsx:222: <span className="text-[9px] font-medium text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\PortfolioFooter.jsx:245: className="flex h-9 w-9 items-center justify-center rounded-full border border-[#efecf8] bg-[#faf9fd] text-[#7367f0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7367f0] hover:bg-[#7367f0] hover:text-white"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\Sidebar.jsx:166: "text-[#5d596c] hover:bg-[#f5f4ff] hover:text-[#7367f0]";
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\Sidebar.jsx:350: <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7367f0] text-xl font-bold text-white shadow-[0_4px_12px_#7367f044]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\Sidebar.jsx:400: <p className="text-sm font-semibold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\Sidebar.jsx:409: <div className="mx-auto mb-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f3f2ff] text-sm font-bold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:24: "#7367f0",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:59: ? "border-[#7367f0] bg-[#f5f3ff] text-[#7367f0] shadow-[0_2px_7px_rgba(115,103,240,0.10)]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:74: <span className="absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#7367f0] text-white">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:122: className="flex h-8 w-8 items-center justify-center rounded-lg text-[#858196] transition-colors hover:bg-[#f5f3ff] hover:text-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:145: <span className="text-[10px] font-bold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:167: ? "border-[#7367f0] ring-2 ring-[#7367f0]/15"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:181: className="relative flex h-9 w-9 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-[#ebe9f1] bg-white text-[#6f6b7d] hover:border-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:262: settings.semiDark ? "bg-[#7367f0]" : "bg-[#dbd9e2]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:277: <span className="text-[10px] font-bold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:354: <span className="mb-3 rounded bg-[#f1efff] px-2 py-1 text-[10px] font-bold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:369: className="w-full cursor-pointer accent-[#7367f0]"
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\layout\ThemeCustomizer.jsx:380: <p className="text-[11px] font-semibold text-[#7367f0]">
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ui\progress.jsx:29: "block h-full rounded-full bg-[#7367F0] transition-all duration-300",
+C:\Users\Lenovo\Desktop\apex-admin-dashboard\src\components\ui\textarea.jsx:8: className={`flex min-h-[76px] w-full rounded-md border border-[#d8d7dc] bg-white px-3 py-2.5 text-[14px] leading-6 text-[#55535c] outline-none placeholder:text-[#aaa8b1] focus-visible:ring-2 focus-visible:ring-[#7367f0] disabled:cursor-not-allowed disabled:opacity-50 ${className}`}

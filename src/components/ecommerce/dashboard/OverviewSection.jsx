@@ -33,9 +33,9 @@ const cardStyle =
   "h-[510px] min-w-0 gap-0 rounded-lg border-0 bg-white py-0 shadow-[0_3px_15px_rgba(47,43,61,0.10)]";
 
 const statColorMap = {
-  purple: "bg-[#eeeaff] text-[#7367f0]",
-  green: "bg-[#ddf8ed] text-[#28c76f]",
-  gray: "bg-[#f0f0f2] text-[#777481]",
+  purple: "bg-[#7367f0] text-white",
+  green: "bg-[#28c76f] text-white",
+  gray: "bg-[#777481] text-white",
 };
 
 function CardMenu({ children }) {

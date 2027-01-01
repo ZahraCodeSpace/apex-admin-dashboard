@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -21,7 +20,7 @@ import {
 const FleetMap = dynamic(() => import("./FleetMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full items-center justify-center bg-[#f1f3f5] text-sm text-[#8a8697]">
+    <div className="flex h-full items-center justify-center bg-[#f1f3f5] text-sm text-[#8a8697] dark:bg-[#252336] dark:text-[#aaa6bb]">
       Loading map...
     </div>
   ),
@@ -152,7 +151,7 @@ function VehicleTimeline({ stages }) {
             className="relative flex gap-4 pb-6 last:pb-0"
           >
             {index !== stages.length - 1 && (
-              <div className="absolute left-[9px] top-[20px] h-[calc(100%-12px)] border-l border-dashed border-[#e7e7e9]" />
+              <div className="absolute left-[9px] top-[20px] h-[calc(100%-12px)] border-l border-dashed border-[#e7e7e9] dark:border-[#514d65]" />
             )}
 
             <div className="relative z-10 shrink-0">
@@ -171,7 +170,7 @@ function VehicleTimeline({ stages }) {
               ) : (
                 <Clock3
                   size={19}
-                  className="text-[#c8c5ce]"
+                  className="text-[#c8c5ce] dark:text-[#77738b]"
                   strokeWidth={2}
                 />
               )}
@@ -184,17 +183,17 @@ function VehicleTimeline({ stages }) {
                     ? "text-[#28c76f]"
                     : current
                       ? "text-[#7367f0]"
-                      : "text-[#a5a2ad]"
+                      : "text-[#a5a2ad] dark:text-[#aaa6bb]"
                 }`}
               >
                 {stage.title}
               </p>
 
-              <p className="mt-1 text-[14px] font-medium text-[#4b465c]">
+              <p className="mt-1 text-[14px] font-medium text-[#4b465c] dark:text-[#e2dff0]">
                 {stage.person}
               </p>
 
-              <p className="mt-1 text-[12px] text-[#a5a2ad]">
+              <p className="mt-1 text-[12px] text-[#a5a2ad] dark:text-[#aaa6bb]">
                 {stage.date}
               </p>
             </div>
@@ -212,19 +211,21 @@ function VehicleItem({ vehicle, selected, expanded, onClick }) {
       onClick={onClick}
       aria-expanded={expanded}
       className={`flex w-full items-center gap-4 rounded-lg px-3 py-4 text-left transition-colors duration-200 ${
-        selected ? "bg-[#f8f7ff]" : "hover:bg-[#f8f7fa]"
+        selected
+          ? "bg-[#f8f7ff] dark:bg-[#3b3750]"
+          : "hover:bg-[#f8f7fa] dark:bg-[#2f2b3d] dark:hover:bg-[#3b3750]"
       }`}
     >
-      <span className="flex size-[43px] shrink-0 items-center justify-center rounded-full bg-[#f1f1f3] text-[#85818f]">
+      <span className="flex size-[43px] shrink-0 items-center justify-center rounded-full bg-[#f1f1f3] text-[#85818f] dark:bg-[#48445d] dark:text-[#d2cee2]">
         <CarFront size={24} strokeWidth={1.8} />
       </span>
 
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-medium text-[#4b465c]">
+        <span className="block truncate text-[15px] font-medium text-[#4b465c] dark:text-white">
           {vehicle.id}
         </span>
 
-        <span className="mt-1 block truncate text-[14px] text-[#6f6b7d]">
+        <span className="mt-1 block truncate text-[14px] text-[#6f6b7d] dark:text-[#c4c1d0]">
           {vehicle.location}
         </span>
       </span>
@@ -237,7 +238,7 @@ function VehicleItem({ vehicle, selected, expanded, onClick }) {
       ) : (
         <ChevronRight
           size={19}
-          className="shrink-0 text-[#4b465c]"
+          className="shrink-0 text-[#4b465c] dark:text-[#c4c1d0]"
         />
       )}
     </button>
@@ -246,9 +247,13 @@ function VehicleItem({ vehicle, selected, expanded, onClick }) {
 
 function VehicleDetails({ vehicle, mobile = false }) {
   return (
-    <div className={`px-3 ${mobile ? "pb-4 pt-3" : "pb-5 pt-4"}`}>
+    <div
+      className={`bg-transparent px-3 dark:bg-[#2f2b3d] ${
+        mobile ? "pb-4 pt-3" : "pb-5 pt-4"
+      }`}
+    >
       <div
-        className={`flex items-center justify-between text-[#5d596c] ${
+        className={`flex items-center justify-between text-[#5d596c] dark:text-[#d2cee2] ${
           mobile ? "text-[13px]" : "text-[14px]"
         }`}
       >
@@ -256,7 +261,7 @@ function VehicleDetails({ vehicle, mobile = false }) {
         <span className="font-medium">{vehicle.progress}%</span>
       </div>
 
-      <div className="mt-2 h-[6px] overflow-hidden rounded-full bg-[#eeedf0]">
+      <div className="mt-2 h-[6px] overflow-hidden rounded-full bg-[#eeedf0] dark:bg-[#514d65]">
         <div
           className="h-full rounded-full bg-[#7367f0] transition-all duration-500"
           style={{ width: `${vehicle.progress}%` }}
@@ -341,7 +346,7 @@ export default function FleetPage() {
   }
 
   return (
-    <div className="relative isolate h-[calc(100svh-155px)] min-h-[520px] w-full overflow-hidden rounded-xl border border-[#eeedf0] bg-white shadow-[0_3px_12px_#28243d0a]">
+    <div className="relative isolate h-[calc(100svh-155px)] min-h-[520px] w-full overflow-hidden rounded-xl border border-[#eeedf0] bg-white shadow-[0_3px_12px_#28243d0a] dark:border-[#3b3750] dark:bg-[#252336]">
       <div className="flex h-full w-full">
         {/* Desktop Fleet Panel */}
         <aside
@@ -357,7 +362,7 @@ export default function FleetPage() {
             }ms ${ANIMATION_EASING}`,
             borderRightWidth: desktopPanelOpen ? 1 : 0,
           }}
-          className="relative z-10 hidden h-full shrink-0 flex-col overflow-hidden border-[#eeedf0] bg-white lg:flex"
+          className="relative z-10 hidden h-full shrink-0 flex-col overflow-hidden border-[#eeedf0] bg-[#f8f7fa] dark:border-[#3b3750] dark:bg-[#252336] lg:flex"
         >
           <div
             style={{
@@ -373,7 +378,7 @@ export default function FleetPage() {
             className="flex h-full flex-col"
           >
             <div className="flex items-center justify-between px-6 pb-3 pt-6">
-              <h1 className="text-[20px] font-medium text-[#4b465c]">
+              <h1 className="text-[20px] font-medium text-[#4b465c] dark:text-white">
                 Fleet
               </h1>
             </div>
@@ -411,7 +416,7 @@ export default function FleetPage() {
             desktopPanelOpen ? OPEN_DURATION : CLOSE_DURATION
           }ms ${ANIMATION_EASING}, background-color 200ms ease`,
         }}
-        className="absolute top-3 z-[450] hidden size-10 items-center justify-center rounded-lg border border-[#eeedf0] bg-white text-[#4b465c] shadow-md hover:bg-[#f8f7fa] lg:flex"
+        className="absolute top-3 z-[450] hidden size-10 items-center justify-center rounded-lg border border-[#eeedf0] bg-white text-[#4b465c] shadow-md hover:bg-[#f8f7fa] dark:border-[#514d65] dark:bg-[#3b3750] dark:text-white dark:hover:bg-[#514d65] lg:flex"
       >
         {desktopPanelOpen ? (
           <PanelLeftClose size={19} />
@@ -434,10 +439,10 @@ export default function FleetPage() {
           pointerEvents: panelOpen ? "auto" : "none",
           visibility: "visible",
         }}
-        className="absolute inset-0 z-[500] flex h-full w-full flex-col overflow-hidden bg-white lg:hidden"
+        className="absolute inset-0 z-[500] flex h-full w-full flex-col overflow-hidden bg-white dark:bg-[#252336] lg:hidden"
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-[#eeedf0] px-5 pb-3 pt-5">
-          <h1 className="text-[20px] font-medium text-[#4b465c]">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#eeedf0] px-5 pb-3 pt-5 dark:border-[#3b3750]">
+          <h1 className="text-[20px] font-medium text-[#4b465c] dark:text-white">
             Fleet
           </h1>
 
@@ -445,7 +450,7 @@ export default function FleetPage() {
             type="button"
             onClick={() => setPanelOpen(false)}
             aria-label="Close fleet panel"
-            className="flex size-9 items-center justify-center rounded-full text-[#85818f] transition-colors duration-200 hover:bg-[#f5f4f8]"
+            className="flex size-9 items-center justify-center rounded-full text-[#85818f] transition-colors duration-200 hover:bg-[#f5f4f8] dark:text-[#c4c1d0] dark:hover:bg-[#3b3750]"
           >
             <X size={21} />
           </button>
@@ -471,7 +476,7 @@ export default function FleetPage() {
           }ms ${ANIMATION_EASING}`,
           pointerEvents: panelOpen ? "none" : "auto",
         }}
-        className="absolute left-3 top-3 z-[450] flex items-center gap-2 rounded-lg border border-[#eeedf0] bg-white px-4 py-3 text-sm font-medium text-[#4b465c] shadow-lg hover:bg-[#f8f7fa] lg:hidden"
+        className="absolute left-3 top-3 z-[450] flex items-center gap-2 rounded-lg border border-[#eeedf0] bg-white px-4 py-3 text-sm font-medium text-[#4b465c] shadow-lg hover:bg-[#f8f7fa] dark:border-[#514d65] dark:bg-[#3b3750] dark:text-white dark:hover:bg-[#514d65] lg:hidden"
       >
         <Menu size={18} />
         Fleet
@@ -479,8 +484,8 @@ export default function FleetPage() {
       </button>
 
       {/* Selected Vehicle Indicator */}
-      <div className="absolute bottom-4 right-4 z-[400] hidden rounded-lg border border-[#eeedf0] bg-white/95 px-3 py-2 shadow-md sm:block">
-        <div className="flex items-center gap-2 text-xs text-[#6f6b7d]">
+      <div className="absolute bottom-4 right-4 z-[400] hidden rounded-lg border border-[#eeedf0] bg-white/95 px-3 py-2 shadow-md dark:border-[#514d65] dark:bg-[#2f2b3d]/95 sm:block">
+        <div className="flex items-center gap-2 text-xs text-[#6f6b7d] dark:text-[#d2cee2]">
           <PackageCheck size={16} className="text-[#7367f0]" />
           <span>{selectedVehicle.id}</span>
         </div>

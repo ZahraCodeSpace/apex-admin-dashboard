@@ -42,8 +42,6 @@ function findActiveGroup(items, pathname) {
   );
 }
 
-/* Smooth height animation independent of Base UI */
-
 function AnimatedSubmenu({ open, id, children }) {
   const panelRef = useRef(null);
   const animationRef = useRef(null);
@@ -54,13 +52,10 @@ function AnimatedSubmenu({ open, id, children }) {
   useLayoutEffect(() => {
     const panel = panelRef.current;
 
-    if (!panel || previousOpen.current === open) {
-      return;
-    }
+    if (!panel || previousOpen.current === open) return;
 
     previousOpen.current = open;
 
-    // Preserve the current visual height when reversing an animation.
     const currentHeight = panel.getBoundingClientRect().height;
 
     if (animationRef.current) {
@@ -70,10 +65,8 @@ function AnimatedSubmenu({ open, id, children }) {
 
     panel.style.height = `${currentHeight}px`;
 
-    // Measure the real content height.
     const targetHeight = open ? panel.scrollHeight : 0;
 
-    // Make sure the starting height is applied before animating.
     void panel.offsetHeight;
 
     const animation = panel.animate(
@@ -91,11 +84,8 @@ function AnimatedSubmenu({ open, id, children }) {
     animationRef.current = animation;
 
     animation.onfinish = () => {
-      if (animationRef.current !== animation) {
-        return;
-      }
+      if (animationRef.current !== animation) return;
 
-      // Keep the correct final height after the animation.
       panel.style.height = open ? "auto" : "0px";
 
       animationRef.current = null;
@@ -134,6 +124,7 @@ function NavigationList({
   pathname,
   onNavigate,
   parentKey = "root",
+  collapsed = false,
 }) {
   const [openItem, setOpenItem] = useState(() =>
     findActiveGroup(items, pathname)
@@ -148,8 +139,10 @@ function NavigationList({
       {items.map((item) => {
         const Icon = item.icon;
         const hasChildren = Boolean(item.children?.length);
+
         const isOpen = openItem === item.id;
-        const isActive = matchesPath(item, pathname);
+        const isCurrentPage =
+          Boolean(item.href) && matchesPath(item, pathname);
 
         const height =
           level === 0
@@ -158,23 +151,28 @@ function NavigationList({
               ? "min-h-[38px]"
               : "min-h-[35px]";
 
-        const spacing =
-          level === 0
+        const spacing = collapsed
+          ? "justify-center px-0"
+          : level === 0
             ? "gap-3 px-3 text-[15px]"
             : level === 1
               ? "gap-2.5 px-3 text-[13.5px]"
               : "gap-2 px-3 text-[13px]";
 
         const commonClass =
-          "flex w-full items-center rounded-md text-left font-normal transition-colors duration-200";
-
-        const activeClass =
-          level === 0
-            ? "bg-gradient-to-r from-[#7367f0] to-[#9e95f5] text-white shadow-[0_3px_8px_#7367f04d] hover:from-[#7367f0] hover:to-[#9e95f5] hover:text-white"
-            : "bg-[#f3f2ff] text-[#7367f0] hover:bg-[#f3f2ff]";
+          "apex-sidebar-nav-item flex w-full items-center rounded-md text-left font-normal transition-colors duration-200";
 
         const inactiveClass =
-          "text-[#5d596c] hover:bg-[#f5f4ff] hover:text-[#7367f0]";
+          "text-black hover:bg-transparent hover:text-black focus:bg-transparent focus:text-black";
+
+        const activePageStyle = isCurrentPage
+          ? {
+              backgroundColor: "var(--apex-primary)",
+              backgroundImage: "none",
+              color: "#000000",
+              boxShadow: "none",
+            }
+          : undefined;
 
         const panelId = `sidebar-submenu-${parentKey}-${item.id}`;
 
@@ -184,14 +182,14 @@ function NavigationList({
               <Button
                 type="button"
                 variant="ghost"
+                title={collapsed ? item.title : undefined}
+                aria-label={collapsed ? item.title : undefined}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() =>
                   setOpenItem(isOpen ? null : item.id)
                 }
-                className={`${commonClass} ${height} ${spacing} ${
-                  isActive ? activeClass : inactiveClass
-                }`}
+                className={`${commonClass} ${height} ${spacing} ${inactiveClass}`}
               >
                 {Icon ? (
                   <Icon
@@ -207,11 +205,15 @@ function NavigationList({
                   />
                 )}
 
-                <span className="min-w-0 flex-1 truncate">
+                <span
+                  className={
+                    collapsed ? "sr-only" : "min-w-0 flex-1 truncate"
+                  }
+                >
                   {item.title}
                 </span>
 
-                {item.badge && (
+                {!collapsed && item.badge && (
                   <Badge
                     variant="destructive"
                     className="h-[21px] min-w-[21px] rounded-full px-1 text-[11px]"
@@ -220,18 +222,17 @@ function NavigationList({
                   </Badge>
                 )}
 
-                <ChevronDown
-                  size={17}
-                  className={`shrink-0 transition-transform duration-300 ease-in-out ${
-                    isOpen ? "rotate-180" : "rotate-0"
-                  }`}
-                />
+                {!collapsed && (
+                  <ChevronDown
+                    size={17}
+                    className={`shrink-0 transition-transform duration-300 ease-in-out ${
+                      isOpen ? "rotate-180" : "rotate-0"
+                    }`}
+                  />
+                )}
               </Button>
 
-              <AnimatedSubmenu
-                id={panelId}
-                open={isOpen}
-              >
+              <AnimatedSubmenu id={panelId} open={isOpen}>
                 <div
                   className={`ml-3 space-y-1 border-l border-[#e7e7e9] pl-2 pt-1 ${
                     level > 0 ? "ml-2 border-[#eeedf0]" : ""
@@ -243,6 +244,7 @@ function NavigationList({
                     pathname={pathname}
                     onNavigate={onNavigate}
                     parentKey={`${parentKey}-${item.id}`}
+                    collapsed={collapsed}
                   />
                 </div>
               </AnimatedSubmenu>
@@ -253,6 +255,7 @@ function NavigationList({
         return (
           <Button
             key={item.href || item.title}
+            title={collapsed ? item.title : undefined}
             variant="ghost"
             nativeButton={false}
             render={
@@ -260,12 +263,13 @@ function NavigationList({
                 href={item.href}
                 onClick={onNavigate}
                 aria-current={
-                  pathname === item.href ? "page" : undefined
+                  isCurrentPage ? "page" : undefined
                 }
               />
             }
+            style={activePageStyle}
             className={`${commonClass} ${height} ${spacing} ${
-              isActive ? activeClass : inactiveClass
+              isCurrentPage ? "apex-sidebar-active" : inactiveClass
             }`}
           >
             {Icon ? (
@@ -282,7 +286,11 @@ function NavigationList({
               />
             )}
 
-            <span className="min-w-0 flex-1 truncate">
+            <span
+              className={
+                collapsed ? "sr-only" : "min-w-0 flex-1 truncate"
+              }
+            >
               {item.title}
             </span>
           </Button>
@@ -295,27 +303,48 @@ function NavigationList({
 export default function Sidebar({
   mobile = false,
   onNavigate,
+  collapsed = false,
+  semiDark = false,
+  direction = "ltr",
 }) {
   const pathname = usePathname();
 
+  const isCollapsed = mobile ? false : collapsed;
+
+  const positionClass =
+    direction === "rtl"
+      ? "right-0 border-l border-r-0"
+      : "left-0 border-r border-l-0";
+
   return (
     <aside
-      className={`flex flex-col border-r border-[#e7e7e9] bg-white ${
+      data-apex-sidebar="true"
+      data-semi-dark={semiDark ? "true" : "false"}
+      className={`flex flex-col bg-white ${
         mobile
           ? "h-full w-full"
-          : "fixed bottom-0 left-0 top-0 z-30 hidden w-[280px] md:flex"
+          : `fixed bottom-0 top-0 z-30 hidden md:flex ${
+              isCollapsed ? "w-[84px]" : "w-[280px]"
+            } ${positionClass}`
       }`}
     >
-      {/* Brand */}
-      <div className="flex h-[72px] shrink-0 items-center justify-between px-6">
+      <div
+        className={`flex h-[72px] shrink-0 items-center ${
+          isCollapsed
+            ? "justify-center px-0"
+            : "justify-between px-6"
+        }`}
+      >
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7367f0] text-xl font-bold text-white shadow-[0_4px_12px_#7367f044]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--apex-primary)] text-xl font-bold text-white shadow-[0_4px_12px_var(--apex-primary)44]">
             A
           </div>
 
-          <span className="text-[23px] font-bold tracking-tight text-[#4b465c]">
-            APEX
-          </span>
+          {!isCollapsed && (
+            <span className="text-[23px] font-bold tracking-tight text-[#4b465c]">
+              APEX
+            </span>
+          )}
         </div>
 
         {mobile && (
@@ -324,19 +353,18 @@ export default function Sidebar({
             size="icon"
             onClick={onNavigate}
             aria-label="Close menu"
-            className="text-[#a5a2ad] md:hidden"
+            className="text-[#a5a3ae] md:hidden"
           >
             <X size={20} />
           </Button>
         )}
       </div>
 
-      {/* Navigation */}
       <ScrollArea className="min-h-0 flex-1">
-        <nav className="px-3 pb-6 pt-3">
+        <nav className={isCollapsed ? "px-2 pb-6 pt-3" : "px-3 pb-6 pt-3"}>
           {navigationSections.map((section) => (
             <section key={section.id} className="mb-7">
-              {section.title && (
+              {section.title && !isCollapsed && (
                 <p className="mb-3 mt-2 px-3 text-[11px] font-semibold uppercase tracking-[0.7px] text-[#a5a2ad]">
                   {section.title}
                 </p>
@@ -347,22 +375,28 @@ export default function Sidebar({
                 pathname={pathname}
                 onNavigate={onNavigate}
                 parentKey={section.id}
+                collapsed={isCollapsed}
               />
             </section>
           ))}
         </nav>
       </ScrollArea>
 
-      {/* Sidebar Footer */}
-      <div className="m-4 shrink-0 rounded-lg bg-[#f3f2ff] p-4">
-        <p className="text-sm font-semibold text-[#7367f0]">
-          APEX Dashboard
-        </p>
+      {!isCollapsed ? (
+        <div className="m-4 shrink-0 rounded-lg bg-[#f3f2ff] p-4">
+          <p className="text-sm font-semibold text-[var(--apex-primary)]">
+            APEX Dashboard
+          </p>
 
-        <p className="mt-1 text-xs leading-5 text-[#8a8697]">
-          Logistics Management System
-        </p>
-      </div>
+          <p className="mt-1 text-xs leading-5 text-[#8a8697]">
+            Logistics Management System
+          </p>
+        </div>
+      ) : (
+        <div className="mx-auto mb-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f3f2ff] text-sm font-bold text-[var(--apex-primary)]">
+          A
+        </div>
+      )}
     </aside>
   );
 }

@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import ThemePreferenceBootstrap from "@/components/layout/ThemePreferenceBootstrap";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,10 +22,14 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground">
-        <TooltipProvider>{children}</TooltipProvider>
+        <TooltipProvider>
+          <ThemePreferenceBootstrap />
+          {children}
+        </TooltipProvider>
       </body>
     </html>
   );

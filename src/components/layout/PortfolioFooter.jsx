@@ -1,259 +1,219 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { ArrowUpRight, Code2, Sparkles, Mail } from "lucide-react";
 
-import {
-  FaLinkedin,
-  FaInstagram,
-  FaGithub,
-  FaXTwitter,
-  FaEnvelope,
-} from "react-icons/fa6";
-
-const SOCIAL_LINKS = [
+const socialLinks = [
   {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/zahrakh-dev",
-    icon: FaLinkedin,
-  },
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/zahrakh__dev/",
-    icon: FaInstagram,
-  },
-  {
-    name: "GitHub",
+    label: "GitHub",
+    username: "ZahraCodeSpace",
     href: "https://github.com/ZahraCodeSpace",
-    icon: FaGithub,
+    icon: "github",
   },
   {
-    name: "Email",
+    label: "LinkedIn",
+    username: "zahrakh-dev",
+    href: "https://www.linkedin.com/in/zahrakh-dev/",
+    icon: "linkedin",
+  },
+  {
+    label: "Instagram",
+    username: "@zahrakh__dev",
+    href: "https://www.instagram.com/zahrakh__dev",
+    icon: "instagram",
+  },
+  {
+    label: "Email",
+    username: "Contact me",
     href: "mailto:Zahrakhanezad12@gmail.com",
-    icon: FaEnvelope,
+    icon: "email",
   },
 ];
 
-const SKILLS = ["React", "Next.js", "JavaScript"];
+function SocialIcon({ type }) {
+  const common = {
+    width: 19,
+    height: 19,
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": true,
+  };
 
-export default function PortfolioFooter() {
-  const [isOpen, setIsOpen] = useState(false);
-  const profileRef = useRef(null);
+  const paths = {
+    github:
+      "M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.24-5.1 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z",
+    linkedin:
+      "M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.65H4.98V9.12h2.95v9.53ZM6.45 7.82a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.2 10.83H15.7V14c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.41V9.12h2.83v1.3h.04c.39-.74 1.36-1.52 2.8-1.52 2.99 0 3.57 1.97 3.57 4.53v5.22Z",
+    instagram:
+      "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z",
+  };
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleOutsideClick = (event) => {
-      if (!profileRef.current?.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-
-    const handleEscape = (event) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", handleOutsideClick);
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("pointerdown", handleOutsideClick);
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [isOpen]);
+  if (type === "email") {
+    return <Mail className="h-[19px] w-[19px]" />;
+  }
 
   return (
-    <div
-      ref={profileRef}
-      className="fixed bottom-5 right-5 z-[950] sm:bottom-6 sm:right-6"
-    >
-      {/* Floating Profile Avatar */}
-      <button
-        type="button"
-        onClick={() => setIsOpen((current) => !current)}
-        aria-label="Open Zahra Khanzad profile"
-        aria-expanded={isOpen}
-        className="group relative flex h-[96px] w-[96px] items-center justify-center rounded-full outline-none transition-transform duration-300 hover:scale-105 focus-visible:ring-4 focus-visible:ring-[#7367f0]/25"
+    <svg {...common}>
+      <path d={paths[type]} />
+    </svg>
+  );
+}
+
+export default function PortfolioFooter() {
+  return (
+    <footer className="px-4 pb-4 pt-3 sm:px-6 lg:px-8">
+      <div
+        className="group relative mx-auto max-w-[1600px] overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
+        style={{ perspective: "1200px" }}
       >
-        {/* Decorative SVG Ring */}
-        <svg
-          viewBox="0 0 96 96"
-          className={`absolute inset-0 h-full w-full transition-transform duration-700 ${
-            isOpen ? "rotate-45" : "group-hover:rotate-12"
-          }`}
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient
-              id="zahra-profile-ring"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
+        {/* Ambient light */}
+        <div
+          className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full opacity-[0.08] blur-3xl transition-opacity duration-500 group-hover:opacity-20"
+          style={{ background: "var(--apex-primary)" }}
+        />
+
+        <div
+          className="pointer-events-none absolute -bottom-20 left-[30%] h-48 w-48 rounded-full opacity-[0.06] blur-3xl"
+          style={{ background: "var(--apex-primary)" }}
+        />
+
+        {/* Main content */}
+        <div className="relative grid items-center gap-5 p-5 sm:p-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-7 lg:p-7">
+          {/* 3D Profile */}
+          <div className="flex justify-center lg:justify-start">
+            <div
+              className="group/photo relative"
+              style={{ perspective: "900px" }}
             >
-              <stop offset="0%" stopColor="#b7adff" />
-              <stop offset="50%" stopColor="#7367f0" />
-              <stop offset="100%" stopColor="#a99cff" />
-            </linearGradient>
-          </defs>
+              <div
+                className="absolute -inset-3 rounded-3xl opacity-20 blur-xl transition-all duration-500 group-hover/photo:opacity-40"
+                style={{ background: "var(--apex-primary)" }}
+              />
 
-          <circle
-            cx="48"
-            cy="48"
-            r="45"
-            fill="none"
-            stroke="#e9e5ff"
-            strokeWidth="1.5"
-          />
+              <div
+                className="relative h-[145px] w-[145px] overflow-hidden rounded-2xl border-[3px] border-background shadow-lg transition-all duration-500 ease-out group-hover/photo:scale-[1.04] group-hover/photo:shadow-2xl sm:h-[165px] sm:w-[165px]"
+                style={{
+                  transformStyle: "preserve-3d",
+                }}
+              >
+                <Image
+                  src="/images/InShot_20261022_191722025.jpg"
+                  alt="Zahra Khanzad"
+                  fill
+                  sizes="165px"
+                  className="object-cover object-center transition-transform duration-700 group-hover/photo:scale-110"
+                />
 
-          <circle
-            cx="48"
-            cy="48"
-            r="45"
-            fill="none"
-            stroke="url(#zahra-profile-ring)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeDasharray="205 78"
-            transform="rotate(-95 48 48)"
-          />
-
-          <circle
-            cx="48"
-            cy="48"
-            r="39"
-            fill="none"
-            stroke="#b7adff"
-            strokeWidth="0.8"
-            strokeDasharray="2 5"
-          />
-        </svg>
-
-        {/* Profile Photo */}
-        <span className="absolute inset-[8px] overflow-hidden rounded-full border-[3px] border-white bg-[#eeeaff] shadow-[0_5px_20px_rgba(115,103,240,0.22)]">
-          <Image
-            src="/images/InShot_20261022_191722025.jpg"
-            alt="Zahra Khanzad"
-            width={80}
-            height={80}
-            sizes="80px"
-            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
-          />
-        </span>
-
-        {/* Status Dot */}
-        <span className="absolute bottom-[8px] right-[8px] h-[14px] w-[14px] rounded-full border-[3px] border-white bg-[#28c76f] shadow-sm" />
-      </button>
-
-      {/* Compact Profile Card */}
-      {isOpen && (
-        <div className="absolute bottom-[calc(100%+10px)] right-0 w-[260px] max-w-[calc(100vw-32px)]">
-          <div
-            role="dialog"
-            aria-label="About Zahra Khanzad"
-            className="max-h-[min(65vh,420px)] overflow-y-auto rounded-2xl border border-[#eae7f2] bg-white shadow-[0_14px_38px_rgba(47,43,61,0.18)] animate-in fade-in slide-in-from-bottom-2 duration-200"
-          >
-            {/* Header */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#796df0] to-[#6255dc] px-3.5 py-3">
-              <div className="pointer-events-none absolute -right-7 -top-8 h-24 w-24 rounded-full border-[15px] border-white/10" />
-
-              <div className="relative flex items-start justify-between">
-                <div>
-                  <p className="text-[9px] font-bold tracking-[1.4px] text-white/75">
-                    A LITTLE ABOUT ME
-                  </p>
-
-                  <h3 className="mt-1.5 text-[17px] font-extrabold text-white">
-                    Zahra Khanzad
-                  </h3>
-
-                  <p className="mt-0.5 text-[10px] font-medium text-white/85">
-                    Frontend Developer
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Close profile"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-lg text-white transition-colors hover:bg-white/25"
-                >
-                  ×
-                </button>
+                <div className="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/20 opacity-50 transition-opacity duration-500 group-hover/photo:opacity-80" />
               </div>
+
+              <div
+                className="absolute -bottom-3 -right-3 flex h-10 w-10 items-center justify-center rounded-xl border-2 border-background bg-card shadow-lg transition-all duration-500 group-hover/photo:-translate-y-1 group-hover/photo:rotate-12 group-hover/photo:scale-110"
+                style={{
+                  color: "var(--apex-primary)",
+                }}
+              >
+                <Sparkles className="h-4 w-4 animate-pulse" />
+              </div>
+
+              <div
+                className="absolute -left-2 -top-2 h-3 w-3 rounded-full opacity-80 transition-all duration-500 group-hover/photo:translate-x-1 group-hover/photo:-translate-y-1"
+                style={{ background: "var(--apex-primary)" }}
+              />
+            </div>
+          </div>
+
+          {/* Introduction */}
+          <div className="min-w-0 text-center lg:text-left">
+            <div
+              className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[1.5px] transition-all duration-300 hover:scale-105"
+              style={{ color: "var(--apex-primary)" }}
+            >
+              <Code2 className="h-3.5 w-3.5" />
+              About the Developer
             </div>
 
-            {/* Content */}
-            <div className="p-3.5">
-              <p className="text-[10.5px] leading-[1.75] text-[#777287]">
-                Passionate about creating modern, responsive and
-                user-friendly web experiences with React, Next.js
-                and JavaScript.
-              </p>
+            <h2 className="text-2xl font-extrabold tracking-tight text-foreground transition-transform duration-300 hover:translate-x-1 sm:text-3xl">
+              Zahra Khanzad
+            </h2>
 
-              {/* Technologies */}
-              <div className="mt-3">
-                <p className="mb-1.5 text-[9px] font-extrabold tracking-[1.2px] text-[#a5a3ae]">
-                  TECHNOLOGIES
-                </p>
+            <p
+              className="mt-1 text-sm font-bold sm:text-base"
+              style={{ color: "var(--apex-primary)" }}
+            >
+              Frontend Developer
+            </p>
 
-                <div className="flex flex-wrap gap-1.5">
-                  {SKILLS.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md border border-[#eae6ff] bg-[#f5f3ff] px-2.5 py-1 text-[9px] font-bold text-[#7367f0]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted-foreground lg:mx-0">
+              I’m Zahra, a frontend developer passionate about creating
+              beautiful, responsive, and user-friendly web experiences.
+              I love turning creative ideas into polished digital products
+              through clean code and thoughtful design.
+            </p>
 
-              {/* Social Links */}
-              <div className="mt-3 border-t border-[#f0eef5] pt-2.5">
-                <div className="mb-2 flex items-center justify-between">
-                  <p className="text-[9px] font-extrabold tracking-[1.2px] text-[#a5a3ae]">
-                    FIND ME ONLINE
-                  </p>
-
-                  <span className="text-[9px] font-medium text-[#7367f0]">
-                    Let's connect
+            {/* Floating social cards */}
+            <div className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
+              {socialLinks.map((social, index) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={
+                    social.href.startsWith("mailto:")
+                      ? undefined
+                      : "_blank"
+                  }
+                  rel="noreferrer"
+                  aria-label={social.label}
+                  className="group/social flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.04] hover:shadow-lg hover:border-[var(--apex-primary)]"
+                  style={{
+                    animationDelay: `${index * 100}ms`,
+                  }}
+                >
+                  <span
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-all duration-300 group-hover/social:rotate-[-8deg] group-hover/social:scale-110"
+                    style={{
+                      background:
+                        "color-mix(in srgb, var(--apex-primary) 12%, transparent)",
+                      color: "var(--apex-primary)",
+                    }}
+                  >
+                    <SocialIcon type={social.icon} />
                   </span>
-                </div>
 
-                <div className="flex items-center gap-2">
-                  {SOCIAL_LINKS.map((social) => {
-                    const Icon = social.icon;
+                  <span className="text-left">
+                    <span className="block text-xs font-bold text-foreground">
+                      {social.label}
+                    </span>
+                    <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                      {social.username}
+                    </span>
+                  </span>
 
-                    return (
-                      <a
-                        key={social.name}
-                        href={social.href}
-                        target={
-                          social.name === "Email" ? undefined : "_blank"
-                        }
-                        rel={
-                          social.name === "Email"
-                            ? undefined
-                            : "noopener noreferrer"
-                        }
-                        aria-label={social.name}
-                        title={social.name}
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#efecf8] bg-[#faf9fd] text-[#7367f0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7367f0] hover:bg-[#7367f0] hover:text-white"
-                      >
-                        <Icon className="h-[17px] w-[17px]" />
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground transition-all duration-300 group-hover/social:-translate-y-0.5 group-hover/social:translate-x-0.5 group-hover/social:text-[var(--apex-primary)]" />
+                </a>
+              ))}
             </div>
           </div>
         </div>
-      )}
-    </div>
+
+        {/* Footer bottom */}
+        <div className="relative flex flex-col items-center justify-between gap-2 border-t border-border px-5 py-3 text-center sm:flex-row sm:px-7">
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} Zahra Khanzad. All rights reserved.
+          </p>
+
+          <p className="text-xs font-semibold text-foreground">
+            Designed & Developed by Zahra
+            <span
+              className="ml-1 inline-block transition-transform duration-300 hover:scale-125 hover:rotate-12"
+              style={{ color: "var(--apex-primary)" }}
+            >
+              ♥
+            </span>
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }

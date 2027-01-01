@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -126,7 +125,7 @@ function DashboardCardMenu({
       <DropdownMenuTrigger
         type="button"
         aria-label={`More options for ${title}`}
-        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] text-[#a5a3ae] transition-colors hover:bg-[#f5f4f8] hover:text-[#5d596c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7367f0]/25"
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] text-[#a5a3ae] transition-colors hover:bg-[#f5f4f8] hover:text-[#5d596c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7367f0]/25 dark:text-[#aaa6bb] dark:hover:bg-[#343044] dark:hover:text-white"
       >
         <MoreVertical className="h-[19px] w-[19px]" />
       </DropdownMenuTrigger>
@@ -134,11 +133,11 @@ function DashboardCardMenu({
       <DropdownMenuContent
         align="end"
         sideOffset={5}
-        className="z-[500] min-w-[180px] rounded-[5px] border border-[#ebe9f1] bg-white p-1 shadow-[0_5px_20px_rgba(47,43,61,0.12)]"
+        className="z-[500] min-w-[180px] rounded-[5px] border border-[#ebe9f1] bg-white p-1 shadow-[0_5px_20px_rgba(47,43,61,0.12)] dark:border-[#444054] dark:bg-[#2f2b3d] dark:text-[#e7e3fc]"
       >
         <DropdownMenuItem
           onSelect={onRefresh}
-          className="flex h-10 cursor-pointer items-center gap-2 rounded-[3px] px-3 text-[14px] text-[#5d596c]"
+          className="flex h-10 cursor-pointer items-center gap-2 rounded-[3px] px-3 text-[14px] text-[#5d596c] dark:text-[#d0cde0] dark:focus:bg-[#403b52] dark:focus:text-white"
         >
           <RefreshCw className="h-4 w-4" />
           Refresh
@@ -146,7 +145,7 @@ function DashboardCardMenu({
 
         <DropdownMenuItem
           onSelect={() => downloadCSV(title, rows)}
-          className="flex h-10 cursor-pointer items-center gap-2 rounded-[3px] px-3 text-[14px] text-[#5d596c]"
+          className="flex h-10 cursor-pointer items-center gap-2 rounded-[3px] px-3 text-[14px] text-[#5d596c] dark:text-[#d0cde0] dark:focus:bg-[#403b52] dark:focus:text-white"
         >
           <Download className="h-4 w-4" />
           Export CSV
@@ -154,7 +153,7 @@ function DashboardCardMenu({
 
         <DropdownMenuItem
           onSelect={onDetails}
-          className="flex h-10 cursor-pointer items-center gap-2 rounded-[3px] px-3 text-[14px] text-[#5d596c]"
+          className="flex h-10 cursor-pointer items-center gap-2 rounded-[3px] px-3 text-[14px] text-[#5d596c] dark:text-[#d0cde0] dark:focus:bg-[#403b52] dark:focus:text-white"
         >
           <Eye className="h-4 w-4" />
           View details
@@ -173,12 +172,12 @@ function CardHeading({
   return (
     <div className="mb-5 flex items-start justify-between gap-3">
       <div className="min-w-0">
-        <h3 className="text-[16px] font-semibold leading-6 text-[#5d596c]">
+        <h3 className="text-[16px] font-semibold leading-6 text-[#5d596c] dark:text-[#e7e3fc]">
           {title}
         </h3>
 
         {subtitle && (
-          <p className="mt-1 text-[13px] leading-5 text-[#a5a3ae]">
+          <p className="mt-1 text-[13px] leading-5 text-[#a5a3ae] dark:text-[#aaa6bb]">
             {subtitle}
           </p>
         )}
@@ -196,7 +195,7 @@ function DashboardCard({
 }) {
   return (
     <Card
-      className={`min-w-0 rounded-[6px] border border-[#ebe9f1] bg-white shadow-[0_2px_8px_rgba(47,43,61,0.07)] ${className}`}
+      className={`min-w-0 rounded-[8px] border border-[#ebe9f1] bg-white shadow-[0_2px_8px_rgba(47,43,61,0.07)] dark:border-[#444054] dark:bg-[#2f2b3d] dark:shadow-[0_3px_12px_rgba(0,0,0,0.18)] ${className}`}
     >
       <CardContent className={`min-w-0 p-5 sm:p-6 ${contentClassName}`}>
         {children}
@@ -211,7 +210,7 @@ function StatusToast({ message, onClose }) {
   return (
     <div
       role="status"
-      className="fixed bottom-5 right-5 z-[600] flex max-w-[calc(100vw-40px)] items-center gap-3 rounded-[6px] border border-[#d9f0e2] bg-white px-4 py-3.5 text-[14px] text-[#28a76f] shadow-lg"
+      className="fixed bottom-5 right-5 z-[600] flex max-w-[calc(100vw-40px)] items-center gap-3 rounded-[6px] border border-[#d9f0e2] bg-white px-4 py-3.5 text-[14px] text-[#28a76f] shadow-lg dark:border-[#315b49] dark:bg-[#2f2b3d]"
     >
       <CheckCircle2 className="h-4 w-4 shrink-0" />
       <span>{message}</span>
@@ -220,7 +219,7 @@ function StatusToast({ message, onClose }) {
         type="button"
         onClick={onClose}
         aria-label="Close notification"
-        className="ml-1 rounded p-1 text-[#a5a3ae] hover:bg-[#f5f4f8]"
+        className="ml-1 rounded p-1 text-[#a5a3ae] hover:bg-[#f5f4f8] dark:hover:bg-[#403b52]"
       >
         <X className="h-4 w-4" />
       </button>
@@ -232,10 +231,10 @@ function DetailsDialog({ details, onClose }) {
   if (!details) return null;
 
   return (
-    <div className="fixed inset-0 z-[550] flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-[450px] rounded-[7px] border border-[#ebe9f1] bg-white shadow-[0_12px_40px_rgba(0,0,0,0.18)]">
-        <div className="flex items-center justify-between border-b border-[#ebe9f1] px-6 py-5">
-          <h3 className="text-[18px] font-semibold text-[#5d596c]">
+    <div className="fixed inset-0 z-[550] flex items-center justify-center bg-black/50 p-4">
+      <div className="w-full max-w-[450px] rounded-[7px] border border-[#ebe9f1] bg-white shadow-[0_12px_40px_rgba(0,0,0,0.18)] dark:border-[#444054] dark:bg-[#2f2b3d]">
+        <div className="flex items-center justify-between border-b border-[#ebe9f1] px-6 py-5 dark:border-[#444054]">
+          <h3 className="text-[18px] font-semibold text-[#5d596c] dark:text-[#e7e3fc]">
             {details.title}
           </h3>
 
@@ -243,19 +242,19 @@ function DetailsDialog({ details, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close details"
-            className="flex h-9 w-9 items-center justify-center rounded-[5px] text-[#8a8697] hover:bg-[#f5f4f8]"
+            className="flex h-9 w-9 items-center justify-center rounded-[5px] text-[#8a8697] hover:bg-[#f5f4f8] dark:hover:bg-[#403b52]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="px-6 py-6">
-          <p className="text-[14px] leading-7 text-[#6f6b7d]">
+          <p className="text-[14px] leading-7 text-[#6f6b7d] dark:text-[#c5c1d5]">
             {details.description}
           </p>
         </div>
 
-        <div className="flex justify-end border-t border-[#ebe9f1] px-6 py-4">
+        <div className="flex justify-end border-t border-[#ebe9f1] px-6 py-4 dark:border-[#444054]">
           <Button
             type="button"
             onClick={onClose}
@@ -360,26 +359,26 @@ function MetricCard({ metric }) {
 
   const iconClass =
     metric.iconType === "wallet"
-      ? "bg-[#fff0f0] text-[#ea5455]"
-      : "bg-[#e8f8ef] text-[#28c76f]";
+      ? "bg-[#fff0f0] text-[#ea5455] dark:bg-[#51343f] dark:text-[#ff8585]"
+      : "bg-[#e8f8ef] text-[#28c76f] dark:bg-[#24483c] dark:text-[#50d995]";
 
   return (
     <DashboardCard className="h-full">
       <div className="flex h-full min-h-[145px] flex-col justify-between">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h3 className="text-[15px] font-semibold text-[#5d596c]">
+            <h3 className="text-[15px] font-semibold text-[#5d596c] dark:text-[#e7e3fc]">
               {metric.title}
             </h3>
 
-            <p className="mt-1 text-[12px] text-[#a5a3ae]">
+            <p className="mt-1 text-[12px] text-[#a5a3ae] dark:text-[#aaa6bb]">
               {metric.subtitle}
             </p>
           </div>
 
           {icon && (
             <div
-              className={`flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[6px] ${iconClass}`}
+              className={`flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[8px] ${iconClass}`}
             >
               {icon}
             </div>
@@ -404,7 +403,7 @@ function MetricCard({ metric }) {
         )}
 
         <div className="flex items-end justify-between gap-2">
-          <p className="text-[22px] font-semibold tracking-[-0.5px] text-[#5d596c]">
+          <p className="text-[22px] font-semibold tracking-[-0.5px] text-[#5d596c] dark:text-white">
             {metric.value}
           </p>
 
@@ -456,11 +455,11 @@ function RevenueGrowthCard({
 
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[27px] font-semibold tracking-[-0.6px] text-[#5d596c]">
+          <p className="text-[27px] font-semibold tracking-[-0.6px] text-[#5d596c] dark:text-white">
             {data.value}
           </p>
 
-          <span className="mt-1 inline-flex rounded-[4px] bg-[#e8f8ef] px-2.5 py-1 text-[11px] font-medium text-[#28c76f]">
+          <span className="mt-1 inline-flex rounded-[4px] bg-[#e8f8ef] px-2.5 py-1 text-[11px] font-medium text-[#28c76f] dark:bg-[#24483c] dark:text-[#50d995]">
             {data.change}
           </span>
         </div>
@@ -471,7 +470,7 @@ function RevenueGrowthCard({
             color="#28c76f"
           />
 
-          <div className="mt-1 flex justify-between text-[10px] text-[#a5a3ae]">
+          <div className="mt-1 flex justify-between text-[10px] text-[#a5a3ae] dark:text-[#aaa6bb]">
             {data.days.map((day, index) => (
               <span key={index}>{day}</span>
             ))}
@@ -501,8 +500,6 @@ function EarningsBarChart({
 
   const maximum = 50;
   const slot = plotWidth / values.length;
-
-  // Wider bars for easier reading.
   const barWidth = Math.min(38, slot * 0.66);
 
   return (
@@ -527,6 +524,7 @@ function EarningsBarChart({
                 stroke="#f0eff4"
                 strokeWidth="1"
                 strokeDasharray="3 4"
+                className="dark:opacity-30"
               />
 
               <text
@@ -557,14 +555,14 @@ function EarningsBarChart({
                 height={barHeight}
                 rx="5"
                 fill={index === 2 ? "#7367f0" : "#ebe9fb"}
-                className="transition-all duration-300"
+                className="transition-all duration-300 dark:[fill:#514b70]"
               />
 
               <text
                 x={x + barWidth / 2}
                 y={Math.max(y - 8, 10)}
                 textAnchor="middle"
-                fill="#5d596c"
+                fill="#aaa6bb"
                 fontSize="11"
                 fontWeight="500"
               >
@@ -626,7 +624,6 @@ function EarningsReportsCard({
         }
       />
 
-      {/* Five equally sized boxes fill the available width */}
       <div className="mb-6 grid grid-cols-5 gap-3">
         {tabs.map((tab) => {
           const isActive = selectedReport === tab.name;
@@ -639,8 +636,8 @@ function EarningsReportsCard({
               onClick={() => setSelectedReport(tab.name)}
               className={`h-[72px] w-full min-w-0 flex-col gap-1.5 rounded-[5px] px-1 text-[11px] font-medium shadow-none transition-colors sm:h-[76px] sm:gap-2 sm:px-2 sm:text-[12px] ${
                 isActive
-                  ? "border-[#7367f0] bg-white text-[#7367f0] ring-1 ring-[#7367f0]/10"
-                  : "border-dashed border-[#dbdade] bg-white text-[#6f6b7d] hover:border-[#7367f0] hover:bg-[#f8f7ff]"
+                  ? "border-[#7367f0] bg-white text-[#7367f0] ring-1 ring-[#7367f0]/10 dark:bg-[#403b52] dark:text-[#a99fff]"
+                  : "border-dashed border-[#dbdade] bg-white text-[#6f6b7d] hover:border-[#7367f0] hover:bg-[#f8f7ff] dark:border-[#514b61] dark:bg-[#343044] dark:text-[#c5c1d5] dark:hover:bg-[#403b52]"
               }`}
             >
               {tab.icon}
@@ -659,7 +656,7 @@ function EarningsReportsCard({
                 "Choose one of the available report types to explore its monthly performance. The four report tabs above update the chart immediately.",
             })
           }
-          className="h-[72px] w-full min-w-0 flex-col gap-1.5 rounded-[5px] border-dashed border-[#dbdade] px-1 text-[#a5a3ae] shadow-none hover:border-[#7367f0] hover:bg-[#f8f7ff] hover:text-[#7367f0] sm:h-[76px] sm:gap-2 sm:px-2"
+          className="h-[72px] w-full min-w-0 flex-col gap-1.5 rounded-[5px] border-dashed border-[#dbdade] px-1 text-[#a5a3ae] shadow-none hover:border-[#7367f0] hover:bg-[#f8f7ff] hover:text-[#7367f0] dark:border-[#514b61] dark:bg-[#343044] dark:hover:bg-[#403b52] sm:h-[76px] sm:gap-2 sm:px-2"
           aria-label="Add report"
         >
           <Plus className="h-[19px] w-[19px]" />
@@ -671,12 +668,12 @@ function EarningsReportsCard({
         months={months}
       />
 
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#f0eff4] pt-4">
-        <p className="text-[13px] text-[#a5a3ae]">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#f0eff4] pt-4 dark:border-[#484357]">
+        <p className="text-[13px] text-[#a5a3ae] dark:text-[#aaa6bb]">
           Showing monthly {selectedReport.toLowerCase()}
         </p>
 
-        <span className="rounded-[4px] bg-[#f1efff] px-2.5 py-1.5 text-[12px] font-medium text-[#7367f0]">
+        <span className="rounded-[4px] bg-[#f1efff] px-2.5 py-1.5 text-[12px] font-medium text-[#7367f0] dark:bg-[#403b5c] dark:text-[#b4aaff]">
           {selectedReport}
         </span>
       </div>
@@ -702,7 +699,6 @@ function radarPolygon(values, centerX, centerY, radius, maxValue) {
     })
     .join(" ");
 }
-
 
 function SalesRadarCard({
   data,
@@ -771,7 +767,6 @@ function SalesRadarCard({
         }
       />
 
-      {/* Larger radar chart */}
       <div className="flex min-h-[330px] w-full items-center justify-center">
         <svg
           viewBox="0 0 400 340"
@@ -779,7 +774,6 @@ function SalesRadarCard({
           role="img"
           aria-label="Sales and visits radar chart"
         >
-          {/* Radar grid */}
           {[25, 50, 75, 100].map((level) => {
             const points = Array.from({ length: 6 }, (_, index) => {
               const angle =
@@ -799,11 +793,11 @@ function SalesRadarCard({
                 fill="none"
                 stroke="#e9e7ef"
                 strokeWidth="1.2"
+                className="dark:[stroke:#514b61]"
               />
             );
           })}
 
-          {/* Radar axis lines */}
           {Array.from({ length: 6 }, (_, index) => {
             const angle =
               -Math.PI / 2 + (index * Math.PI * 2) / 6;
@@ -817,11 +811,11 @@ function SalesRadarCard({
                 y2={centerY + Math.sin(angle) * radius}
                 stroke="#e9e7ef"
                 strokeWidth="1.2"
+                className="dark:[stroke:#514b61]"
               />
             );
           })}
 
-          {/* Sales area */}
           {showSales && (
             <>
               <polygon
@@ -846,14 +840,13 @@ function SalesRadarCard({
                   cy={point.y}
                   r="4"
                   fill="#7367f0"
-                  stroke="white"
+                  stroke="#ffffff"
                   strokeWidth="1.5"
                 />
               ))}
             </>
           )}
 
-          {/* Visits area */}
           {showVisits && (
             <>
               <polygon
@@ -878,14 +871,13 @@ function SalesRadarCard({
                   cy={point.y}
                   r="4"
                   fill="#00cfe8"
-                  stroke="white"
+                  stroke="#ffffff"
                   strokeWidth="1.5"
                 />
               ))}
             </>
           )}
 
-          {/* Month labels */}
           {labels.map((label) => (
             <text
               key={label.name}
@@ -895,6 +887,7 @@ function SalesRadarCard({
               fill="#6f6b7d"
               fontSize="13"
               fontWeight="500"
+              className="dark:[fill:#c5c1d5]"
             >
               {label.name}
             </text>
@@ -902,16 +895,15 @@ function SalesRadarCard({
         </svg>
       </div>
 
-      {/* Larger interactive legend */}
-      <div className="mt-3 flex items-center justify-center gap-8 border-t border-[#f0eff4] pt-5">
+      <div className="mt-3 flex items-center justify-center gap-8 border-t border-[#f0eff4] pt-5 dark:border-[#484357]">
         <button
           type="button"
           onClick={() => setShowSales((value) => !value)}
           aria-pressed={showSales}
           className={`flex items-center gap-2.5 rounded-[5px] px-3 py-2 text-[14px] font-medium transition-colors ${
             showSales
-              ? "bg-[#f1efff] text-[#7367f0]"
-              : "bg-[#f8f8fa] text-[#b8b7bd]"
+              ? "bg-[#f1efff] text-[#7367f0] dark:bg-[#403b5c] dark:text-[#b4aaff]"
+              : "bg-[#f8f8fa] text-[#b8b7bd] dark:bg-[#393548] dark:text-[#858094]"
           }`}
         >
           <span
@@ -928,8 +920,8 @@ function SalesRadarCard({
           aria-pressed={showVisits}
           className={`flex items-center gap-2.5 rounded-[5px] px-3 py-2 text-[14px] font-medium transition-colors ${
             showVisits
-              ? "bg-[#e7fbff] text-[#00a9c5]"
-              : "bg-[#f8f8fa] text-[#b8b7bd]"
+              ? "bg-[#e7fbff] text-[#00a9c5] dark:bg-[#21434b] dark:text-[#55dff0]"
+              : "bg-[#f8f8fa] text-[#b8b7bd] dark:bg-[#393548] dark:text-[#858094]"
           }`}
         >
           <span
@@ -943,7 +935,6 @@ function SalesRadarCard({
     </DashboardCard>
   );
 }
-
 
 /* -------------------------------------------------
    SALES BY COUNTRIES
@@ -983,16 +974,16 @@ function SalesByCountriesCard({
             className="flex items-center justify-between gap-2"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full border border-[#f0eff4] bg-white text-[18px]">
+              <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full border border-[#f0eff4] bg-white text-[18px] dark:border-[#514b61] dark:bg-[#393548]">
                 {country.flag}
               </span>
 
               <div className="min-w-0">
-                <p className="text-[14px] font-medium text-[#5d596c]">
+                <p className="text-[14px] font-medium text-[#5d596c] dark:text-[#e7e3fc]">
                   {country.sales}
                 </p>
 
-                <p className="truncate text-[12px] text-[#a5a3ae]">
+                <p className="truncate text-[12px] text-[#a5a3ae] dark:text-[#aaa6bb]">
                   {country.country}
                 </p>
               </div>
@@ -1072,16 +1063,16 @@ function ProjectStatusCard({
       />
 
       <div className="mb-3 flex items-center gap-3">
-        <span className="flex h-[32px] w-[32px] items-center justify-center rounded-[5px] bg-[#fff4e8] text-[#ff9f43]">
+        <span className="flex h-[36px] w-[36px] items-center justify-center rounded-[7px] bg-[#fff4e8] text-[#ff9f43] dark:bg-[#4b3b32] dark:text-[#ffb36b]">
           <DollarSign className="h-[18px] w-[18px]" />
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="text-[14px] font-semibold text-[#5d596c]">
+          <p className="text-[14px] font-semibold text-[#5d596c] dark:text-[#e7e3fc]">
             {data.earnings}
           </p>
 
-          <p className="text-[12px] text-[#a5a3ae]">
+          <p className="text-[12px] text-[#a5a3ae] dark:text-[#aaa6bb]">
             Your Earnings
           </p>
         </div>
@@ -1109,6 +1100,7 @@ function ProjectStatusCard({
               y2={y}
               stroke="#f1eff4"
               strokeDasharray="3 4"
+              className="dark:opacity-30"
             />
           ))}
 
@@ -1149,18 +1141,18 @@ function ProjectStatusCard({
         </svg>
       </div>
 
-      <div className="space-y-3.5 border-t border-[#f0eff4] pt-4">
+      <div className="space-y-3.5 border-t border-[#f0eff4] pt-4 dark:border-[#484357]">
         {data.items.map((item) => (
           <div
             key={item.name}
             className="flex items-center justify-between gap-2"
           >
-            <span className="text-[13px] text-[#6f6b7d]">
+            <span className="text-[13px] text-[#6f6b7d] dark:text-[#c5c1d5]">
               {item.name}
             </span>
 
             <div className="flex items-center gap-2">
-              <span className="text-[13px] text-[#5d596c]">
+              <span className="text-[13px] text-[#5d596c] dark:text-[#e7e3fc]">
                 {item.amount}
               </span>
 
@@ -1218,9 +1210,9 @@ function ActiveProjectsCard({
             className="flex items-center gap-3"
           >
             <span
-              className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[5px] text-[14px] font-semibold"
+              className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[7px] text-[14px] font-semibold ring-1 ring-black/[0.04] dark:ring-white/10"
               style={{
-                backgroundColor: project.background,
+                backgroundColor: `${project.color}20`,
                 color: project.color,
               }}
             >
@@ -1228,17 +1220,17 @@ function ActiveProjectsCard({
             </span>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-medium text-[#5d596c]">
+              <p className="truncate text-[13px] font-medium text-[#5d596c] dark:text-[#e7e3fc]">
                 {project.name}
               </p>
 
-              <p className="truncate text-[11px] text-[#a5a3ae]">
+              <p className="truncate text-[11px] text-[#a5a3ae] dark:text-[#aaa6bb]">
                 {project.category}
               </p>
             </div>
 
             <div className="flex w-[90px] shrink-0 items-center gap-2">
-              <div className="h-[6px] flex-1 overflow-hidden rounded-full bg-[#f0eff4]">
+              <div className="h-[7px] flex-1 overflow-hidden rounded-full bg-[#f0eff4] dark:bg-[#484357]">
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
@@ -1248,7 +1240,7 @@ function ActiveProjectsCard({
                 />
               </div>
 
-              <span className="w-[29px] text-right text-[11px] text-[#8a8697]">
+              <span className="w-[29px] text-right text-[11px] text-[#8a8697] dark:text-[#aaa6bb]">
                 {project.progress}%
               </span>
             </div>
@@ -1258,21 +1250,20 @@ function ActiveProjectsCard({
     </DashboardCard>
   );
 }
-
 /* -------------------------------------------------
    LAST TRANSACTIONS
 ------------------------------------------------- */
 
 function TransactionStatus({ status }) {
   const styles = {
-    Verified: "bg-[#e8f8ef] text-[#28c76f]",
-    Rejected: "bg-[#fff0f0] text-[#ea5455]",
-    Pending: "bg-[#fff4e8] text-[#ff9f43]",
+    Verified: "bg-[#e8f8ef] text-[#28c76f] dark:bg-[#24483c] dark:text-[#50d995]",
+    Rejected: "bg-[#fff0f0] text-[#ea5455] dark:bg-[#51343f] dark:text-[#ff8585]",
+    Pending: "bg-[#fff4e8] text-[#ff9f43] dark:bg-[#4b3b32] dark:text-[#ffb36b]",
   };
 
   return (
     <span
-      className={`inline-flex rounded-[4px] px-2 py-1.5 text-[10px] font-medium sm:text-[11px] ${styles[status]}`}
+      className={`inline-flex rounded-[4px] px-2 py-1.5 text-[10px] font-medium sm:text-[11px] ${styles[status] || "bg-[#f5f4f8] text-[#6f6b7d] dark:bg-[#403b52] dark:text-[#c5c1d5]"}`}
     >
       {status}
     </span>
@@ -1282,7 +1273,7 @@ function TransactionStatus({ status }) {
 function PaymentBrand({ brand }) {
   if (brand === "MC") {
     return (
-      <span className="inline-flex h-[23px] w-[36px] shrink-0 items-center justify-center rounded-[3px] border border-[#ebe9f1] bg-white">
+      <span className="inline-flex h-[23px] w-[36px] shrink-0 items-center justify-center rounded-[3px] border border-[#ebe9f1] bg-white dark:border-[#514b61] dark:bg-[#f8f8fa]">
         <span className="flex -space-x-1">
           <span className="h-[11px] w-[11px] rounded-full bg-[#eb001b]" />
           <span className="h-[11px] w-[11px] rounded-full bg-[#f79e1b]" />
@@ -1292,7 +1283,7 @@ function PaymentBrand({ brand }) {
   }
 
   return (
-    <span className="inline-flex h-[23px] w-[36px] shrink-0 items-center justify-center rounded-[3px] border border-[#ebe9f1] bg-white text-[10px] font-bold italic text-[#1761a0]">
+    <span className="inline-flex h-[23px] w-[36px] shrink-0 items-center justify-center rounded-[3px] border border-[#ebe9f1] bg-white text-[10px] font-bold italic text-[#1761a0] dark:border-[#514b61] dark:bg-[#f8f8fa]">
       VISA
     </span>
   );
@@ -1327,7 +1318,6 @@ function LastTransactionsCard({
         }
       />
 
-      {/* No horizontal scroll: table fits the card width */}
       <div className="w-full overflow-hidden">
         <table className="w-full table-fixed border-collapse text-left">
           <colgroup>
@@ -1338,7 +1328,7 @@ function LastTransactionsCard({
           </colgroup>
 
           <thead>
-            <tr className="border-y border-[#ebe9f1] text-[10px] font-medium uppercase tracking-[0.2px] text-[#8a8697] sm:text-[11px]">
+            <tr className="border-y border-[#ebe9f1] text-[10px] font-medium uppercase tracking-[0.2px] text-[#8a8697] dark:border-[#514b61] dark:text-[#aaa6bb] sm:text-[11px]">
               <th className="py-3 pr-1 font-medium sm:pr-2">Card</th>
               <th className="px-1 py-3 font-medium sm:px-2">Date</th>
               <th className="px-1 py-3 font-medium sm:px-2">Status</th>
@@ -1352,25 +1342,25 @@ function LastTransactionsCard({
             {transactions.map((transaction) => (
               <tr
                 key={transaction.id}
-                className="border-b border-[#f0eff4] last:border-b-0"
+                className="border-b border-[#f0eff4] last:border-b-0 dark:border-[#484357]"
               >
                 <td className="py-3 pr-1 sm:py-3.5 sm:pr-2">
                   <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
                     <PaymentBrand brand={transaction.brand} />
 
                     <div className="min-w-0">
-                      <p className="truncate text-[11px] font-medium text-[#5d596c] sm:text-[12px]">
+                      <p className="truncate text-[11px] font-medium text-[#5d596c] dark:text-[#e7e3fc] sm:text-[12px]">
                         {transaction.number}
                       </p>
 
-                      <p className="truncate text-[10px] text-[#a5a3ae]">
+                      <p className="truncate text-[10px] text-[#a5a3ae] dark:text-[#aaa6bb]">
                         {transaction.type}
                       </p>
                     </div>
                   </div>
                 </td>
 
-                <td className="break-words px-1 py-3 text-[10px] leading-4 text-[#8a8697] sm:px-2 sm:py-3.5 sm:text-[11px]">
+                <td className="break-words px-1 py-3 text-[10px] leading-4 text-[#8a8697] dark:text-[#aaa6bb] sm:px-2 sm:py-3.5 sm:text-[11px]">
                   {transaction.date}
                 </td>
 
@@ -1378,7 +1368,7 @@ function LastTransactionsCard({
                   <TransactionStatus status={transaction.status} />
                 </td>
 
-                <td className="break-words py-3 pl-1 text-right text-[11px] font-medium text-[#5d596c] sm:py-3.5 sm:pl-2 sm:text-[12px]">
+                <td className="break-words py-3 pl-1 text-right text-[11px] font-medium text-[#5d596c] dark:text-[#e7e3fc] sm:py-3.5 sm:pl-2 sm:text-[12px]">
                   {transaction.trend}
                 </td>
               </tr>
@@ -1397,7 +1387,7 @@ function LastTransactionsCard({
 function TimelineDot({ color }) {
   return (
     <span
-      className="absolute left-0 top-[6px] h-[10px] w-[10px] rounded-full border-2 border-white ring-1 ring-white"
+      className="absolute left-0 top-[6px] h-[10px] w-[10px] rounded-full border-2 border-white ring-1 ring-white dark:border-[#2f2b3d] dark:ring-[#2f2b3d]"
       style={{ backgroundColor: color }}
     />
   );
@@ -1429,22 +1419,21 @@ function ActivityTimelineCard({
         }
       />
 
-      <div className="relative ml-1 space-y-6 border-l border-[#e5e3eb] pl-5">
-        {/* Invoice */}
+      <div className="relative ml-1 space-y-6 border-l border-[#e5e3eb] pl-5 dark:border-[#514b61]">
         <div className="relative">
           <TimelineDot color="#7367f0" />
 
           <div className="flex items-start justify-between gap-3">
-            <p className="text-[14px] font-medium text-[#5d596c]">
+            <p className="text-[14px] font-medium text-[#5d596c] dark:text-[#e7e3fc]">
               {activities.invoice.title}
             </p>
 
-            <span className="shrink-0 text-[11px] text-[#a5a3ae]">
+            <span className="shrink-0 text-[11px] text-[#a5a3ae] dark:text-[#aaa6bb]">
               {activities.invoice.time}
             </span>
           </div>
 
-          <p className="mt-1.5 text-[12px] leading-5 text-[#8a8697]">
+          <p className="mt-1.5 text-[12px] leading-5 text-[#8a8697] dark:text-[#aaa6bb]">
             {activities.invoice.description}
           </p>
 
@@ -1456,78 +1445,76 @@ function ActivityTimelineCard({
                 [activities.invoice.fileName, "Paid"],
               ])
             }
-            className="mt-2 inline-flex items-center gap-2 rounded-[4px] border border-[#ebe9f1] bg-[#fafafa] px-3 py-2 text-[12px] text-[#6f6b7d] hover:bg-[#f5f4f8]"
+            className="mt-2 inline-flex items-center gap-2 rounded-[4px] border border-[#ebe9f1] bg-[#fafafa] px-3 py-2 text-[12px] text-[#6f6b7d] hover:bg-[#f5f4f8] dark:border-[#514b61] dark:bg-[#393548] dark:text-[#d0cde0] dark:hover:bg-[#403b52]"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-[3px] bg-[#fff0f0] text-[#ea5455]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-[3px] bg-[#fff0f0] text-[#ea5455] dark:bg-[#51343f] dark:text-[#ff8585]">
               <FileText className="h-3.5 w-3.5" />
             </span>
 
             {activities.invoice.fileName}
 
-            <Download className="ml-1 h-3.5 w-3.5 text-[#a5a3ae]" />
+            <Download className="ml-1 h-3.5 w-3.5 text-[#a5a3ae] dark:text-[#aaa6bb]" />
           </button>
         </div>
 
-        {/* Meeting */}
         <div className="relative">
           <TimelineDot color="#28c76f" />
 
           <div className="flex items-start justify-between gap-3">
-            <p className="text-[14px] font-medium text-[#5d596c]">
+            <p className="text-[14px] font-medium text-[#5d596c] dark:text-[#e7e3fc]">
               {activities.meeting.title}
             </p>
 
-            <span className="shrink-0 text-[11px] text-[#a5a3ae]">
+            <span className="shrink-0 text-[11px] text-[#a5a3ae] dark:text-[#aaa6bb]">
               {activities.meeting.time}
             </span>
           </div>
 
-          <p className="mt-1.5 text-[12px] leading-5 text-[#8a8697]">
+          <p className="mt-1.5 text-[12px] leading-5 text-[#8a8697] dark:text-[#aaa6bb]">
             {activities.meeting.description}
           </p>
 
           <div className="mt-3 flex items-center gap-3">
-            <Avatar className="h-[36px] w-[36px] shrink-0 border-2 border-white shadow-sm">
+            <Avatar className="h-[36px] w-[36px] shrink-0 border-2 border-white shadow-sm dark:border-[#514b61]">
               <AvatarImage
                 src={activities.meeting.avatar}
                 alt={activities.meeting.name}
               />
-              <AvatarFallback className="bg-[#f1efff] text-[11px] font-semibold text-[#7367f0]">
+              <AvatarFallback className="bg-[#f1efff] text-[11px] font-semibold text-[#7367f0] dark:bg-[#403b5c] dark:text-[#b4aaff]">
                 JC
               </AvatarFallback>
             </Avatar>
 
             <div className="min-w-0">
-              <p className="truncate text-[12px] font-medium text-[#5d596c]">
+              <p className="truncate text-[12px] font-medium text-[#5d596c] dark:text-[#e7e3fc]">
                 {activities.meeting.name}
               </p>
 
-              <p className="text-[11px] text-[#a5a3ae]">
+              <p className="text-[11px] text-[#a5a3ae] dark:text-[#aaa6bb]">
                 {activities.meeting.role}
               </p>
             </div>
 
-            <span className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eafaf1] text-[#28c76f]">
+            <span className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eafaf1] text-[#28c76f] dark:bg-[#24483c] dark:text-[#50d995]">
               <Video className="h-4 w-4" />
             </span>
           </div>
         </div>
 
-        {/* New project */}
         <div className="relative">
           <TimelineDot color="#00cfe8" />
 
           <div className="flex items-start justify-between gap-3">
-            <p className="text-[14px] font-medium text-[#5d596c]">
+            <p className="text-[14px] font-medium text-[#5d596c] dark:text-[#e7e3fc]">
               {activities.project.title}
             </p>
 
-            <span className="shrink-0 text-[11px] text-[#a5a3ae]">
+            <span className="shrink-0 text-[11px] text-[#a5a3ae] dark:text-[#aaa6bb]">
               {activities.project.time}
             </span>
           </div>
 
-          <p className="mt-1.5 text-[12px] leading-5 text-[#8a8697]">
+          <p className="mt-1.5 text-[12px] leading-5 text-[#8a8697] dark:text-[#aaa6bb]">
             {activities.project.description}
           </p>
 
@@ -1535,19 +1522,19 @@ function ActivityTimelineCard({
             {activities.project.members.map((member) => (
               <Avatar
                 key={member.name}
-                className="-ml-1 h-[32px] w-[32px] shrink-0 border-2 border-white shadow-sm first:ml-0"
+                className="-ml-1 h-[32px] w-[32px] shrink-0 border-2 border-white shadow-sm first:ml-0 dark:border-[#514b61]"
               >
                 <AvatarImage
                   src={member.avatar}
                   alt={member.name}
                 />
-                <AvatarFallback className="bg-[#f1efff] text-[9px] text-[#7367f0]">
+                <AvatarFallback className="bg-[#f1efff] text-[9px] text-[#7367f0] dark:bg-[#403b5c] dark:text-[#b4aaff]">
                   {member.name.slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
             ))}
 
-            <span className="ml-1 flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full bg-[#f5f4f8] text-[11px] font-medium text-[#6f6b7d]">
+            <span className="ml-1 flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full bg-[#f5f4f8] text-[11px] font-medium text-[#6f6b7d] dark:bg-[#403b52] dark:text-[#d0cde0]">
               +{activities.project.extraMembers}
             </span>
           </div>
@@ -1633,14 +1620,14 @@ export default function CrmDashboard() {
     <DashboardLayout>
       <div className="min-w-0 space-y-5 pb-8">
         {loading ? (
-          <Card className="rounded-[6px] border border-[#ebe9f1] bg-white">
-            <CardContent className="flex min-h-[300px] items-center justify-center gap-3 text-[14px] text-[#8a8697]">
+          <Card className="rounded-[6px] border border-[#ebe9f1] bg-white dark:border-[#444054] dark:bg-[#2f2b3d]">
+            <CardContent className="flex min-h-[300px] items-center justify-center gap-3 text-[14px] text-[#8a8697] dark:text-[#aaa6bb]">
               <LoaderCircle className="h-5 w-5 animate-spin text-[#7367f0]" />
               Loading CRM dashboard...
             </CardContent>
           </Card>
         ) : error && !dashboardData ? (
-          <Card className="rounded-[6px] border border-[#f5caca] bg-white">
+          <Card className="rounded-[6px] border border-[#f5caca] bg-white dark:border-[#68414b] dark:bg-[#2f2b3d]">
             <CardContent className="flex min-h-[220px] flex-col items-center justify-center gap-3 text-center">
               <p className="text-[14px] text-[#ea5455]">{error}</p>
 
@@ -1656,7 +1643,6 @@ export default function CrmDashboard() {
           </Card>
         ) : dashboardData ? (
           <>
-            {/* TOP SUMMARY CARDS */}
             <section className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[repeat(4,minmax(0,1fr))_minmax(245px,1.5fr)]">
               {dashboardData.metrics.map((metric) => (
                 <MetricCard
@@ -1672,7 +1658,6 @@ export default function CrmDashboard() {
               />
             </section>
 
-            {/* EARNINGS + SALES RADAR */}
             <section className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.75fr)_minmax(310px,.9fr)]">
               <EarningsReportsCard
                 reports={dashboardData.reports}
@@ -1690,7 +1675,6 @@ export default function CrmDashboard() {
               />
             </section>
 
-            {/* COUNTRIES + PROJECT STATUS + ACTIVE PROJECTS */}
             <section className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               <SalesByCountriesCard
                 countries={dashboardData.countries}
@@ -1711,7 +1695,6 @@ export default function CrmDashboard() {
               />
             </section>
 
-            {/* TRANSACTIONS + ACTIVITY */}
             <section className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
               <LastTransactionsCard
                 transactions={dashboardData.transactions}

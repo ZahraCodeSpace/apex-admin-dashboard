@@ -1,20 +1,18 @@
+﻿
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
+import { useCallback, useEffect, useMemo, useState } from "react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
-
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
-
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -62,48 +60,154 @@ import {
 } from "lucide-react";
 
 /* -------------------------------------------------
-   LOCAL WEBSITE ANALYTICS SLIDES
-   Independent from API
+   DARK MODE STYLES
 ------------------------------------------------- */
 
-const WEBSITE_ANALYTICS_SLIDES = [
-  {
-    title: "Website Analytics",
-    subtitle: "Total 28.5% Conversion Rate",
-    label: "Traffic",
-    image: "/analytics/graphic-illustration-1.png",
-    metrics: [
-      { label: "Sessions", value: "28%" },
-      { label: "Leads", value: "1.2k" },
-      { label: "Page Views", value: "3.1k" },
-      { label: "Conversions", value: "12%" },
-    ],
-  },
-  {
-    title: "Website Analytics",
-    subtitle: "Spending Overview",
-    label: "Spending",
-    image: "/analytics/graphic-illustration-2.png",
-    metrics: [
-      { label: "Spend", value: "12h" },
-      { label: "Order", value: "127" },
-      { label: "Order Size", value: "18" },
-      { label: "Items", value: "2.3k" },
-    ],
-  },
-  {
-    title: "Website Analytics",
-    subtitle: "Revenue Sources",
-    label: "Revenue Sources",
-    image: "/analytics/graphic-illustration-3.png",
-    metrics: [
-      { label: "Direct", value: "268" },
-      { label: "Organic", value: "890" },
-      { label: "Referral", value: "62" },
-      { label: "Campaign", value: "1.2k" },
-    ],
-  },
-];
+function AnalyticsDarkModeStyles() {
+  return (
+    <style>{`
+      .dark [data-analytics-dashboard] .bg-white {
+        background-color: #2f3349 !important;
+      }
+
+      .dark [data-analytics-dashboard] .bg-\\[\\#fcfbfd\\],
+      .dark [data-analytics-dashboard] .bg-\\[\\#faf9fc\\],
+      .dark [data-analytics-dashboard] .bg-\\[\\#f8f7fa\\],
+      .dark [data-analytics-dashboard] .bg-\\[\\#f5f4f8\\],
+      .dark [data-analytics-dashboard] .bg-\\[\\#f1eff5\\],
+      .dark [data-analytics-dashboard] .bg-\\[\\#f0eff5\\],
+      .dark [data-analytics-dashboard] .bg-\\[\\#f1f1f3\\] {
+        background-color: #383d53 !important;
+      }
+
+      .dark [data-analytics-dashboard] .text-\\[\\#5d596c\\],
+      .dark [data-analytics-dashboard] .text-\\[\\#6f6b7d\\] {
+        color: #e1def0 !important;
+      }
+
+      .dark [data-analytics-dashboard] .text-\\[\\#a5a3ae\\] {
+        color: #aaa8bd !important;
+      }
+
+      .dark [data-analytics-dashboard] .border-\\[\\#ebe9f1\\],
+      .dark [data-analytics-dashboard] .border-\\[\\#dbdade\\] {
+        border-color: #484d64 !important;
+      }
+
+      .dark [data-analytics-dashboard] .divide-\\[\\#ebe9f1\\] > * + * {
+        border-color: #484d64 !important;
+      }
+
+      .dark [data-analytics-dashboard] .border-t,
+      .dark [data-analytics-dashboard] .border-b,
+      .dark [data-analytics-dashboard] .border-y {
+        border-color: #484d64;
+      }
+
+      .dark [data-analytics-dashboard] .hover\\:bg-\\[\\#f5f4f8\\]:hover,
+      .dark [data-analytics-dashboard] .hover\\:bg-\\[\\#faf9fc\\]:hover,
+      .dark [data-analytics-dashboard] .hover\\:bg-\\[\\#f1eff5\\]:hover {
+        background-color: #41465e !important;
+      }
+
+      .dark [data-analytics-dashboard] input {
+        background-color: #383d53 !important;
+        border-color: #484d64 !important;
+        color: #e1def0 !important;
+      }
+
+      .dark [data-analytics-dashboard] input::placeholder {
+        color: #aaa8bd !important;
+      }
+
+      .dark [data-analytics-dashboard] [role="menu"],
+      .dark [data-analytics-dashboard] [role="menu"] > *,
+      .dark [data-analytics-dashboard] [role="dialog"] > div {
+        background-color: #2f3349 !important;
+        border-color: #484d64 !important;
+        color: #e1def0 !important;
+      }
+
+      .dark [data-analytics-dashboard] [role="menuitem"] {
+        color: #e1def0 !important;
+      }
+
+      .dark [data-analytics-dashboard] [role="menuitem"]:hover,
+      .dark [data-analytics-dashboard] [role="menuitem"]:focus {
+        background-color: #41465e !important;
+      }
+
+      .dark [data-analytics-dashboard] [data-slot="card"] {
+        border-color: #484d64;
+      }
+
+      .dark [data-analytics-dashboard] .shadow-\\[0_2px_8px_rgba\\(47\\,43\\,61\\,0\\.07\\)\\] {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
+      }
+
+      .dark [data-analytics-dashboard] .bg-\\[\\#e8f8ef\\] {
+        background-color: rgba(40, 199, 111, 0.13) !important;
+      }
+
+      .dark [data-analytics-dashboard] .bg-\\[\\#fff0f0\\] {
+        background-color: rgba(234, 84, 85, 0.13) !important;
+      }
+
+      .dark [data-analytics-dashboard] .bg-\\[\\#f1efff\\] {
+        background-color: rgba(115, 103, 240, 0.16) !important;
+      }
+
+      .dark [data-analytics-dashboard] .bg-\\[\\#e7fbff\\] {
+        background-color: rgba(0, 207, 232, 0.13) !important;
+      }
+
+      .dark [data-analytics-dashboard] .bg-\\[\\#fff3e8\\] {
+        background-color: rgba(255, 159, 67, 0.13) !important;
+      }
+
+      .dark [data-analytics-dashboard] .bg-\\[\\#f1f1f2\\] {
+        background-color: #383d53 !important;
+      }
+
+      .dark [data-analytics-dashboard] svg text {
+        fill: #e1def0;
+      }
+
+      .dark [data-analytics-dashboard] svg line[stroke="#ebe9f2"] {
+        stroke: #484d64 !important;
+      }
+
+      .dark [data-analytics-dashboard] .bg-\\[\\#f0eff5\\] {
+        background-color: #484d64 !important;
+      }
+
+      /* Website Analytics - dark theme */
+      .dark [data-analytics-dashboard] [data-website-analytics] {
+        background: linear-gradient(
+          135deg,
+          #211b4b 0%,
+          #292354 55%,
+          #30275e 100%
+        ) !important;
+        border-color: #40386f !important;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.22) !important;
+      }
+
+      .dark [data-analytics-dashboard] [data-website-analytics] .website-title,
+      .dark [data-analytics-dashboard] [data-website-analytics] .website-value {
+        color: #ffffff !important;
+      }
+
+      .dark [data-analytics-dashboard] [data-website-analytics] .website-muted {
+        color: rgba(255, 255, 255, 0.58) !important;
+      }
+
+      .dark [data-analytics-dashboard] [data-website-analytics] .website-label {
+        color: rgba(255, 255, 255, 0.78) !important;
+      }
+    `}</style>
+  );
+}
 
 const ANALYTICS_API = "/api/dashboard/analytics";
 
@@ -113,36 +217,12 @@ const ANALYTICS_API = "/api/dashboard/analytics";
 
 function normalizeAnalyticsData(raw) {
   const campaignStyles = {
-    emails: {
-      icon: "email",
-      color: "#28c76f",
-      background: "#e8f8ef",
-    },
-    opened: {
-      icon: "opened",
-      color: "#00cfe8",
-      background: "#e7fbff",
-    },
-    clicked: {
-      icon: "clicked",
-      color: "#ff9f43",
-      background: "#fff3e8",
-    },
-    subscribe: {
-      icon: "subscribe",
-      color: "#7367f0",
-      background: "#f1efff",
-    },
-    complaints: {
-      icon: "complaints",
-      color: "#8592a3",
-      background: "#f1f1f2",
-    },
-    unsubscribe: {
-      icon: "unsubscribe",
-      color: "#ea5455",
-      background: "#fff0f0",
-    },
+    emails: { icon: "email", color: "#28c76f", background: "#e8f8ef" },
+    opened: { icon: "opened", color: "#00cfe8", background: "#e7fbff" },
+    clicked: { icon: "clicked", color: "#ff9f43", background: "#fff3e8" },
+    subscribe: { icon: "subscribe", color: "#7367f0", background: "#f1efff" },
+    complaints: { icon: "complaints", color: "#8592a3", background: "#f1f1f2" },
+    unsubscribe: { icon: "unsubscribe", color: "#ea5455", background: "#fff0f0" },
   };
 
   const countryCodes = {
@@ -180,8 +260,7 @@ function normalizeAnalyticsData(raw) {
   return {
     averageDailySales: {
       value: raw?.averageDailySales?.total || "$0",
-      subtitle:
-        raw?.averageDailySales?.subtitle || "Total Sales This Month",
+      subtitle: raw?.averageDailySales?.subtitle || "Total Sales This Month",
       chart: safeArray(raw?.averageDailySales?.chart).map(Number),
     },
 
@@ -189,23 +268,17 @@ function normalizeAnalyticsData(raw) {
       title: "Sales Overview",
       change: raw?.salesOverview?.growth || "0%",
       total: raw?.salesOverview?.total || "$0",
-
       order: {
         value: raw?.salesOverview?.orders?.percentage || "0%",
         count: raw?.salesOverview?.orders?.count || "0",
         progress:
-          Number.parseFloat(
-            raw?.salesOverview?.orders?.percentage || "0"
-          ) || 0,
+          Number.parseFloat(raw?.salesOverview?.orders?.percentage || "0") || 0,
       },
-
       visits: {
         value: raw?.salesOverview?.visits?.percentage || "0%",
         count: raw?.salesOverview?.visits?.count || "0",
         progress:
-          Number.parseFloat(
-            raw?.salesOverview?.visits?.percentage || "0"
-          ) || 0,
+          Number.parseFloat(raw?.salesOverview?.visits?.percentage || "0") || 0,
       },
     },
 
@@ -214,22 +287,17 @@ function normalizeAnalyticsData(raw) {
       subtitle: "Weekly Earnings Overview",
       value: raw?.earningReports?.total || "$0",
       change: raw?.earningReports?.growth || "0%",
-      description:
-        raw?.earningReports?.description || "Compared to last week",
-
+      description: raw?.earningReports?.description || "Compared to last week",
       chart: safeArray(raw?.earningReports?.chart).map((item) => ({
         day: item.day || "",
         value: Number(item.value) || 0,
       })),
-
-      metrics: safeArray(raw?.earningReports?.summaries).map(
-        (item) => ({
-          title: item.label || "",
-          value: item.value || "$0",
-          color: item.color || "#7367f0",
-          change: item.change || "0%",
-        })
-      ),
+      metrics: safeArray(raw?.earningReports?.summaries).map((item) => ({
+        title: item.label || "",
+        value: item.value || "$0",
+        color: item.color || "#7367f0",
+        change: item.change || "0%",
+      })),
     },
 
     supportTracker: {
@@ -237,29 +305,22 @@ function normalizeAnalyticsData(raw) {
       subtitle: "Last 7 Days",
       tickets: raw?.supportTracker?.total || "0",
       completed: Number(raw?.supportTracker?.percentage) || 0,
+      items: safeArray(raw?.supportTracker?.stats).map((item, index) => {
+        const icons = ["plus", "open", "clock"];
+        const backgrounds = ["#f1efff", "#e7fbff", "#fff3e8"];
 
-      items: safeArray(raw?.supportTracker?.stats).map(
-        (item, index) => {
-          const icons = ["plus", "open", "clock"];
-          const backgrounds = [
-            "#f1efff",
-            "#e7fbff",
-            "#fff3e8",
-          ];
-
-          return {
-            title: item.label || "",
-            value: item.value || "0",
-            color: item.color || "#7367f0",
-            background: backgrounds[index] || "#f1f1f3",
-            icon: icons[index] || "clock",
-          };
-        }
-      ),
+        return {
+          title: item.label || "",
+          value: item.value || "0",
+          color: item.color || "#7367f0",
+          background: backgrounds[index] || "#f1f1f3",
+          icon: icons[index] || "clock",
+        };
+      }),
     },
 
     countries: safeArray(raw?.countries).map((item) => ({
-      flag: item.flag || "🌍",
+      flag: item.flag || "ًںŒچ",
       country: item.name || "",
       countryCode: countryCodes[item.name] || "",
       sales: item.value || "$0",
@@ -271,28 +332,22 @@ function normalizeAnalyticsData(raw) {
       title: "Total Earning",
       percent: raw?.totalEarning?.percentage || "0%",
       change: raw?.totalEarning?.growth || "0%",
-
       chart: safeArray(raw?.totalEarning?.chart).map((item) => ({
         primary: Number(item.revenue) || 0,
         secondary: Number(item.sales) || 0,
       })),
-
-      items: safeArray(raw?.totalEarning?.summaries).map(
-        (item, index) => ({
-          title: item.label || "",
-          subtitle: item.subtitle || "",
-          change: item.value || "$0",
-          color: item.color || "#7367f0",
-          icon: index === 0 ? "revenue" : "sales",
-        })
-      ),
+      items: safeArray(raw?.totalEarning?.summaries).map((item, index) => ({
+        title: item.label || "",
+        subtitle: item.subtitle || "",
+        change: item.value || "$0",
+        color: item.color || "#7367f0",
+        icon: index === 0 ? "revenue" : "sales",
+      })),
     },
 
     campaignState: {
       title: "Monthly Campaign State",
-      subtitle:
-        raw?.campaignState?.visitors || "Social Visitors",
-
+      subtitle: raw?.campaignState?.visitors || "Social Visitors",
       items: safeArray(raw?.campaignState?.items).map((item) => ({
         title: item.label || "",
         value: item.value || "0",
@@ -309,7 +364,6 @@ function normalizeAnalyticsData(raw) {
     sourceVisits: {
       title: "Source Visits",
       subtitle: raw?.sourceVisits?.visitors || "Visitors",
-
       items: safeArray(raw?.sourceVisits?.items).map((item) => ({
         title: item.label || "",
         subtitle: item.subtitle || "",
@@ -368,7 +422,6 @@ function downloadCSV(filename, rows) {
   document.body.appendChild(link);
   link.click();
   link.remove();
-
   URL.revokeObjectURL(url);
 }
 
@@ -395,15 +448,12 @@ function SparklineChart({ values, color = "#28c76f" }) {
     const y =
       height -
       padding -
-      ((value - minimum) / range) *
-        (height - padding * 2);
+      ((value - minimum) / range) * (height - padding * 2);
 
     return { x, y };
   });
 
-  const line = points
-    .map((point) => `${point.x},${point.y}`)
-    .join(" ");
+  const line = points.map((point) => `${point.x},${point.y}`).join(" ");
 
   const area = [
     `M ${points[0].x} ${height}`,
@@ -415,13 +465,12 @@ function SparklineChart({ values, color = "#28c76f" }) {
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="h-[88px] w-full overflow-visible"
+      className="h-[60px] w-full overflow-visible"
       preserveAspectRatio="none"
       role="img"
       aria-label="Sales trend chart"
     >
       <path d={area} fill={color} fillOpacity="0.10" />
-
       <polyline
         points={line}
         fill="none"
@@ -447,7 +496,9 @@ function DashboardCard({
     <Card
       className={`min-w-0 rounded-[6px] border border-[#ebe9f1] bg-white shadow-[0_2px_8px_rgba(47,43,61,0.07)] ${className}`}
     >
-      <CardContent className={`min-w-0 p-5 sm:p-6 ${contentClassName}`}>
+      <CardContent
+        className={`min-w-0 p-5 sm:p-6 ${contentClassName}`}
+      >
         {children}
       </CardContent>
     </Card>
@@ -463,7 +514,7 @@ function CardHeading({
   subtitleClassName = "text-[12px]",
 }) {
   return (
-    <div className="mb-5 flex items-start justify-between gap-3">
+    <div className="mb-4 flex items-start justify-between gap-3">
       <div className="min-w-0">
         <h3
           className={`${titleClassName} font-semibold leading-6 text-[#5d596c]`}
@@ -485,12 +536,7 @@ function CardHeading({
   );
 }
 
-function DashboardCardMenu({
-  title,
-  rows,
-  onRefresh,
-  onDetails,
-}) {
+function DashboardCardMenu({ title, rows, onRefresh, onDetails }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -627,331 +673,753 @@ function TrendBadge({ value, positive = true, className = "" }) {
 }
 
 /* -------------------------------------------------
-   WEBSITE ANALYTICS SLIDER
+   WEBSITE ANALYTICS
 ------------------------------------------------- */
 
+
+
 function WebsiteAnalyticsCard() {
-  const slides = WEBSITE_ANALYTICS_SLIDES;
-  const slideCount = slides.length;
-
-  const [activeIndex, setActiveIndex] = useState(1);
-  const [transitionEnabled, setTransitionEnabled] = useState(true);
-  const dragStart = useRef(null);
-
-  const renderedSlides =
-    slideCount > 1
-      ? [slides[slideCount - 1], ...slides, slides[0]]
-      : slides;
-
-  // Preload all local slide images immediately.
-  useEffect(() => {
-    slides.forEach((slide) => {
-      if (!slide.image) return;
-
-      const image = new window.Image();
-      image.decoding = "async";
-      image.src = slide.image;
-    });
-  }, []);
-
-  useEffect(() => {
-    if (slideCount < 2) return;
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => current + 1);
-    }, 4000);
-
-    return () => window.clearInterval(timer);
-  }, [slideCount]);
-
-  const snapWithoutAnimation = (nextIndex) => {
-    setTransitionEnabled(false);
-    setActiveIndex(nextIndex);
-
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        setTransitionEnabled(true);
-      });
-    });
-  };
-
-  const handleTransitionEnd = (event) => {
-    if (event.target !== event.currentTarget) return;
-
-    if (activeIndex === slideCount + 1) {
-      snapWithoutAnimation(1);
-      return;
-    }
-
-    if (activeIndex === 0) {
-      snapWithoutAnimation(slideCount);
-    }
-  };
-
-  const goToPrevious = () => {
-    if (slideCount < 2) return;
-    setActiveIndex((current) => current - 1);
-  };
-
-  const goToNext = () => {
-    if (slideCount < 2) return;
-    setActiveIndex((current) => current + 1);
-  };
-
-  const handlePointerDown = (event) => {
-    if (event.target.closest("button")) return;
-
-    dragStart.current = event.clientX;
-
-    if (event.currentTarget.setPointerCapture) {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
-  };
-
-  const handlePointerUp = (event) => {
-    if (dragStart.current === null) return;
-
-    const difference = event.clientX - dragStart.current;
-    dragStart.current = null;
-
-    if (Math.abs(difference) < 40) return;
-
-    if (difference < 0) {
-      goToNext();
-    } else {
-      goToPrevious();
-    }
-  };
-
-  if (slideCount === 0) {
-    return (
-      <Card className="h-full min-h-[225px] rounded-[6px] border-0 bg-[#7367f0]">
-        <CardContent className="flex h-full items-center justify-center text-white">
-          Website Analytics
-        </CardContent>
-      </Card>
-    );
-  }
-
-  const trackSize = renderedSlides.length;
-
-  const activeDotIndex =
-    slideCount > 1
-      ? activeIndex === 0
-        ? slideCount - 1
-        : activeIndex === slideCount + 1
-          ? 0
-          : activeIndex - 1
-      : 0;
+  const metrics = [
+    { label: "Visitors", value: "48.2K", change: "+18.6%", color: "#7367f0" },
+    { label: "Page Views", value: "126.8K", change: "+24.3%", color: "#00cfe8" },
+    { label: "Conversion", value: "8.42%", change: "+12.8%", color: "#28c76f" },
+  ];
 
   return (
-    <Card
-      className="relative h-full min-h-[225px] overflow-hidden rounded-[6px] border-0 bg-[#7367f0] text-white shadow-[0_3px_10px_rgba(115,103,240,0.23)]"
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={() => {
-        dragStart.current = null;
-      }}
-      style={{ touchAction: "pan-y" }}
-      aria-roledescription="carousel"
-      aria-label="Website analytics slides"
-    >
-      <CardContent className="relative h-full min-h-[225px] overflow-hidden p-0">
-        <div
-          onTransitionEnd={handleTransitionEnd}
-          className="flex h-full min-h-[225px]"
+    <>
+      <style>{`
+        @keyframes websiteCoreFloat {
+          0%, 100% { transform: translateY(0) rotateY(-12deg) rotateX(8deg); }
+          50% { transform: translateY(-13px) rotateY(12deg) rotateX(-5deg); }
+        }
+
+        @keyframes websiteOrbitOne {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        @keyframes websiteOrbitTwo {
+          from { transform: rotate(360deg); }
+          to { transform: rotate(0deg); }
+        }
+
+        @keyframes websitePulse {
+          0%, 100% { transform: scale(.94); opacity: .55; }
+          50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        @keyframes websiteParticle {
+          0%, 100% { transform: translate3d(0,0,0); opacity: .35; }
+          50% { transform: translate3d(0,-12px,8px); opacity: 1; }
+        }
+
+        @keyframes websiteScan {
+          0% { transform: translateY(-65px); opacity: 0; }
+          20%, 80% { opacity: .7; }
+          100% { transform: translateY(65px); opacity: 0; }
+        }
+
+        [data-website-analytics] .website-core {
+          animation: websiteCoreFloat 5s ease-in-out infinite;
+          transform-style: preserve-3d;
+        }
+
+        [data-website-analytics] .website-orbit-one {
+          animation: websiteOrbitOne 12s linear infinite;
+        }
+
+        [data-website-analytics] .website-orbit-two {
+          animation: websiteOrbitTwo 16s linear infinite;
+        }
+
+        [data-website-analytics] .website-pulse {
+          animation: websitePulse 3s ease-in-out infinite;
+        }
+
+        [data-website-analytics] .website-particle {
+          animation: websiteParticle 3s ease-in-out infinite;
+        }
+
+        [data-website-analytics] .website-scan {
+          animation: websiteScan 4s ease-in-out infinite;
+        }
+
+        .dark [data-website-analytics] {
+          background:
+            radial-gradient(
+              ellipse 75% 100% at 82% 5%,
+              rgba(236, 72, 153, .95) 0%,
+              rgba(219, 39, 119, .72) 28%,
+              rgba(190, 24, 93, .25) 57%,
+              transparent 78%
+            ),
+            radial-gradient(
+              ellipse 65% 75% at 75% 48%,
+              rgba(115, 103, 240, .38),
+              transparent 75%
+            ),
+            linear-gradient(
+              135deg,
+              #211b4b 0%,
+              #292354 55%,
+              #30275e 100%
+            ) !important;
+          border-color: #514783 !important;
+        }
+
+        .dark [data-website-analytics] .website-growth-badge,
+        .dark [data-website-analytics] .website-live-badge {
+          background: rgba(42, 35, 83, .9) !important;
+          border-color: rgba(255,255,255,.18) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          [data-website-analytics] .website-core,
+          [data-website-analytics] .website-orbit-one,
+          [data-website-analytics] .website-orbit-two,
+          [data-website-analytics] .website-pulse,
+          [data-website-analytics] .website-particle,
+          [data-website-analytics] .website-scan {
+            animation: none !important;
+          }
+        }
+      `}</style>
+
+      <Card
+        data-website-analytics
+        className="relative h-full min-h-[205px] overflow-hidden rounded-[6px] border border-[#ebe9f1] bg-white text-[#5d596c] shadow-[0_2px_8px_rgba(47,43,61,0.07)]"
+      >
+        <CardContent
+          className="relative flex h-full min-h-[205px] flex-col overflow-hidden"
           style={{
-            width: `${trackSize * 100}%`,
-            transform: `translateX(-${(activeIndex * 100) / trackSize}%)`,
-            transition: transitionEnabled
-              ? "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)"
-              : "none",
+            paddingLeft: "20px",
+            paddingRight: "20px",
+            paddingTop: "16px",
+            paddingBottom: "16px",
+            boxSizing: "border-box",
+            width: "100%",
           }}
         >
-          {renderedSlides.map((slide, index) => (
-            <div
-              key={`analytics-slide-${index}-${slide.image}`}
-              className="relative flex h-full min-h-[225px] min-w-0 flex-col justify-between overflow-hidden p-5 sm:p-6"
-              style={{
-                flex: `0 0 ${100 / trackSize}%`,
-                background:
-                  index % 2 === 0
-                    ? "linear-gradient(112deg, #7367f0 0%, #8065ed 58%, #6656d8 100%)"
-                    : "linear-gradient(112deg, #6656d8 0%, #8065ed 58%, #7367f0 100%)",
-              }}
-              aria-hidden={
-                index !== activeIndex ||
-                (slideCount > 1 && (index === 0 || index === slideCount + 1))
-              }
-            >
-              <div className="relative z-10 flex items-start justify-between gap-4 pr-16">
-                <div className="min-w-0">
-                  <h3 className="text-[16px] font-semibold text-white">
-                    {slide.title}
-                  </h3>
+          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#7367f0]/[0.045] blur-3xl" />
 
-                  <p className="mt-1 text-[11px] text-white/75">
-                    {slide.subtitle}
-                  </p>
-                </div>
+          <div className="relative z-10 flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h3 className="text-[16px] font-semibold tracking-[-0.3px] text-[#5d596c]">
+                Website Analytics
+              </h3>
+              <p className="mt-1 text-[11px] text-[#a5a3ae]">
+                Digital performance overview
+              </p>
+            </div>
+
+            <div className="website-live-badge flex shrink-0 items-center gap-1.5 rounded-full border border-[#ebe9f1] bg-[#faf9fc] px-2.5 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#28c76f] shadow-[0_0_7px_rgba(40,199,111,0.7)]" />
+              <span className="text-[10px] font-medium text-[#6f6b7d]">
+                Live Data
+              </span>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-1 grid flex-1 grid-cols-[minmax(0,1fr)_minmax(125px,160px)] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_190px]">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-[#a5a3ae]">
+                Total Website Traffic
+              </p>
+
+              <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                <h2 className="text-[29px] font-semibold tracking-[-1.5px] text-[#5d596c]">
+                  48,294
+                </h2>
+                <span className="rounded-full bg-[#28c76f]/10 px-2 py-0.5 text-[10px] font-semibold text-[#28c76f]">
+                  +18.6%
+                </span>
               </div>
 
-              <div className="relative z-10 mt-5 max-w-[66%]">
-                <p className="mb-3 text-[12px] font-semibold text-white">
-                  {slide.label}
-                </p>
+              <p className="mt-1 max-w-[200px] text-[10px] leading-[1.6] text-[#a5a3ae]">
+                Your website performance is growing this month.
+              </p>
 
-                <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-                  {slide.metrics.map((metric, metricIndex) => (
-                    <div
-                      key={`${metric.label}-${metricIndex}`}
-                      className="flex min-w-0 items-center gap-2"
-                    >
-                      <span className="flex h-[25px] min-w-[39px] items-center justify-center rounded-[4px] bg-white/15 px-2 text-[11px] font-semibold text-white">
-                        {metric.value}
-                      </span>
-
-                      <span className="truncate text-[11px] font-medium text-white/90">
-                        {metric.label}
-                      </span>
-                    </div>
-                  ))}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <div className="h-[5px] w-[100px] overflow-hidden rounded-full bg-[#f1eff5]">
+                  <div className="h-full w-[76%] rounded-full bg-gradient-to-r from-[#7367f0] to-[#00cfe8]" />
                 </div>
+                <span className="text-[9px] font-medium text-[#7367f0]">
+                  76% target
+                </span>
               </div>
+            </div>
+
+            <div className="relative flex h-[145px] items-center justify-center overflow-visible">
+              <div className="absolute h-[125px] w-[125px] rounded-full bg-[#7367f0]/[0.07] blur-2xl" />
 
               <div
-                className="pointer-events-none absolute bottom-1 right-2 top-7 z-0 w-[36%] bg-contain bg-center bg-no-repeat sm:right-5 sm:w-[38%]"
-                style={{
-                  backgroundImage: `url("${slide.image}")`,
-                  backgroundSize: "70%",
-                  backgroundPosition: "center calc(50% + 20px)",
-                  backgroundRepeat: "no-repeat",
-                }}
-                aria-hidden="true"
-              />
-            </div>
-          ))}
-        </div>
+                className="website-core relative flex h-[100px] w-[100px] items-center justify-center"
+                style={{ perspective: "600px" }}
+              >
+                <div className="website-pulse absolute h-[92px] w-[92px] rounded-full border border-[#7367f0]/30" />
 
-        {slideCount > 1 && (
-          <div className="absolute right-5 top-5 z-20 flex items-center gap-1.5">
-            {slides.map((slide, index) => (
-              <Button
-                key={`slide-dot-${index}`}
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  setActiveIndex(index + 1);
-                }}
-                aria-label={`Show slide ${index + 1}`}
-                aria-pressed={activeDotIndex === index}
-                className={`h-3 w-3 min-w-0 rounded-full p-0 transition-all duration-300 ${
-                  activeDotIndex === index
-                    ? "scale-110 bg-white"
-                    : "bg-white/35 hover:bg-white/75"
-                }`}
-              />
+                <div className="absolute h-[78px] w-[78px] rounded-full border border-dashed border-[#7367f0]/50" />
+
+                <div
+                  className="website-orbit-one absolute h-[112px] w-[112px] rounded-full border border-[#7367f0]/40"
+                  style={{
+                    transform: "rotateX(68deg) rotateZ(0deg)",
+                    transformStyle: "preserve-3d",
+                  }}
+                >
+                  <span className="absolute -top-[4px] left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#00cfe8] shadow-[0_0_12px_#00cfe8]" />
+                </div>
+
+                <div
+                  className="website-orbit-two absolute h-[118px] w-[118px] rounded-full border border-[#00cfe8]/40"
+                  style={{
+                    transform: "rotateY(68deg) rotateX(18deg)",
+                    transformStyle: "preserve-3d",
+                  }}
+                >
+                  <span className="absolute -right-[4px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#7367f0] shadow-[0_0_12px_#7367f0]" />
+                </div>
+
+                <div
+                  className="relative flex h-[62px] w-[62px] items-center justify-center overflow-hidden rounded-full border border-[#a99aff]/70 shadow-[0_0_25px_rgba(115,103,240,0.35)]"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 30% 25%, #d6d0ff 0%, #a99aff 18%, #7367f0 48%, #4436a7 100%)",
+                    boxShadow:
+                      "inset -10px -10px 22px rgba(35,20,105,0.45), inset 7px 7px 18px rgba(255,255,255,0.4), 0 0 25px rgba(115,103,240,0.35)",
+                  }}
+                >
+                  <div className="website-scan absolute inset-x-0 top-0 h-[2px] bg-white/70 blur-[1px]" />
+                  <svg
+                    viewBox="0 0 48 48"
+                    className="relative z-10 h-9 w-9 text-white drop-shadow-md"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
+                    <circle cx="24" cy="24" r="18" opacity="0.8" />
+                    <ellipse cx="24" cy="24" rx="8" ry="18" />
+                    <path d="M7 18h34M7 30h34" />
+                    <path d="M24 6v36" opacity="0.5" />
+                  </svg>
+                </div>
+
+                <span className="website-particle absolute -right-3 top-5 h-2 w-2 rounded-full bg-[#00cfe8] shadow-[0_0_10px_#00cfe8]" />
+
+                <span
+                  className="website-particle absolute -bottom-1 left-1 h-1.5 w-1.5 rounded-full bg-[#7367f0] shadow-[0_0_8px_#7367f0]"
+                  style={{ animationDelay: "1s" }}
+                />
+
+                <span
+                  className="website-particle absolute -left-3 top-9 h-1.5 w-1.5 rounded-full bg-[#28c76f] shadow-[0_0_8px_#28c76f]"
+                  style={{ animationDelay: "1.7s" }}
+                />
+              </div>
+
+              <div className="website-growth-badge absolute bottom-0 right-0 rounded-lg border border-[#ebe9f1] bg-white/90 px-2 py-1 shadow-sm backdrop-blur-sm">
+                <span className="text-[9px] font-semibold text-[#7367f0]">
+                  Website Growth
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-2 grid grid-cols-3 gap-2 border-t border-[#ebe9f1] pt-2.5">
+            {metrics.map((metric) => (
+              <div key={metric.label} className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: metric.color }}
+                  />
+                  <span className="truncate text-[9px] font-medium text-[#a5a3ae]">
+                    {metric.label}
+                  </span>
+                </div>
+
+                <div className="mt-1 flex flex-wrap items-baseline gap-1">
+                  <span className="text-[13px] font-semibold text-[#5d596c]">
+                    {metric.value}
+                  </span>
+                  <span
+                    className="text-[9px] font-medium"
+                    style={{ color: metric.color }}
+                  >
+                    {metric.change}
+                  </span>
+                </div>
+              </div>
             ))}
           </div>
-        )}
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </>
   );
 }
+
+
 
 /* -------------------------------------------------
    AVERAGE DAILY SALES
 ------------------------------------------------- */
 
 function AverageDailySalesCard({ data, menu }) {
+  const chartValues = Array.isArray(data.chart)
+    ? data.chart
+    : [35, 48, 42, 65, 52, 78, 68];
+
+  const maxValue = Math.max(...chartValues, 1);
+
   return (
-    <DashboardCard className="h-full min-h-[225px]">
-      <CardHeading
-        title="Average Daily Sales"
-        subtitle={data.subtitle || "Last 7 Days"}
-        menu={menu}
-      />
+    <>
+      <style>{`
+        @keyframes salesCoinFloat {
+          0%, 100% {
+            transform: translateY(0) rotateY(-15deg);
+          }
+          50% {
+            transform: translateY(-9px) rotateY(15deg);
+          }
+        }
 
-      <div className="mb-1">
-        <p className="text-[25px] font-semibold tracking-[-0.5px] text-[#5d596c]">
-          {data.value}
-        </p>
-      </div>
+        @keyframes salesCoinSpin {
+          from {
+            transform: rotateY(0deg);
+          }
+          to {
+            transform: rotateY(360deg);
+          }
+        }
 
-      <div className="mt-3">
-        <SparklineChart values={data.chart} color="#28c76f" />
-      </div>
-    </DashboardCard>
+        @keyframes salesGlowPulse {
+          0%, 100% {
+            opacity: 0.45;
+            transform: scale(0.9);
+          }
+          50% {
+            opacity: 0.9;
+            transform: scale(1.1);
+          }
+        }
+
+        .daily-sales-coin {
+          animation: salesCoinFloat 4s ease-in-out infinite;
+          transform-style: preserve-3d;
+        }
+
+        .daily-sales-coin-inner {
+          animation: salesCoinSpin 8s ease-in-out infinite;
+          transform-style: preserve-3d;
+        }
+
+        .daily-sales-glow {
+          animation: salesGlowPulse 3s ease-in-out infinite;
+        }
+
+        .dark .daily-sales-card {
+          background:
+            radial-gradient(circle at 85% 30%, rgba(40,199,111,.13), transparent 38%),
+            #2f3349 !important;
+          border-color: #484d64 !important;
+        }
+
+        .dark .daily-sales-card .daily-sales-text {
+          color: #e1def0 !important;
+        }
+
+        .dark .daily-sales-card .daily-sales-muted {
+          color: #aaa8bd !important;
+        }
+      `}</style>
+
+      <DashboardCard
+        className="daily-sales-card h-full min-h-[205px] overflow-hidden"
+        contentClassName="relative flex h-full min-h-[205px] flex-col !p-4 sm:!p-5"
+      >
+        <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[#28c76f]/[0.06] blur-3xl" />
+
+        <div className="relative z-10 flex items-start justify-between">
+          <div>
+            <h3 className="daily-sales-text text-[15px] font-semibold text-[#5d596c]">
+              Average Daily Sales
+            </h3>
+            <p className="daily-sales-muted mt-1 text-[11px] text-[#a5a3ae]">
+              {data.subtitle || "Daily performance"}
+            </p>
+          </div>
+
+          {menu}
+        </div>
+
+        <div className="relative z-10 mt-2 flex flex-1 items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="daily-sales-muted text-[10px] font-medium text-[#a5a3ae]">
+              Average revenue
+            </p>
+
+            <p className="daily-sales-text mt-1 text-[27px] font-semibold tracking-[-1px] text-[#5d596c]">
+              {data.value}
+            </p>
+
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#28c76f]/10 px-2 py-1">
+              <ArrowUpRight className="h-3 w-3 text-[#28c76f]" />
+              <span className="text-[10px] font-semibold text-[#28c76f]">
+                Sales growth
+              </span>
+            </div>
+
+            <p className="daily-sales-muted mt-2 text-[10px] text-[#a5a3ae]">
+              Compared with previous period
+            </p>
+          </div>
+
+          <div className="relative flex h-[112px] w-[120px] shrink-0 items-center justify-center">
+            <div className="daily-sales-glow absolute h-[90px] w-[90px] rounded-full bg-[#28c76f]/15 blur-xl" />
+
+            <div className="absolute h-[94px] w-[94px] rounded-full border border-dashed border-[#28c76f]/30" />
+
+            <div
+              className="daily-sales-coin relative flex h-[72px] w-[72px] items-center justify-center rounded-full border-[5px] border-[#8de8b3]"
+              style={{
+                background:
+                  "radial-gradient(circle at 30% 25%, #d8ffe6 0%, #65d995 30%, #28c76f 68%, #168b4b 100%)",
+                boxShadow:
+                  "inset -8px -8px 15px rgba(0,70,35,.28), inset 5px 5px 12px rgba(255,255,255,.55), 0 12px 25px rgba(40,199,111,.24)",
+              }}
+            >
+              <div className="daily-sales-coin-inner flex h-[47px] w-[47px] items-center justify-center rounded-full border border-white/60">
+                <span className="text-[26px] font-bold text-white drop-shadow-md">
+                  $
+                </span>
+              </div>
+            </div>
+
+            <div className="absolute right-0 top-2 rounded-lg border border-[#d9f4e4] bg-white px-2 py-1 shadow-sm">
+              <span className="text-[9px] font-semibold text-[#28c76f]">
+                Revenue
+              </span>
+            </div>
+
+            <div className="absolute bottom-1 left-0 h-3 w-3 rounded-full bg-[#28c76f] shadow-[0_0_12px_#28c76f]" />
+          </div>
+        </div>
+
+        <div className="relative z-10 mt-2 border-t border-[#ebe9f1] pt-2">
+          <div className="mb-1.5 flex items-center justify-between">
+            <span className="daily-sales-muted text-[10px] text-[#a5a3ae]">
+              Weekly sales activity
+            </span>
+            <span className="text-[10px] font-semibold text-[#28c76f]">
+              7 days
+            </span>
+          </div>
+
+          <div className="flex h-[29px] items-end gap-1.5">
+            {chartValues.map((value, index) => (
+              <div
+                key={index}
+                className="flex flex-1 items-end"
+                style={{ height: "100%" }}
+              >
+                <div
+                  className="w-full rounded-t-[3px] transition-all duration-500"
+                  style={{
+                    height: `${Math.max(12, (value / maxValue) * 100)}%`,
+                    background:
+                      index === chartValues.length - 1
+                        ? "linear-gradient(180deg,#65e89b,#28c76f)"
+                        : "linear-gradient(180deg,#b5edcb,#72d99d)",
+                    boxShadow:
+                      index === chartValues.length - 1
+                        ? "0 0 10px rgba(40,199,111,.2)"
+                        : "none",
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </DashboardCard>
+    </>
   );
 }
-
 /* -------------------------------------------------
    SALES OVERVIEW
 ------------------------------------------------- */
 
 function SalesOverviewCard({ data, menu }) {
+  const orderProgress = Math.max(
+    0,
+    Math.min(100, Number(data.order.progress) || 0)
+  );
+
+  const visitsProgress = Math.max(
+    0,
+    Math.min(100, Number(data.visits.progress) || 0)
+  );
+
+  const totalProgress = orderProgress + visitsProgress || 1;
+  const orderAngle = (orderProgress / totalProgress) * 360;
+
   return (
-    <DashboardCard className="h-full min-h-[225px]">
-      <CardHeading
-        title={data.title}
-        menu={
-          <div className="flex items-start gap-1">
+    <>
+      <style>{`
+        @keyframes overviewRingRotate {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        @keyframes overviewRingPulse {
+          0%, 100% {
+            filter: drop-shadow(0 0 3px rgba(115,103,240,.12));
+          }
+          50% {
+            filter: drop-shadow(0 0 9px rgba(115,103,240,.4));
+          }
+        }
+
+        @keyframes overviewDot {
+          0%, 100% {
+            transform: scale(.85);
+            opacity: .6;
+          }
+          50% {
+            transform: scale(1.2);
+            opacity: 1;
+          }
+        }
+
+        .overview-ring {
+          animation: overviewRingPulse 3s ease-in-out infinite;
+        }
+
+        .overview-ring-decoration {
+          animation: overviewRingRotate 18s linear infinite;
+        }
+
+        .overview-dot {
+          animation: overviewDot 2s ease-in-out infinite;
+        }
+
+        .dark .sales-overview-card {
+          background:
+            radial-gradient(circle at 80% 35%, rgba(115,103,240,.14), transparent 40%),
+            #2f3349 !important;
+          border-color: #484d64 !important;
+        }
+
+        .dark .sales-overview-card .overview-text {
+          color: #e1def0 !important;
+        }
+
+        .dark .sales-overview-card .overview-muted {
+          color: #aaa8bd !important;
+        }
+
+        .dark .sales-overview-card .overview-track {
+          background: #484d64 !important;
+        }
+      `}</style>
+
+      <DashboardCard
+        className="sales-overview-card h-full min-h-[205px] overflow-hidden"
+        contentClassName="relative flex h-full min-h-[205px] flex-col !p-4 sm:!p-5"
+      >
+        <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#7367f0]/[0.06] blur-3xl" />
+
+        <div className="relative z-10 flex items-start justify-between gap-2">
+          <div>
+            <h3 className="overview-text text-[15px] font-semibold text-[#5d596c]">
+              {data.title || "Sales Overview"}
+            </h3>
+            <p className="overview-muted mt-1 text-[11px] text-[#a5a3ae]">
+              Orders & website visits
+            </p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1">
             {data.change && <TrendBadge value={data.change} />}
             {menu}
           </div>
-        }
-      />
-
-      <p className="mb-4 text-[24px] font-semibold tracking-[-0.5px] text-[#5d596c]">
-        {data.total}
-      </p>
-
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <div className="mb-2 flex items-center gap-1.5 text-[11px] text-[#a5a3ae]">
-            <ShoppingCart className="h-3.5 w-3.5 text-[#7367f0]" />
-            Order
-          </div>
-
-          <p className="text-[16px] font-semibold text-[#5d596c]">
-            {data.order.value}
-          </p>
-
-          <p className="mt-0.5 text-[10px] text-[#a5a3ae]">
-            {data.order.count}
-          </p>
         </div>
 
-        <div>
-          <div className="mb-2 flex items-center gap-1.5 text-[11px] text-[#a5a3ae]">
-            <Users className="h-3.5 w-3.5 text-[#00cfe8]" />
-            Visits
+        <div className="relative z-10 mt-2 flex flex-1 items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <p className="overview-muted text-[10px] text-[#a5a3ae]">
+              Total performance
+            </p>
+
+            <p className="overview-text mt-1 text-[26px] font-semibold tracking-[-1px] text-[#5d596c]">
+              {data.total}
+            </p>
+
+            <div className="mt-3 space-y-3">
+              <div>
+                <div className="mb-1 flex items-center justify-between gap-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-[#7367f0]" />
+                    <span className="overview-muted text-[10px] text-[#a5a3ae]">
+                      Orders
+                    </span>
+                  </div>
+
+                  <span className="overview-text text-[11px] font-semibold text-[#5d596c]">
+                    {data.order.value}
+                  </span>
+                </div>
+
+                <div className="overview-track h-[5px] overflow-hidden rounded-full bg-[#f1eff5]">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#a99aff] to-[#7367f0] transition-all duration-700"
+                    style={{ width: `${orderProgress}%` }}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-1 flex items-center justify-between gap-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-[#00cfe8]" />
+                    <span className="overview-muted text-[10px] text-[#a5a3ae]">
+                      Visits
+                    </span>
+                  </div>
+
+                  <span className="overview-text text-[11px] font-semibold text-[#5d596c]">
+                    {data.visits.value}
+                  </span>
+                </div>
+
+                <div className="overview-track h-[5px] overflow-hidden rounded-full bg-[#f1eff5]">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#65e4f1] to-[#00cfe8] transition-all duration-700"
+                    style={{ width: `${visitsProgress}%` }}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
-          <p className="text-[16px] font-semibold text-[#5d596c]">
-            {data.visits.value}
-          </p>
+          <div className="relative flex h-[120px] w-[115px] shrink-0 items-center justify-center">
+            <div className="absolute h-[100px] w-[100px] rounded-full bg-[#7367f0]/10 blur-xl" />
 
-          <p className="mt-0.5 text-[10px] text-[#a5a3ae]">
-            {data.visits.count}
-          </p>
+            <div className="overview-ring-decoration absolute h-[108px] w-[108px] rounded-full border border-dashed border-[#7367f0]/30" />
+
+            <svg
+              viewBox="0 0 120 120"
+              className="overview-ring relative h-[104px] w-[104px] overflow-visible"
+            >
+              <defs>
+                <linearGradient
+                  id="overviewOrderGradient"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="#b9adff" />
+                  <stop offset="100%" stopColor="#7367f0" />
+                </linearGradient>
+
+                <linearGradient
+                  id="overviewVisitGradient"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="#65e4f1" />
+                  <stop offset="100%" stopColor="#00cfe8" />
+                </linearGradient>
+              </defs>
+
+              <circle
+                cx="60"
+                cy="60"
+                r="43"
+                fill="none"
+                stroke="#f1eff5"
+                strokeWidth="11"
+              />
+
+              <circle
+                cx="60"
+                cy="60"
+                r="43"
+                fill="none"
+                stroke="url(#overviewOrderGradient)"
+                strokeWidth="11"
+                strokeLinecap="round"
+                strokeDasharray={`${(orderProgress / 100) * 270} 270`}
+                transform="rotate(-90 60 60)"
+              />
+
+              <circle
+                cx="60"
+                cy="60"
+                r="31"
+                fill="none"
+                stroke="#f1eff5"
+                strokeWidth="7"
+              />
+
+              <circle
+                cx="60"
+                cy="60"
+                r="31"
+                fill="none"
+                stroke="url(#overviewVisitGradient)"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeDasharray={`${(visitsProgress / 100) * 195} 195`}
+                transform="rotate(-90 60 60)"
+              />
+
+              <circle
+                cx="60"
+                cy="60"
+                r="4"
+                fill="#7367f0"
+                className="overview-dot"
+              />
+            </svg>
+
+            <div className="absolute -right-1 top-1 rounded-lg border border-[#ebe9f1] bg-white px-2 py-1 shadow-sm">
+              <span className="text-[9px] font-semibold text-[#7367f0]">
+                Activity
+              </span>
+            </div>
+
+            <div className="absolute -bottom-1 left-0 rounded-lg border border-[#ebe9f1] bg-white px-2 py-1 shadow-sm">
+              <span className="text-[9px] font-semibold text-[#00bcd4]">
+                Overview
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="mt-4 flex h-[6px] w-full overflow-hidden rounded-full bg-[#f1eff5]">
-        <div
-          className="h-full rounded-l-full bg-[#00cfe8]"
-          style={{ width: `${data.order.progress}%` }}
-        />
+        <div className="relative z-10 mt-2 flex items-center justify-between border-t border-[#ebe9f1] pt-2">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#7367f0]" />
+            <span className="overview-muted text-[9px] text-[#a5a3ae]">
+              Orders: {data.order.count}
+            </span>
+          </div>
 
-        <div
-          className="h-full rounded-r-full bg-[#7367f0]"
-          style={{ width: `${data.visits.progress}%` }}
-        />
-      </div>
-    </DashboardCard>
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#00cfe8]" />
+            <span className="overview-muted text-[9px] text-[#a5a3ae]">
+              Visits: {data.visits.count}
+            </span>
+          </div>
+        </div>
+      </DashboardCard>
+    </>
   );
 }
 
@@ -961,7 +1429,6 @@ function SalesOverviewCard({ data, menu }) {
 
 function EarningsBarChart({ data }) {
   const safeData = Array.isArray(data) ? data : [];
-
   const maximum = Math.max(
     1,
     ...safeData.map((item) => Number(item.value) || 0)
@@ -996,7 +1463,6 @@ function EarningsBarChart({ data }) {
                 style={{ height: `${barHeight}%` }}
               />
             </div>
-
             <span
               className={`text-[12px] font-medium ${
                 isHighlighted ? "text-[#7367f0]" : "text-[#a5a3ae]"
@@ -1028,12 +1494,10 @@ function EarningsReportsCard({ data, menu }) {
             <p className="text-[34px] font-semibold tracking-[-0.9px] text-[#5d596c]">
               {data.value}
             </p>
-
             <span className="rounded-[5px] bg-[#e8f8ef] px-2.5 py-1.5 text-[12px] font-semibold text-[#28c76f]">
               {data.change}
             </span>
           </div>
-
           <p className="mt-3 max-w-[270px] text-[13px] leading-6 text-[#a5a3ae]">
             {data.description}
           </p>
@@ -1053,21 +1517,17 @@ function EarningsReportsCard({ data, menu }) {
                 className="h-3 w-3 shrink-0 rounded-[4px]"
                 style={{ backgroundColor: metric.color }}
               />
-
               <span className="truncate text-[13px] font-medium text-[#6f6b7d]">
                 {metric.title}
               </span>
             </div>
-
             <p className="text-[18px] font-semibold tracking-[-0.3px] text-[#5d596c] sm:text-[20px]">
               {metric.value}
             </p>
-
             <div
               className="mt-2.5 h-[4px] w-full rounded-full"
               style={{ backgroundColor: metric.color }}
             />
-
             <p className="mt-2 text-[11px] font-medium text-[#a5a3ae]">
               {metric.change}
             </p>
@@ -1081,6 +1541,7 @@ function EarningsReportsCard({ data, menu }) {
 /* -------------------------------------------------
    SUPPORT TRACKER
 ------------------------------------------------- */
+
 
 function SegmentedSupportGauge({ value }) {
   const safeValue = Math.min(100, Math.max(0, Number(value) || 0));
@@ -1139,11 +1600,15 @@ function SegmentedSupportGauge({ value }) {
             stroke={
               segment.filled
                 ? "url(#support-gauge-gradient)"
-                : "#ebe9f2"
+                : undefined
             }
             strokeWidth="8"
             strokeLinecap="butt"
-            className="transition-colors duration-500"
+            className={`transition-colors duration-500 ${
+              segment.filled
+                ? ""
+                : "stroke-[#ebe9f2] dark:stroke-[#55556f]"
+            }`}
           />
         ))}
 
@@ -1151,7 +1616,7 @@ function SegmentedSupportGauge({ value }) {
           x={centerX}
           y="119"
           textAnchor="middle"
-          fill="#5d596c"
+          className="fill-[#5d596c] dark:fill-white"
           fontSize="37"
           fontWeight="600"
           letterSpacing="-1.2"
@@ -1163,7 +1628,7 @@ function SegmentedSupportGauge({ value }) {
           x={centerX}
           y="143"
           textAnchor="middle"
-          fill="#a5a3ae"
+          className="fill-[#a5a3ae] dark:fill-[#c0bfd0]"
           fontSize="12"
           fontWeight="500"
         >
@@ -1188,11 +1653,11 @@ function SupportTrackerCard({ data, menu }) {
       <div className="grid min-h-[285px] grid-cols-1 items-center gap-5 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <div className="space-y-6">
           <div>
-            <p className="text-[34px] font-semibold tracking-[-0.8px] text-[#5d596c]">
+            <p className="text-[34px] font-semibold tracking-[-0.8px] text-[#5d596c] dark:text-white">
               {data.tickets}
             </p>
 
-            <p className="mt-1.5 text-[13px] text-[#a5a3ae]">
+            <p className="mt-1.5 text-[13px] text-[#a5a3ae] dark:text-[#b9b8ca]">
               Total Tickets
             </p>
           </div>
@@ -1212,21 +1677,22 @@ function SupportTrackerCard({ data, menu }) {
                   className="flex items-center gap-3.5"
                 >
                   <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px]"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[9px] transition-all duration-300 hover:scale-105 dark:!bg-[color-mix(in_srgb,var(--support-item-color)_22%,#303044)] dark:!text-[color-mix(in_srgb,var(--support-item-color)_78%,white)]"
                     style={{
                       backgroundColor: item.background,
                       color: item.color,
+                      "--support-item-color": item.color,
                     }}
                   >
                     <ItemIcon className="h-[19px] w-[19px]" />
                   </span>
 
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-[#5d596c]">
+                    <p className="text-[13px] font-semibold text-[#5d596c] dark:text-[#f1f0fa]">
                       {item.title}
                     </p>
 
-                    <p className="mt-1 text-[12px] text-[#a5a3ae]">
+                    <p className="mt-1 text-[12px] text-[#a5a3ae] dark:text-[#b9b8ca]">
                       {item.value}
                     </p>
                   </div>
@@ -1243,6 +1709,7 @@ function SupportTrackerCard({ data, menu }) {
     </DashboardCard>
   );
 }
+
 
 /* -------------------------------------------------
    SALES BY COUNTRIES
@@ -1274,7 +1741,6 @@ function SalesByCountriesCard({ data, menu }) {
                     className="object-cover"
                   />
                 ) : null}
-
                 <AvatarFallback className="bg-[#f8f7fa] text-[21px]">
                   {country.flag}
                 </AvatarFallback>
@@ -1284,7 +1750,6 @@ function SalesByCountriesCard({ data, menu }) {
                 <p className="text-[14px] font-semibold tracking-[-0.2px] text-[#5d596c]">
                   {country.sales}
                 </p>
-
                 <p className="mt-0.5 truncate text-[12px] text-[#a5a3ae]">
                   {country.country}
                 </p>
@@ -1317,10 +1782,9 @@ function TotalEarningCard({ data, menu }) {
       />
 
       <div className="flex items-center gap-3">
-        <p className="text-[34px] font-semibold tracking-[-0.8px] text-[#5d596c]">
+        <p className="text-[34px] font-semibold tracking-[-0.8px] text-foreground">
           {data.percent}
         </p>
-
         <TrendBadge value={data.change} className="text-[12px]" />
       </div>
 
@@ -1334,7 +1798,6 @@ function TotalEarningCard({ data, menu }) {
               className="w-[8px] max-w-[11px] rounded-t-full bg-[#7367f0] transition-all duration-300"
               style={{ height: `${item.primary}%` }}
             />
-
             <div
               className="w-[8px] max-w-[11px] rounded-t-full bg-[#a5a3ae] transition-all duration-300"
               style={{ height: `${item.secondary}%` }}
@@ -1343,7 +1806,7 @@ function TotalEarningCard({ data, menu }) {
         ))}
       </div>
 
-      <div className="mt-5 space-y-5 border-t border-[#ebe9f1] pt-5">
+      <div className="mt-5 space-y-5 border-t border-border pt-5">
         {data.items.map((item) => (
           <div
             key={item.title}
@@ -1351,11 +1814,13 @@ function TotalEarningCard({ data, menu }) {
           >
             <div className="flex min-w-0 items-center gap-3.5">
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[7px]"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[7px] border border-black/5 shadow-sm dark:border-white/10"
                 style={{
                   color: item.color,
                   backgroundColor:
-                    item.icon === "revenue" ? "#f1efff" : "#f1f1f3",
+                    item.icon === "revenue"
+                      ? "color-mix(in srgb, #7367f0 16%, var(--card))"
+                      : "color-mix(in srgb, #a5a3ae 18%, var(--card))",
                 }}
               >
                 {item.icon === "revenue" ? (
@@ -1366,11 +1831,10 @@ function TotalEarningCard({ data, menu }) {
               </span>
 
               <div className="min-w-0">
-                <p className="truncate text-[13px] font-semibold text-[#5d596c]">
+                <p className="truncate text-[13px] font-semibold text-foreground">
                   {item.title}
                 </p>
-
-                <p className="mt-0.5 truncate text-[12px] text-[#a5a3ae]">
+                <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
                   {item.subtitle}
                 </p>
               </div>
@@ -1385,7 +1849,6 @@ function TotalEarningCard({ data, menu }) {
     </DashboardCard>
   );
 }
-
 /* -------------------------------------------------
    MONTHLY CAMPAIGN STATE
 ------------------------------------------------- */
@@ -1426,22 +1889,22 @@ function MonthlyCampaignCard({ data, menu }) {
           >
             <div className="flex min-w-0 items-center gap-3.5">
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[7px]"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[7px] border border-black/5 shadow-sm dark:border-white/10"
                 style={{
                   color: item.color,
-                  backgroundColor: item.background,
+                  backgroundColor: `color-mix(in srgb, ${item.color} 16%, var(--card))`,
                 }}
               >
                 <CampaignIcon type={item.icon} />
               </span>
 
-              <span className="truncate text-[13px] font-medium text-[#6f6b7d]">
+              <span className="truncate text-[13px] font-medium text-foreground">
                 {item.title}
               </span>
             </div>
 
             <div className="flex shrink-0 items-center gap-2.5">
-              <span className="text-[12px] font-semibold text-[#5d596c]">
+              <span className="text-[12px] font-semibold text-foreground">
                 {item.value}
               </span>
 
@@ -1511,7 +1974,6 @@ function SourceVisitsCard({ data, menu }) {
                 <p className="truncate text-[14px] font-semibold text-[#5d596c]">
                   {item.title}
                 </p>
-
                 <p className="mt-1 truncate text-[12px] text-[#a5a3ae]">
                   {item.subtitle}
                 </p>
@@ -1522,7 +1984,6 @@ function SourceVisitsCard({ data, menu }) {
               <span className="text-[13px] font-semibold text-[#5d596c]">
                 {item.value}
               </span>
-
               <span
                 className={`rounded-[4px] px-2 py-1 text-[11px] font-semibold ${
                   item.positive
@@ -1563,14 +2024,16 @@ function ProjectLogo({ type, color, background }) {
 
   return (
     <span
-      className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-white/80 shadow-sm"
-      style={{ backgroundColor: background, color }}
+      className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[9px] border border-border shadow-sm"
+      style={{
+        backgroundColor: `color-mix(in srgb, ${background} 75%, var(--card))`,
+        color,
+      }}
     >
       <span
         className="absolute -right-2 -top-2 h-7 w-7 rounded-full opacity-40"
         style={{ backgroundColor: color }}
       />
-
       <Icon className="relative z-10 h-[18px] w-[18px] stroke-[2.1]" />
     </span>
   );
@@ -1582,19 +2045,18 @@ function ProjectAvatarGroup({ team }) {
       {team.slice(0, 3).map((member, index) => (
         <Avatar
           key={`${member.name}-${index}`}
-          className="h-[27px] w-[27px] border-2 border-white"
+          className="h-[27px] w-[27px] border-2 border-card"
           title={member.name}
         >
           <AvatarImage src={member.avatar} alt={member.name} />
-
-          <AvatarFallback className="bg-[#f1efff] text-[9px] text-[#7367f0]">
+          <AvatarFallback className="bg-[#7367f0]/15 text-[9px] text-[#958bff]">
             {(member.name || "?").slice(0, 1)}
           </AvatarFallback>
         </Avatar>
       ))}
 
       {team.length > 3 && (
-        <span className="ml-1 flex h-[25px] w-[25px] items-center justify-center rounded-full border-2 border-white bg-[#f1efff] text-[9px] font-semibold text-[#7367f0]">
+        <span className="ml-1 flex h-[25px] w-[25px] items-center justify-center rounded-full border-2 border-card bg-[#7367f0]/15 text-[9px] font-semibold text-[#958bff]">
           +{team.length - 3}
         </span>
       )}
@@ -1602,11 +2064,7 @@ function ProjectAvatarGroup({ team }) {
   );
 }
 
-function ProjectListCard({
-  data,
-  menu,
-  onNotify,
-}) {
+function ProjectListCard({ data, menu, onNotify }) {
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedProjects, setSelectedProjects] = useState([]);
@@ -1615,15 +2073,10 @@ function ProjectListCard({
 
   const filteredProjects = useMemo(() => {
     const query = search.trim().toLowerCase();
-
     if (!query) return data;
 
     return data.filter((project) =>
-      [
-        project.name,
-        project.category,
-        project.leader,
-      ]
+      [project.name, project.category, project.leader]
         .join(" ")
         .toLowerCase()
         .includes(query)
@@ -1653,7 +2106,6 @@ function ProjectListCard({
       if (checked) {
         return current.includes(id) ? current : [...current, id];
       }
-
       return current.filter((projectId) => projectId !== id);
     });
   };
@@ -1663,7 +2115,6 @@ function ProjectListCard({
       if (checked) {
         return Array.from(new Set([...current, ...visibleIds]));
       }
-
       return current.filter((id) => !visibleIds.includes(id));
     });
   };
@@ -1684,35 +2135,32 @@ function ProjectListCard({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-3 pt-4 sm:px-6 sm:pt-5">
         <div>
-          <h3 className="text-[18px] font-semibold leading-6 text-[#5d596c]">
+          <h3 className="text-[18px] font-semibold leading-6 text-foreground">
             Project List
           </h3>
-
-          <p className="mt-1 text-[12px] text-[#a5a3ae]">
+          <p className="mt-1 text-[12px] text-muted-foreground">
             Latest project activity
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <div className="relative w-full sm:w-[190px]">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a5a3ae]" />
-
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
               onChange={(event) => handleSearch(event.target.value)}
               placeholder="Search Projects"
               aria-label="Search projects"
-              className="h-[36px] rounded-[4px] border-[#dbdade] bg-white pl-9 text-[12px] text-[#5d596c] placeholder:text-[#a5a3ae] focus-visible:ring-[#7367f0]/20"
+              className="h-[36px] rounded-[4px] border-border bg-background pl-9 text-[12px] text-foreground placeholder:text-muted-foreground focus-visible:ring-[#7367f0]/30"
             />
           </div>
-
           {menu}
         </div>
       </div>
 
       <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="min-w-[720px]">
-          <div className="grid grid-cols-[36px_minmax(185px,1.5fr)_minmax(85px,.75fr)_112px_minmax(100px,.8fr)_36px] items-center border-y border-[#ebe9f1] bg-[#fcfbfd] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.3px] text-[#a5a3ae] sm:px-5">
+          <div className="grid grid-cols-[36px_minmax(185px,1.5fr)_minmax(85px,.75fr)_112px_minmax(100px,.8fr)_36px] items-center border-y border-border bg-muted/40 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.3px] text-muted-foreground sm:px-5">
             <div>
               <Checkbox
                 checked={allVisibleSelected}
@@ -1722,7 +2170,6 @@ function ProjectListCard({
                 aria-label="Select all projects on this page"
               />
             </div>
-
             <span>Project</span>
             <span>Leader</span>
             <span>Team</span>
@@ -1734,7 +2181,7 @@ function ProjectListCard({
             visibleProjects.map((project) => (
               <div
                 key={project.id}
-                className="grid grid-cols-[36px_minmax(185px,1.5fr)_minmax(85px,.75fr)_112px_minmax(100px,.8fr)_36px] items-center border-b border-[#ebe9f1] px-4 py-[9px] transition-colors hover:bg-[#faf9fc] sm:px-5"
+                className="grid grid-cols-[36px_minmax(185px,1.5fr)_minmax(85px,.75fr)_112px_minmax(100px,.8fr)_36px] items-center border-b border-border px-4 py-[9px] transition-colors hover:bg-muted/40 sm:px-5"
               >
                 <div>
                   <Checkbox
@@ -1752,33 +2199,30 @@ function ProjectListCard({
                     color={project.iconColor}
                     background={project.iconBackground}
                   />
-
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-[#5d596c]">
+                    <p className="truncate text-[13px] font-semibold text-foreground">
                       {project.name}
                     </p>
-
-                    <p className="mt-0.5 truncate text-[11px] text-[#a5a3ae]">
+                    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
                       {project.category}
                     </p>
                   </div>
                 </div>
 
-                <span className="truncate text-[12px] font-medium text-[#6f6b7d]">
+                <span className="truncate text-[12px] font-medium text-foreground/80">
                   {project.leader}
                 </span>
 
                 <ProjectAvatarGroup team={project.team} />
 
                 <div className="flex items-center gap-2 pr-2">
-                  <div className="h-[5px] min-w-0 flex-1 overflow-hidden rounded-full bg-[#f0eff5]">
+                  <div className="h-[5px] min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
                     <div
                       className="h-full rounded-full bg-[#7367f0]"
                       style={{ width: `${project.progress}%` }}
                     />
                   </div>
-
-                  <span className="w-[34px] shrink-0 text-right text-[11px] font-medium text-[#6f6b7d]">
+                  <span className="w-[34px] shrink-0 text-right text-[11px] font-medium text-muted-foreground">
                     {project.progress}%
                   </span>
                 </div>
@@ -1788,18 +2232,18 @@ function ProjectListCard({
                     <DropdownMenuTrigger
                       type="button"
                       aria-label={`Actions for ${project.name}`}
-                      className="flex h-7 w-7 items-center justify-center rounded-[5px] text-[#a5a3ae] hover:bg-[#f1eff5] hover:text-[#5d596c]"
+                      className="flex h-7 w-7 items-center justify-center rounded-[5px] text-muted-foreground hover:bg-muted hover:text-foreground"
                     >
                       <MoreVertical className="h-4 w-4" />
                     </DropdownMenuTrigger>
 
                     <DropdownMenuContent
                       align="end"
-                      className="z-[500] min-w-[155px] rounded-[5px] border border-[#ebe9f1] bg-white p-1 shadow-lg"
+                      className="z-[500] min-w-[155px] rounded-[5px] border border-border bg-popover p-1 text-popover-foreground shadow-lg"
                     >
                       <DropdownMenuItem
                         onSelect={() => showProjectDetails(project)}
-                        className="flex h-9 cursor-pointer items-center gap-2 text-[12px] text-[#5d596c]"
+                        className="flex h-9 cursor-pointer items-center gap-2 text-[12px]"
                       >
                         <Eye className="h-4 w-4" />
                         View project
@@ -1807,20 +2251,17 @@ function ProjectListCard({
 
                       <DropdownMenuItem
                         onSelect={() =>
-                          downloadCSV(
-                            project.name,
+                          downloadCSV(project.name, [
+                            ["Project", "Category", "Leader", "Progress"],
                             [
-                              ["Project", "Category", "Leader", "Progress"],
-                              [
-                                project.name,
-                                project.category,
-                                project.leader,
-                                `${project.progress}%`,
-                              ],
-                            ]
-                          )
+                              project.name,
+                              project.category,
+                              project.leader,
+                              `${project.progress}%`,
+                            ],
+                          ])
                         }
-                        className="flex h-9 cursor-pointer items-center gap-2 text-[12px] text-[#5d596c]"
+                        className="flex h-9 cursor-pointer items-center gap-2 text-[12px]"
                       >
                         <Download className="h-4 w-4" />
                         Export details
@@ -1831,7 +2272,7 @@ function ProjectListCard({
               </div>
             ))
           ) : (
-            <div className="flex min-h-[150px] items-center justify-center px-5 text-[13px] text-[#a5a3ae]">
+            <div className="flex min-h-[150px] items-center justify-center px-5 text-[13px] text-muted-foreground">
               No projects found.
             </div>
           )}
@@ -1839,7 +2280,7 @@ function ProjectListCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5">
-        <p className="text-[11px] text-[#a5a3ae]">
+        <p className="text-[11px] text-muted-foreground">
           Showing{" "}
           {filteredProjects.length === 0
             ? 0
@@ -1848,7 +2289,7 @@ function ProjectListCard({
           {Math.min(safePage * pageSize, filteredProjects.length)} of{" "}
           {filteredProjects.length} entries
           {selectedProjects.length > 0 && (
-            <span className="ml-2 font-medium text-[#7367f0]">
+            <span className="ml-2 font-medium text-[#958bff]">
               ({selectedProjects.length} selected)
             </span>
           )}
@@ -1862,7 +2303,7 @@ function ProjectListCard({
             disabled={safePage === 1}
             onClick={() => setCurrentPage(1)}
             aria-label="First page"
-            className="h-7 w-7 rounded-[4px] text-[#6f6b7d]"
+            className="h-7 w-7 rounded-[4px] text-muted-foreground"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             <ChevronLeft className="-ml-2 h-3.5 w-3.5" />
@@ -1873,30 +2314,33 @@ function ProjectListCard({
             variant="ghost"
             size="icon"
             disabled={safePage === 1}
-            onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+            onClick={() =>
+              setCurrentPage((page) => Math.max(1, page - 1))
+            }
             aria-label="Previous page"
-            className="h-7 w-7 rounded-[4px] text-[#6f6b7d]"
+            className="h-7 w-7 rounded-[4px] text-muted-foreground"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
 
-          {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-            (page) => (
-              <Button
-                key={page}
-                type="button"
-                variant={safePage === page ? "default" : "ghost"}
-                onClick={() => setCurrentPage(page)}
-                className={`h-7 min-w-7 rounded-[4px] px-2 text-[11px] ${
-                  safePage === page
-                    ? "bg-[#7367f0] text-white hover:bg-[#6257df]"
-                    : "text-[#6f6b7d]"
-                }`}
-              >
-                {page}
-              </Button>
-            )
-          )}
+          {Array.from(
+            { length: totalPages },
+            (_, index) => index + 1
+          ).map((page) => (
+            <Button
+              key={page}
+              type="button"
+              variant={safePage === page ? "default" : "ghost"}
+              onClick={() => setCurrentPage(page)}
+              className={`h-7 min-w-7 rounded-[4px] px-2 text-[11px] ${
+                safePage === page
+                  ? "bg-[#7367f0] text-white hover:bg-[#6257df]"
+                  : "text-muted-foreground hover:bg-muted"
+              }`}
+            >
+              {page}
+            </Button>
+          ))}
 
           <Button
             type="button"
@@ -1904,10 +2348,12 @@ function ProjectListCard({
             size="icon"
             disabled={safePage === totalPages}
             onClick={() =>
-              setCurrentPage((page) => Math.min(totalPages, page + 1))
+              setCurrentPage((page) =>
+                Math.min(totalPages, page + 1)
+              )
             }
             aria-label="Next page"
-            className="h-7 w-7 rounded-[4px] text-[#6f6b7d]"
+            className="h-7 w-7 rounded-[4px] text-muted-foreground"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>
@@ -1919,7 +2365,7 @@ function ProjectListCard({
             disabled={safePage === totalPages}
             onClick={() => setCurrentPage(totalPages)}
             aria-label="Last page"
-            className="h-7 w-7 rounded-[4px] text-[#6f6b7d]"
+            className="h-7 w-7 rounded-[4px] text-muted-foreground"
           >
             <ChevronRight className="h-3.5 w-3.5" />
             <ChevronRight className="-ml-2 h-3.5 w-3.5" />
@@ -1949,7 +2395,6 @@ export default function AnalyticsDashboard() {
       setError("");
 
       try {
-        // Retry brief network/server hiccups automatically on first load.
         for (let attempt = 0; attempt < 3; attempt += 1) {
           if (signal?.aborted) return;
 
@@ -1979,7 +2424,10 @@ export default function AnalyticsDashboard() {
 
             return;
           } catch (requestError) {
-            if (signal?.aborted || requestError.name === "AbortError") {
+            if (
+              signal?.aborted ||
+              requestError.name === "AbortError"
+            ) {
               return;
             }
 
@@ -1987,7 +2435,9 @@ export default function AnalyticsDashboard() {
 
             if (attempt < 2) {
               const delay = attempt === 0 ? 500 : 1000;
-              await new Promise((resolve) => window.setTimeout(resolve, delay));
+              await new Promise((resolve) =>
+                window.setTimeout(resolve, delay)
+              );
             }
           }
         }
@@ -2013,7 +2463,6 @@ export default function AnalyticsDashboard() {
 
   useEffect(() => {
     const controller = new AbortController();
-
     loadDashboard(false, controller.signal);
 
     return () => controller.abort();
@@ -2034,23 +2483,21 @@ export default function AnalyticsDashboard() {
     />
   );
 
-  const notify = (message) => {
-    setToast(message);
-  };
+  const notify = (message) => setToast(message);
 
-  // The local slider is displayed immediately while API data is loading.
   if (!data && loading) {
     return (
       <DashboardLayout>
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-4">
+        <AnalyticsDarkModeStyles />
+
+       <div className="grid w-full min-w-0 grid-cols-1 items-stretch gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div className="xl:col-span-2">
             <WebsiteAnalyticsCard />
           </div>
 
-          <div className="xl:col-span-2 flex min-h-[225px] items-center justify-center rounded-[6px] border border-[#ebe9f1] bg-white">
+          <div className="flex min-h-[215px] items-center justify-center rounded-[6px] border border-[#ebe9f1] bg-white xl:col-span-2">
             <div className="text-center">
               <div className="mx-auto h-9 w-9 animate-spin rounded-full border-[3px] border-[#7367f0]/20 border-t-[#7367f0]" />
-
               <p className="mt-4 text-[13px] text-[#a5a3ae]">
                 Loading analytics data...
               </p>
@@ -2061,24 +2508,26 @@ export default function AnalyticsDashboard() {
     );
   }
 
-  // The local slider remains visible even if the API request fails.
   if (!data && error) {
     return (
       <DashboardLayout>
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-4">
+        <AnalyticsDarkModeStyles />
+
+        <div
+          data-analytics-dashboard="true"
+          className="grid grid-cols-1 gap-5 xl:grid-cols-4"
+        >
           <div className="xl:col-span-2">
             <WebsiteAnalyticsCard />
           </div>
 
-          <div className="xl:col-span-2 flex min-h-[225px] flex-col items-center justify-center rounded-[6px] border border-[#ebe9f1] bg-white p-6 text-center">
+          <div className="flex min-h-[215px] flex-col items-center justify-center rounded-[6px] border border-[#ebe9f1] bg-white p-6 text-center xl:col-span-2">
             <p className="text-[14px] font-semibold text-[#ea5455]">
               Unable to load dashboard
             </p>
-
             <p className="mt-2 text-[13px] text-[#6f6b7d]">
               {error}
             </p>
-
             <Button
               type="button"
               onClick={() => loadDashboard()}
@@ -2097,52 +2546,61 @@ export default function AnalyticsDashboard() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-5">
+      <AnalyticsDarkModeStyles />
+
+      <div
+        data-analytics-dashboard="true"
+        className="space-y-5"
+      >
         {/* TOP ROW */}
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-4">
-          <div className="xl:col-span-2">
+        <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-4">
+          <div className="min-w-0 xl:col-span-2">
             <WebsiteAnalyticsCard />
           </div>
 
-          <AverageDailySalesCard
-            data={data.averageDailySales}
-            menu={cardMenu(
-              "Average Daily Sales",
-              [
-                ["Metric", "Value"],
+          <div className="min-w-0">
+            <AverageDailySalesCard
+              data={data.averageDailySales}
+              menu={cardMenu(
+                "Average Daily Sales",
                 [
-                  "Average Daily Sales",
-                  data.averageDailySales.value,
+                  ["Metric", "Value"],
+                  [
+                    "Average Daily Sales",
+                    data.averageDailySales.value,
+                  ],
+                  [
+                    "Description",
+                    data.averageDailySales.subtitle,
+                  ],
                 ],
-                [
-                  "Description",
-                  data.averageDailySales.subtitle,
-                ],
-              ],
-              "Average daily sales trend and performance."
-            )}
-          />
+                "Average daily sales trend and performance."
+              )}
+            />
+          </div>
 
-          <SalesOverviewCard
-            data={data.salesOverview}
-            menu={cardMenu(
-              "Sales Overview",
-              [
-                ["Metric", "Value", "Count"],
+          <div className="min-w-0">
+            <SalesOverviewCard
+              data={data.salesOverview}
+              menu={cardMenu(
+                "Sales Overview",
                 [
-                  "Order",
-                  data.salesOverview.order.value,
-                  data.salesOverview.order.count,
+                  ["Metric", "Value", "Count"],
+                  [
+                    "Order",
+                    data.salesOverview.order.value,
+                    data.salesOverview.order.count,
+                  ],
+                  [
+                    "Visits",
+                    data.salesOverview.visits.value,
+                    data.salesOverview.visits.count,
+                  ],
                 ],
-                [
-                  "Visits",
-                  data.salesOverview.visits.value,
-                  data.salesOverview.visits.count,
-                ],
-              ],
-              "Overview of current order and website visit performance."
-            )}
-          />
+                "Overview of current order and website visit performance."
+              )}
+            />
+          </div>
         </div>
 
         {/* SECOND ROW */}
@@ -2170,7 +2628,10 @@ export default function AnalyticsDashboard() {
               [
                 ["Metric", "Value"],
                 ["Total Tickets", data.supportTracker.tickets],
-                ["Completed", `${data.supportTracker.completed}%`],
+                [
+                  "Completed",
+                  `${data.supportTracker.completed}%`,
+                ],
                 ...data.supportTracker.items.map((item) => [
                   item.title,
                   item.value,

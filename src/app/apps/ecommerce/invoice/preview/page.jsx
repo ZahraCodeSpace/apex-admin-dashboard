@@ -386,8 +386,7 @@ export default function InvoicePreviewPage() {
         <Card className="invoice-print-area min-w-0 overflow-hidden rounded-lg border border-[#e6e6e8] bg-white shadow-sm">
           <CardContent className="space-y-0 p-5 sm:p-7 lg:p-9">
             {/* Header */}
-            <div className="flex flex-col justify-between gap-5 rounded-md bg-[#f3f2f3] p-5 sm:flex-row sm:items-start sm:px-6 sm:py-6">
-              <div>
+<div className="flex flex-col justify-between gap-5 rounded-md bg-[#f3f2f3] dark:bg-[#2f2b3d] p-5 sm:flex-row sm:items-start sm:px-6 sm:py-6">              <div>
                 <div className="flex items-center gap-2">
                   <span className="flex size-9 items-center justify-center rounded-lg bg-[#7367f0] text-[19px] font-bold text-white">
                     A

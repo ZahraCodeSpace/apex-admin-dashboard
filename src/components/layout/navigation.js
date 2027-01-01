@@ -12,7 +12,6 @@ import {
   Users,
   Star,
   Gift,
-  CalendarDays,
 } from "lucide-react";
 
 export const navigationSections = [
@@ -24,16 +23,24 @@ export const navigationSections = [
         id: "dashboards",
         title: "Dashboards",
         icon: LayoutDashboard,
-        badge: "5",
+        badge: "4",
         children: [
-          { title: "Analytics", href: "/dashboards/analytics" },
-          { title: "CRM", href: "/dashboards/crm" },
-          { title: "eCommerce", href: "/apps/ecommerce/dashboard" },
+          {
+            title: "Analytics",
+            href: "/dashboards/analytics",
+          },
+          {
+            title: "CRM",
+            href: "/dashboards/crm",
+          },
+          {
+            title: "eCommerce",
+            href: "/apps/ecommerce/dashboard",
+          },
           {
             title: "Academy",
             href: "/apps/ecommerce/academy/dashboard",
           },
-          { title: "Logistics", href: "/" },
         ],
       },
     ],
@@ -48,7 +55,6 @@ export const navigationSections = [
         title: "eCommerce",
         icon: ShoppingCart,
         children: [
-          { title: "Dashboard", href: "/apps/ecommerce/dashboard" },
           {
             id: "ecommerce-products",
             title: "Products",
@@ -122,10 +128,6 @@ export const navigationSections = [
         icon: GraduationCap,
         children: [
           {
-            title: "Dashboard",
-            href: "/apps/ecommerce/academy/dashboard",
-          },
-          {
             title: "My Courses",
             href: "/apps/ecommerce/academy/my-courses",
           },
@@ -137,16 +139,11 @@ export const navigationSections = [
         title: "Logistics",
         icon: Truck,
         children: [
-          { title: "Dashboard", href: "/" },
-          { title: "Fleet", href: "/apps/logistics/fleet" },
+          {
+            title: "Fleet",
+            href: "/apps/logistics/fleet",
+          },
         ],
-      },
-
-      {
-        id: "calendar",
-        title: "Calendar",
-        icon: CalendarDays,
-        href: "/apps/calendar",
       },
 
       {

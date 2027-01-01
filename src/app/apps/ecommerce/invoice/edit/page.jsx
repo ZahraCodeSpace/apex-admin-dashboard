@@ -669,8 +669,7 @@ export default function InvoiceEditPage() {
         <Card className="min-w-0 overflow-hidden rounded-lg border border-[#e6e6e8] bg-white shadow-sm">
           <CardContent className="space-y-0 p-5 sm:p-6">
             {/* Invoice Header */}
-            <div className="grid grid-cols-1 gap-5 rounded-md bg-[#f3f2f3] p-5 md:grid-cols-[minmax(0,1fr)_280px]">
-              <div>
+<div className="grid grid-cols-1 gap-5 rounded-md bg-[#f3f2f3] dark:bg-[#2f2b3d] p-5 md:grid-cols-[minmax(0,1fr)_280px]">              <div>
                 <div className="flex items-center gap-2">
                   <span className="flex size-9 items-center justify-center rounded-lg bg-[#7367f0] text-[19px] font-bold text-white">
                     A

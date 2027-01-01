@@ -59,10 +59,10 @@ const transactionIcons = {
 };
 
 const transactionColors = {
-  wallet: "bg-[#eeeaff] text-[#7367f0]",
-  bank: "bg-[#ddf8ed] text-[#28c76f]",
-  paypal: "bg-[#ffe5e5] text-[#ea5455]",
-  card: "bg-[#f0f0f2] text-[#777481]",
+  wallet: "bg-[#7367f0] text-white",
+  bank: "bg-[#28c76f] text-white",
+  paypal: "bg-[#ea5455] text-white",
+  card: "bg-[#00b8d9] text-white",
 };
 
 const statusStyles = {
