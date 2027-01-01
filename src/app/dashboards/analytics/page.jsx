@@ -678,108 +678,150 @@ function TrendBadge({ value, positive = true, className = "" }) {
 
 
 
+
+
+
 function WebsiteAnalyticsCard() {
   const metrics = [
     { label: "Visitors", value: "48.2K", change: "+18.6%", color: "#7367f0" },
-    { label: "Page Views", value: "126.8K", change: "+24.3%", color: "#00cfe8" },
+    { label: "Page Views", value: "126.8K", change: "+24.3%", color: "#00b8d9" },
     { label: "Conversion", value: "8.42%", change: "+12.8%", color: "#28c76f" },
   ];
 
   return (
     <>
       <style>{`
-        @keyframes websiteCoreFloat {
+        @keyframes websiteGlobeFloat {
           0%, 100% { transform: translateY(0) rotateY(-12deg) rotateX(8deg); }
-          50% { transform: translateY(-13px) rotateY(12deg) rotateX(-5deg); }
+          50% { transform: translateY(-9px) rotateY(12deg) rotateX(-5deg); }
         }
 
-        @keyframes websiteOrbitOne {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
+        @keyframes websiteRingOne {
+          from { transform: rotateX(68deg) rotateZ(0deg); }
+          to { transform: rotateX(68deg) rotateZ(360deg); }
         }
 
-        @keyframes websiteOrbitTwo {
-          from { transform: rotate(360deg); }
-          to { transform: rotate(0deg); }
+        @keyframes websiteRingTwo {
+          from { transform: rotateY(65deg) rotateZ(360deg); }
+          to { transform: rotateY(65deg) rotateZ(0deg); }
         }
 
-        @keyframes websitePulse {
-          0%, 100% { transform: scale(.94); opacity: .55; }
-          50% { transform: scale(1.08); opacity: 1; }
+        @keyframes websiteGlow {
+          0%, 100% { opacity: .45; transform: scale(.9); }
+          50% { opacity: 1; transform: scale(1.12); }
+        }
+
+        @keyframes websiteShine {
+          0% { transform: translateX(-150%) rotate(25deg); }
+          100% { transform: translateX(250%) rotate(25deg); }
         }
 
         @keyframes websiteParticle {
-          0%, 100% { transform: translate3d(0,0,0); opacity: .35; }
-          50% { transform: translate3d(0,-12px,8px); opacity: 1; }
+          0%, 100% { transform: translateY(0); opacity: .35; }
+          50% { transform: translateY(-12px); opacity: 1; }
         }
 
-        @keyframes websiteScan {
-          0% { transform: translateY(-65px); opacity: 0; }
-          20%, 80% { opacity: .7; }
-          100% { transform: translateY(65px); opacity: 0; }
+        [data-website-analytics] {
+          background: #ffffff !important;
+          border-color: #ebe9f1 !important;
+          color: #5d596c !important;
+          isolation: isolate;
         }
 
-        [data-website-analytics] .website-core {
-          animation: websiteCoreFloat 5s ease-in-out infinite;
+        [data-website-analytics] .website-globe {
+          animation: websiteGlobeFloat 5s ease-in-out infinite;
           transform-style: preserve-3d;
         }
 
-        [data-website-analytics] .website-orbit-one {
-          animation: websiteOrbitOne 12s linear infinite;
+        [data-website-analytics] .website-ring-one {
+          animation: websiteRingOne 13s linear infinite;
         }
 
-        [data-website-analytics] .website-orbit-two {
-          animation: websiteOrbitTwo 16s linear infinite;
+        [data-website-analytics] .website-ring-two {
+          animation: websiteRingTwo 17s linear infinite;
         }
 
-        [data-website-analytics] .website-pulse {
-          animation: websitePulse 3s ease-in-out infinite;
+        [data-website-analytics] .website-glow {
+          animation: websiteGlow 3s ease-in-out infinite;
+        }
+
+        [data-website-analytics] .website-shine {
+          animation: websiteShine 6s ease-in-out infinite;
         }
 
         [data-website-analytics] .website-particle {
           animation: websiteParticle 3s ease-in-out infinite;
         }
 
-        [data-website-analytics] .website-scan {
-          animation: websiteScan 4s ease-in-out infinite;
+        [data-website-analytics] .website-title {
+          color: #5d596c;
+        }
+
+        [data-website-analytics] .website-muted {
+          color: #a5a3ae;
+        }
+
+        [data-website-analytics] .website-divider {
+          border-color: #ebe9f1;
+        }
+
+        [data-website-analytics] .website-live-badge {
+          background: #faf9fc;
+          border-color: #ebe9f1;
+          color: #6f6b7d;
+        }
+
+        [data-website-analytics] .website-growth-badge {
+          background: rgba(255,255,255,.94);
+          border-color: #ebe9f1;
+          color: #7367f0;
+        }
+
+        [data-website-analytics] .website-globe-halo {
+          background: radial-gradient(circle, rgba(115,103,240,.13), transparent 70%);
         }
 
         .dark [data-website-analytics] {
-          background:
-            radial-gradient(
-              ellipse 75% 100% at 82% 5%,
-              rgba(236, 72, 153, .95) 0%,
-              rgba(219, 39, 119, .72) 28%,
-              rgba(190, 24, 93, .25) 57%,
-              transparent 78%
-            ),
-            radial-gradient(
-              ellipse 65% 75% at 75% 48%,
-              rgba(115, 103, 240, .38),
-              transparent 75%
-            ),
-            linear-gradient(
-              135deg,
-              #211b4b 0%,
-              #292354 55%,
-              #30275e 100%
-            ) !important;
-          border-color: #514783 !important;
+          background: #25213f !important;
+          border-color: #393253 !important;
+          color: #e5e3eb !important;
         }
 
-        .dark [data-website-analytics] .website-growth-badge,
+        .dark [data-website-analytics] .website-title {
+          color: #f1eff7;
+        }
+
+        .dark [data-website-analytics] .website-muted {
+          color: #aaa6bb;
+        }
+
+        .dark [data-website-analytics] .website-divider {
+          border-color: #45405c;
+        }
+
         .dark [data-website-analytics] .website-live-badge {
-          background: rgba(42, 35, 83, .9) !important;
-          border-color: rgba(255,255,255,.18) !important;
+          background: #302b4b;
+          border-color: #4b4567;
+          color: #ddd9eb;
+        }
+
+        .dark [data-website-analytics] .website-growth-badge {
+          background: #302b4b;
+          border-color: #4b4567;
+          color: #c4b5fd;
+        }
+
+        .dark [data-website-analytics] .website-globe-halo {
+          background: radial-gradient(circle, rgba(129,140,248,.19), transparent 70%);
         }
 
         @media (prefers-reduced-motion: reduce) {
-          [data-website-analytics] .website-core,
-          [data-website-analytics] .website-orbit-one,
-          [data-website-analytics] .website-orbit-two,
-          [data-website-analytics] .website-pulse,
-          [data-website-analytics] .website-particle,
-          [data-website-analytics] .website-scan {
+          [data-website-analytics] .website-globe,
+          [data-website-analytics] .website-ring-one,
+          [data-website-analytics] .website-ring-two,
+          [data-website-analytics] .website-glow,
+          [data-website-analytics] .website-shine,
+          [data-website-analytics] .website-particle {
             animation: none !important;
           }
         }
@@ -787,176 +829,155 @@ function WebsiteAnalyticsCard() {
 
       <Card
         data-website-analytics
-        className="relative h-full min-h-[205px] overflow-hidden rounded-[6px] border border-[#ebe9f1] bg-white text-[#5d596c] shadow-[0_2px_8px_rgba(47,43,61,0.07)]"
+        className="relative h-full min-h-[205px] overflow-hidden rounded-[6px] border shadow-[0_2px_8px_rgba(47,43,61,0.07)]"
       >
-        <CardContent
-          className="relative flex h-full min-h-[205px] flex-col overflow-hidden"
-          style={{
-            paddingLeft: "20px",
-            paddingRight: "20px",
-            paddingTop: "16px",
-            paddingBottom: "16px",
-            boxSizing: "border-box",
-            width: "100%",
-          }}
-        >
-          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#7367f0]/[0.045] blur-3xl" />
+        <CardContent className="relative flex h-full min-h-[205px] flex-col !p-0">
+          <div className="relative z-10 flex flex-1 flex-col px-5 pb-4 pt-4">
 
-          <div className="relative z-10 flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <h3 className="text-[16px] font-semibold tracking-[-0.3px] text-[#5d596c]">
-                Website Analytics
-              </h3>
-              <p className="mt-1 text-[11px] text-[#a5a3ae]">
-                Digital performance overview
-              </p>
-            </div>
-
-            <div className="website-live-badge flex shrink-0 items-center gap-1.5 rounded-full border border-[#ebe9f1] bg-[#faf9fc] px-2.5 py-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#28c76f] shadow-[0_0_7px_rgba(40,199,111,0.7)]" />
-              <span className="text-[10px] font-medium text-[#6f6b7d]">
-                Live Data
-              </span>
-            </div>
-          </div>
-
-          <div className="relative z-10 mt-1 grid flex-1 grid-cols-[minmax(0,1fr)_minmax(125px,160px)] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_190px]">
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[#a5a3ae]">
-                Total Website Traffic
-              </p>
-
-              <div className="mt-1 flex flex-wrap items-baseline gap-2">
-                <h2 className="text-[29px] font-semibold tracking-[-1.5px] text-[#5d596c]">
-                  48,294
-                </h2>
-                <span className="rounded-full bg-[#28c76f]/10 px-2 py-0.5 text-[10px] font-semibold text-[#28c76f]">
-                  +18.6%
-                </span>
+            {/* Header */}
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="website-title text-[16px] font-semibold tracking-[-0.3px]">
+                  Website Analytics
+                </h3>
+                <p className="website-muted mt-1 text-[11px]">
+                  Digital performance overview
+                </p>
               </div>
 
-              <p className="mt-1 max-w-[200px] text-[10px] leading-[1.6] text-[#a5a3ae]">
-                Your website performance is growing this month.
-              </p>
-
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <div className="h-[5px] w-[100px] overflow-hidden rounded-full bg-[#f1eff5]">
-                  <div className="h-full w-[76%] rounded-full bg-gradient-to-r from-[#7367f0] to-[#00cfe8]" />
-                </div>
-                <span className="text-[9px] font-medium text-[#7367f0]">
-                  76% target
-                </span>
+              <div className="website-live-badge flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#28c76f] shadow-[0_0_7px_rgba(40,199,111,0.7)]" />
+                <span className="text-[10px] font-medium">Live Data</span>
               </div>
             </div>
 
-            <div className="relative flex h-[145px] items-center justify-center overflow-visible">
-              <div className="absolute h-[125px] w-[125px] rounded-full bg-[#7367f0]/[0.07] blur-2xl" />
+            {/* Main content */}
+            <div className="mt-1 grid flex-1 grid-cols-[minmax(0,1fr)_minmax(125px,160px)] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_190px]">
+              <div className="min-w-0">
+                <p className="website-muted text-[11px] font-medium">
+                  Total Website Traffic
+                </p>
 
-              <div
-                className="website-core relative flex h-[100px] w-[100px] items-center justify-center"
-                style={{ perspective: "600px" }}
-              >
-                <div className="website-pulse absolute h-[92px] w-[92px] rounded-full border border-[#7367f0]/30" />
-
-                <div className="absolute h-[78px] w-[78px] rounded-full border border-dashed border-[#7367f0]/50" />
-
-                <div
-                  className="website-orbit-one absolute h-[112px] w-[112px] rounded-full border border-[#7367f0]/40"
-                  style={{
-                    transform: "rotateX(68deg) rotateZ(0deg)",
-                    transformStyle: "preserve-3d",
-                  }}
-                >
-                  <span className="absolute -top-[4px] left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#00cfe8] shadow-[0_0_12px_#00cfe8]" />
+                <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                  <h2 className="website-title text-[29px] font-semibold tracking-[-1.5px]">
+                    48,294
+                  </h2>
+                  <span className="rounded-full bg-[#28c76f]/10 px-2 py-0.5 text-[10px] font-semibold text-[#28c76f]">
+                    +18.6%
+                  </span>
                 </div>
 
-                <div
-                  className="website-orbit-two absolute h-[118px] w-[118px] rounded-full border border-[#00cfe8]/40"
-                  style={{
-                    transform: "rotateY(68deg) rotateX(18deg)",
-                    transformStyle: "preserve-3d",
-                  }}
-                >
-                  <span className="absolute -right-[4px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#7367f0] shadow-[0_0_12px_#7367f0]" />
+                <p className="website-muted mt-1 max-w-[200px] text-[10px] leading-[1.6]">
+                  Your website performance is growing this month.
+                </p>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <div className="h-[5px] w-[100px] overflow-hidden rounded-full bg-[#ebe9f1] dark:bg-[#45405c]">
+                    <div className="h-full w-[76%] rounded-full bg-gradient-to-r from-[#7367f0] to-[#00cfe8]" />
+                  </div>
+                  <span className="text-[9px] font-medium text-[#7367f0]">
+                    76% target
+                  </span>
                 </div>
+              </div>
+
+              {/* 3D Globe */}
+              <div className="relative flex h-[145px] items-center justify-center overflow-visible">
+                <div className="website-globe-halo absolute h-[145px] w-[145px] rounded-full blur-xl" />
 
                 <div
-                  className="relative flex h-[62px] w-[62px] items-center justify-center overflow-hidden rounded-full border border-[#a99aff]/70 shadow-[0_0_25px_rgba(115,103,240,0.35)]"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 30% 25%, #d6d0ff 0%, #a99aff 18%, #7367f0 48%, #4436a7 100%)",
-                    boxShadow:
-                      "inset -10px -10px 22px rgba(35,20,105,0.45), inset 7px 7px 18px rgba(255,255,255,0.4), 0 0 25px rgba(115,103,240,0.35)",
-                  }}
+                  className="website-globe relative flex h-[115px] w-[115px] items-center justify-center"
+                  style={{ perspective: "700px", transformStyle: "preserve-3d" }}
                 >
-                  <div className="website-scan absolute inset-x-0 top-0 h-[2px] bg-white/70 blur-[1px]" />
-                  <svg
-                    viewBox="0 0 48 48"
-                    className="relative z-10 h-9 w-9 text-white drop-shadow-md"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
+                  <div className="website-glow absolute h-[95px] w-[95px] rounded-full bg-[#7367f0]/15 blur-xl" />
+
+                  <div className="website-ring-one absolute h-[112px] w-[112px] rounded-full border border-[#7367f0]/50"
+                    style={{ transformStyle: "preserve-3d" }}
                   >
-                    <circle cx="24" cy="24" r="18" opacity="0.8" />
-                    <ellipse cx="24" cy="24" rx="8" ry="18" />
-                    <path d="M7 18h34M7 30h34" />
-                    <path d="M24 6v36" opacity="0.5" />
-                  </svg>
+                    <span className="absolute -top-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#00cfe8] shadow-[0_0_14px_#00cfe8]" />
+                  </div>
+
+                  <div className="website-ring-two absolute h-[105px] w-[105px] rounded-full border border-[#00cfe8]/50"
+                    style={{ transformStyle: "preserve-3d" }}
+                  >
+                    <span className="absolute -right-1 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#7367f0] shadow-[0_0_14px_#7367f0]" />
+                  </div>
+
+                  <div className="absolute h-[84px] w-[84px] rounded-full border border-dashed border-[#7367f0]/35" />
+
+                  <div
+                    className="relative flex h-[67px] w-[67px] items-center justify-center overflow-hidden rounded-full border border-white/70 shadow-[0_0_30px_rgba(115,103,240,.3)]"
+                    style={{
+                      background: "radial-gradient(circle at 28% 22%, #ffffff 0%, #d6d0ff 12%, #a99aff 28%, #7367f0 60%, #4436a7 100%)",
+                      boxShadow: "inset -12px -12px 24px rgba(35,20,105,.4), inset 7px 7px 17px rgba(255,255,255,.6), 0 0 30px rgba(115,103,240,.3)",
+                    }}
+                  >
+                    <div className="website-shine absolute -left-1/2 top-0 h-full w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+
+                    <svg
+                      viewBox="0 0 48 48"
+                      className="relative z-10 h-10 w-10 text-white drop-shadow-md"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                    >
+                      <circle cx="24" cy="24" r="18" opacity=".85" />
+                      <ellipse cx="24" cy="24" rx="8" ry="18" />
+                      <path d="M7 18h34M7 30h34" />
+                      <path d="M24 6v36" opacity=".5" />
+                    </svg>
+                  </div>
+
+                  <span className="website-particle absolute -right-3 top-5 h-2 w-2 rounded-full bg-[#00cfe8] shadow-[0_0_10px_#00cfe8]" />
+                  <span className="website-particle absolute -bottom-1 left-1 h-1.5 w-1.5 rounded-full bg-[#7367f0] shadow-[0_0_8px_#7367f0]" />
+                  <span className="website-particle absolute -left-3 top-9 h-1.5 w-1.5 rounded-full bg-[#28c76f] shadow-[0_0_8px_#28c76f]" />
                 </div>
 
-                <span className="website-particle absolute -right-3 top-5 h-2 w-2 rounded-full bg-[#00cfe8] shadow-[0_0_10px_#00cfe8]" />
-
-                <span
-                  className="website-particle absolute -bottom-1 left-1 h-1.5 w-1.5 rounded-full bg-[#7367f0] shadow-[0_0_8px_#7367f0]"
-                  style={{ animationDelay: "1s" }}
-                />
-
-                <span
-                  className="website-particle absolute -left-3 top-9 h-1.5 w-1.5 rounded-full bg-[#28c76f] shadow-[0_0_8px_#28c76f]"
-                  style={{ animationDelay: "1.7s" }}
-                />
-              </div>
-
-              <div className="website-growth-badge absolute bottom-0 right-0 rounded-lg border border-[#ebe9f1] bg-white/90 px-2 py-1 shadow-sm backdrop-blur-sm">
-                <span className="text-[9px] font-semibold text-[#7367f0]">
-                  Website Growth
-                </span>
+                <div className="website-growth-badge absolute bottom-0 right-0 rounded-lg border px-2 py-1 shadow-sm backdrop-blur-sm">
+                  <span className="text-[9px] font-semibold">
+                    Website Growth
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="relative z-10 mt-2 grid grid-cols-3 gap-2 border-t border-[#ebe9f1] pt-2.5">
-            {metrics.map((metric) => (
-              <div key={metric.label} className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: metric.color }}
-                  />
-                  <span className="truncate text-[9px] font-medium text-[#a5a3ae]">
-                    {metric.label}
-                  </span>
-                </div>
+            {/* Statistics */}
+            <div className="website-divider mt-2 grid grid-cols-3 gap-2 border-t pt-2.5">
+              {metrics.map((metric) => (
+                <div key={metric.label} className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className="h-1.5 w-1.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: metric.color }}
+                    />
+                    <span className="website-muted truncate text-[9px] font-medium">
+                      {metric.label}
+                    </span>
+                  </div>
 
-                <div className="mt-1 flex flex-wrap items-baseline gap-1">
-                  <span className="text-[13px] font-semibold text-[#5d596c]">
-                    {metric.value}
-                  </span>
-                  <span
-                    className="text-[9px] font-medium"
-                    style={{ color: metric.color }}
-                  >
-                    {metric.change}
-                  </span>
+                  <div className="mt-1 flex flex-wrap items-baseline gap-1">
+                    <span className="website-title text-[13px] font-semibold">
+                      {metric.value}
+                    </span>
+                    <span
+                      className="text-[9px] font-medium"
+                      style={{ color: metric.color }}
+                    >
+                      {metric.change}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+
           </div>
         </CardContent>
       </Card>
     </>
   );
 }
+
+
 
 
 
